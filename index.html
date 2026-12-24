@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kishore Khaware portfolio</title>
-<meta name="claude:search" content="A product design leader's portfolio website with a large headline, a working chat guide in the hero that answers visitors' questions about the designer's work and experience, a grid of gradient case-study cards that tilt under the cursor and flip over to show results with one big number each, a career path list, interactive design beliefs, an impact grid and a blue contact panel. Similar to a personal designer portfolio or case-file landing page.">
+<meta name="claude:search" content="A product design leader's portfolio website with a large headline, a working chat guide in the hero that answers visitors' questions about the designer's work and experience, a grid of gradient case-study cards that tilt under the cursor and flip over to show results with one big number each, a career path list, interactive design beliefs, a How I lead section on a three-part leadership framework, an impact grid and a blue contact panel. Similar to a personal designer portfolio or case-file landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
@@ -40,7 +40,7 @@ nav.top .btn{min-height:40px;padding:0 16px}
 </style>
 <nav class="top" aria-label="Primary"><div class="wrap">
 <a class="me" href="#top">Kishore Khaware</a>
-<ul><li class="hide"><a href="#work">Work</a></li><li class="hide"><a href="#path">Path</a></li><li class="hide"><a href="#beliefs">Beliefs</a></li><li><a href="#contact">Contact</a></li><li data-cv><a class="btn fill" href="#" data-cvlink>Download CV</a></li></ul>
+<ul><li class="hide"><a href="#work">Work</a></li><li class="hide"><a href="#path">Path</a></li><li class="hide"><a href="#beliefs">Beliefs</a></li><li class="hide"><a href="#lead">How I lead</a></li><li><a href="#contact">Contact</a></li><li data-cv><a class="btn fill" href="#" data-cvlink>Download CV</a></li></ul>
 </div></nav>
 
 <style>
@@ -227,6 +227,35 @@ nav.top .btn{min-height:40px;padding:0 16px}
 .tile.rec li{display:flex;gap:12px;font-size:15px}.tile.rec li b{flex:0 0 52px;font-family:"Google Sans","Google Sans Flex",system-ui,sans-serif}
 @media(max-width:520px){.tile.rec{grid-column:auto}}
 </style>
+<style>
+#lead{background:#141518;color:#f1f0ec}
+#lead .head p{color:#b5b6bb}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:e}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+.e{border-radius:28px;padding:clamp(24px,3vw,36px);background:#1e2024;border:1px solid #2d2f33;display:flex;flex-direction:column;gap:14px}
+.e .l{display:flex;align-items:baseline;gap:4px;font:600 clamp(56px,6vw,84px)/.9 "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.05em;color:#7d9bff}
+.e .l span{font:italic 400 clamp(30px,3vw,40px)/1 "Instrument Serif",Georgia,serif;letter-spacing:0;color:#f1f0ec}
+.e h3{font-size:24px;font-weight:600;color:#f1f0ec}
+.e .q{margin:0;font-size:17px;color:#d6d4cf}
+.e ul{list-style:none;margin:auto 0 0;padding:16px 0 0;border-top:1px solid #2d2f33;display:grid;gap:12px}
+.e li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;font-size:15px;color:#c9c8c3;align-items:baseline}
+.e li b{font:600 20px "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.02em;color:#fff}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:28px;font-size:16px;color:#b5b6bb}
+.flow b{color:#fff;font-weight:600}.flow i{font-style:normal;color:#7d9bff}
+</style>
+<section id="lead" class="band"><div class="wrap">
+<div class="head"><h2>How I <em class="s">lead</em>.</h2><p>My 3E framework. Every team I've led has been run on three questions: are we fast, are we right, and can people do their best work without me?</p></div>
+<div class="three">
+<article class="e"><div class="l">E<span>fficiency</span></div><h3>Remove the friction from making things.</h3><p class="q">Shared systems, clear rituals and fast onboarding, so designers spend their time on the problem, not on rework.</p>
+<ul><li><b>−33%</b>load time from a responsive framework and WCAG design system at Mesh.ai</li><li><b>−20%</b>time to productivity for new designers at ServiceNow</li></ul></article>
+<article class="e"><div class="l">E<span>ffectiveness</span></div><h3>Ship what moves the outcome.</h3><p class="q">Start from the problem behind the request, put analytics and A/B tests in the plan, and judge the work by what changed for users and the business.</p>
+<ul><li><b>−42%</b>support tickets after the Mesh.ai redesign, retention held at 100%</li><li><b>+40%</b>daily active users through A/B testing on Times Card</li></ul></article>
+<article class="e"><div class="l">E<span>nablement</span></div><h3>Grow people who outgrow the role.</h3><p class="q">Clear goals, honest feedback and room to own decisions, so the team gets stronger and keeps going when I'm not in the room.</p>
+<ul><li><b>1 → 5</b>design team built at Mesh.ai, with 100% OKR goal completion</li><li><b>15</b>countries' worth of designers mentored on ADPList</li></ul></article>
+</div>
+<p class="flow"><b>Efficiency</b><i>→</i>we get there faster <b>Effectiveness</b><i>→</i>it's the right place <b>Enablement</b><i>→</i>the team can do it again</p>
+</div></section>
+
 <section id="impact" class="band"><div class="wrap">
 <div class="head"><h2>At <em class="s">scale</em>.</h2><p>Measured results from shipped work, as reported by the teams at the time.</p></div>
 <div class="bento">
@@ -481,7 +510,8 @@ const kb = [
  {k:['airtel','my airtel','telecom','upi','payments bank','consumer','scale','million'], a:'<p><b>Bharti Airtel, Lead UI/UX Designer (2015 – 2018).</b> He led design for the My Airtel app, including the home-screen refresh: 100M+ downloads at a 4.3★ rating. He also launched Airtel Payments Bank and UPI for 100M+ active users, and built and managed the design team.</p>'},
  {k:['earlier','snapdeal','directi','talk to','flock','tangence','studio','founder','start','beginning'], a:'<p>Before 2015: Senior UX Designer at Snapdeal (rebrand and seller storefront), Visual and Interaction Designer at Directi (Talk.to, Flock, Poof and Tring), co-founder of a small design studio, and graphic designer to project manager at Tangence, where his career started in 2005.</p>'},
  {k:['ai','agent','agentic','conversational','llm','genai','generative','bot','bots','machine','automation','copilot'], a:'<p>AI runs through eight years of his work:</p><ul><li>2018: Freshbots bot builder and agent assist at Freshworks</li><li>2019: analyst workspace and threat intelligence at ServiceNow</li><li>2026: Service Desk requester bot at SolarWinds</li><li>2026: agentic goal creation with Ask Klaar</li></ul><p>His principle: agents propose, people decide. He designs the preview, the approval step and the undo path, so automation earns trust.</p>', go:()=>goCase('klaar','Klaar card')+goCase('sw','SolarWinds card')+goCase('fresh','Freshworks card')},
- {k:['lead','leader','leadership','manage','manager','team','teams','hire','hiring','mentor','mentoring','grow','culture','people'], a:'<p>He has led teams since Airtel. At Mesh.ai he built the design function from one to five with OKR-driven mentorship, reaching 100% goal completion. At ServiceNow, structured onboarding cut new designers\' time to productivity by 20%.</p><p>He is a top-rated mentor on ADPList, with mentees in 15 countries. In his words: design leadership is about lifting others, not standing above them.</p>', go:()=>'<a href="#voices">What his team says</a>'},
+ {k:['3e','3 e','three e','3es','efficiency','effectiveness','enablement','framework','leadership style','how he leads','how does he lead'], a:'<p>He leads with his <b>3E framework</b>:</p><ul><li><b>Efficiency</b>: remove friction from making things (shared systems, rituals, fast onboarding). At Mesh.ai a design system and responsive framework cut load time 33%.</li><li><b>Effectiveness</b>: ship what moves the outcome, measured with analytics and A/B tests. The Mesh.ai redesign cut support tickets 42%.</li><li><b>Enablement</b>: grow people who outgrow the role. He built the Mesh.ai team from one to five with 100% OKR completion and mentors designers in 15 countries.</li></ul>', go:()=>'<a href="#lead">See How I lead</a>'},
+ {k:['lead','leader','leadership','manage','manager','team','teams','hire','hiring','mentor','mentoring','grow','culture','people'], a:'<p>He leads with his <b>3E framework</b>:</p><ul><li><b>Efficiency</b>: remove friction from making things. A design system and responsive framework at Mesh.ai cut load time 33%; structured onboarding at ServiceNow cut new designers\' time to productivity 20%.</li><li><b>Effectiveness</b>: ship what moves the outcome. The Mesh.ai redesign cut support tickets 42%.</li><li><b>Enablement</b>: grow people who outgrow the role. He built the Mesh.ai team from one to five with 100% OKR completion, and is a top-rated ADPList mentor with mentees in 15 countries.</li></ul>', go:()=>'<a href="#lead">See How I lead</a><a href="#voices">What his team says</a>'},
  {k:['design system','design systems','systems','wcag','accessibility','accessible','component','tokens'], a:'<p>He builds systems behind screens: a WCAG-aligned design system and responsive framework at Mesh.ai (load time down 33%, better accessibility scores), and a design system at Klaar that set the foundation for scalable UI patterns and accessibility standards.</p>'},
  {k:['impact','result','results','metric','metrics','numbers','outcome','outcomes','achievement','achievements'], a:'<p>Headline results:</p><ul><li>100M+ My Airtel downloads, 4.3★</li><li>−42% support tickets and NPS +120% at Mesh.ai</li><li>+25% agent efficiency at Freshworks</li><li>18% faster analyst tasks at ServiceNow</li><li>1.5× engagement at Times Card</li></ul>', go:()=>'<a href="#impact">See them all</a>'},
  {k:['award','awards','recognition','prize','honour','honor'], a:'<p>Recognition:</p><ul><li>Top-rated mentor on ADPList (2023)</li><li>ServiceNow SecOps Q4 Innovation Award for MITRE ATT&amp;CK (2020)</li><li>ServiceNow GRC Q4 Best Product Solution, team (2020)</li><li>Gold Award for the Airtel Apps campaign (2016)</li></ul>'},
