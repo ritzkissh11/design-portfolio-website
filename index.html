@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kishore Khaware portfolio</title>
-<meta name="claude:search" content="A product design leader's portfolio website with a large headline, an illustrated AI agent chat in the hero, a grid of gradient case-study cards that tilt under the cursor and flip over to show results with one big number each, a career path list, interactive design beliefs, an impact grid and a blue contact panel. Similar to a personal designer portfolio or case-file landing page.">
+<meta name="claude:search" content="A product design leader's portfolio website with a large headline, a working chat guide in the hero that answers visitors' questions about the designer's work and experience, a grid of gradient case-study cards that tilt under the cursor and flip over to show results with one big number each, a career path list, interactive design beliefs, an impact grid and a blue contact panel. Similar to a personal designer portfolio or case-file landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
@@ -78,6 +78,26 @@ nav.top .btn{min-height:40px;padding:0 16px}
 @keyframes b{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
 .cap{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;font-size:15px}
 .cap b{font:600 20px "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.02em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage{min-height:0}
+.app .bar>span:nth-child(2){display:flex;flex-direction:column;line-height:1.2}.app .bar .sub{font:400 12px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#6b6d73;margin:2px 0 0;margin-left:0}
+.app .bar .on{margin-left:auto;font:500 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#1f9d62}
+#log{height:clamp(260px,38vh,360px);overflow-y:auto;scroll-behavior:smooth}
+.ag a{color:#1f45d6;font-weight:600}.ag p{margin:0 0 6px}.ag p:last-child{margin:0}.ag ul{margin:6px 0;padding-left:18px}
+.ag .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ag .go a,.ag .go button{all:unset;cursor:pointer;font:600 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;padding:7px 12px;border-radius:999px;background:#1f45d6;color:#fff}
+.ag .go a:focus-visible,.ag .go button:focus-visible,.sugg button:focus-visible{outline:3px solid #7d9bff;outline-offset:2px}
+.sugg{display:flex;gap:6px;overflow-x:auto;padding:0 18px 12px;scrollbar-width:none}
+.sugg button{all:unset;cursor:pointer;flex:none;font:500 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid #d9d8d2;color:#141518;min-height:20px}
+.sugg button:hover{border-color:#1f45d6;color:#1f45d6}
+.ask{display:flex;gap:8px;padding:12px;border-top:1px solid #ecebe6}
+.ask input{flex:1;font:16px "Google Sans","Google Sans Flex",system-ui,sans-serif;padding:12px 14px;border-radius:999px;border:1.5px solid #d9d8d2;background:#fafaf8;color:#141518;min-height:46px}
+.ask input:focus{outline:none;border-color:#1f45d6;background:#fff}
+.ask button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;background:#1f45d6;color:#fff;display:grid;place-items:center;font:600 20px "Google Sans","Google Sans Flex",system-ui,sans-serif}
+.ask button:focus-visible{outline:3px solid #7d9bff;outline-offset:2px}
+.cap span{opacity:.85}
+.fab{position:fixed;right:max(16px,3vw);bottom:max(16px,3vh);z-index:20;display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;min-height:52px;border-radius:999px;background:#141518;color:#fff;font:600 15px "Google Sans","Google Sans Flex",system-ui,sans-serif;text-decoration:none;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transform:translateY(120%);opacity:0;transition:transform .35s,opacity .35s}
+.fab.show{transform:none;opacity:1}.fab i{width:36px;height:36px;border-radius:50%;background:#1f45d6;display:grid;place-items:center}.fab i::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
 .tag{position:absolute;z-index:2;background:#ffe14d;color:#141518;font:600 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;padding:6px 10px;border-radius:8px;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 .tag.t1{left:14px;top:18px;transform:rotate(-4deg)}.tag.t2{right:18px;bottom:96px;transform:rotate(3deg);background:#fff}
 </style>
@@ -89,24 +109,23 @@ nav.top .btn{min-height:40px;padding:0 16px}
 <div class="ctas"><a class="btn fill" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
 <ul class="chips"><li><b>16+ years</b> hands-on</li><li><b>100M+</b> users reached</li><li><b>1 → 5</b> team built at Mesh.ai</li><li><b>Top-rated</b> ADPList mentor</li></ul>
 </div>
-<figure class="stage" aria-label="Illustration: an AI agent drafts a goal and offers Accept or Refine, so the person makes the call">
-<span class="tag t1">Agent proposes</span>
-<div class="app" aria-hidden="true">
-<div class="bar"><span class="av"></span>Goal assistant<small>● Drafting</small></div>
-<div class="msgs">
-<div class="me-msg">Help me set a goal for my team this quarter.</div>
-<div class="ag">From your team's last cycle, here's a draft:
-<div class="draft"><b>Cut time-to-first-response in half</b>
-<div class="kr"><i></i>Median first response under 4 hours</div>
-<div class="kr"><i></i>Self-service resolves 30% of requests</div>
-<div class="kr"><i></i>Weekly check-in, every Friday</div>
-<div class="acts"><span>Accept</span><span>Refine</span><span>Start over</span></div></div></div>
-<div class="ag"><div class="typing"><i></i><i></i><i></i></div></div>
-</div></div>
-<span class="tag t2">Person decides</span>
-<figcaption class="cap"><b>Agents propose. People decide.</b><span>The idea under most of my recent work.</span></figcaption>
-</figure>
+<section class="stage" id="ask" aria-label="Ask about Kishore">
+<div class="app">
+<div class="bar"><span class="av" aria-hidden="true"></span><span>Ask about Kishore<small class="sub">Answers from his portfolio, CV and LinkedIn</small></span><small class="on">● Online</small></div>
+<div class="msgs" id="log" role="log" aria-live="polite" aria-label="Conversation">
+<div class="ag">Hi, I'm Kishore's portfolio guide. Ask me about his projects, experience, AI work, leadership, or how to reach him.</div>
+</div>
+<div class="sugg" id="sugg" aria-label="Suggested questions"></div>
+<form id="askform" class="ask" autocomplete="off">
+<label for="q" class="vh">Your question</label>
+<input id="q" name="q" type="text" placeholder="e.g. What AI products has he designed?" maxlength="200">
+<button type="submit" aria-label="Send">→</button>
+</form>
+</div>
+<p class="cap"><b>Agents propose. People decide.</b><span>This guide is scripted and only knows what's on this site.</span></p>
+</section>
 </div></header>
+<a class="fab" id="fab" href="#ask" aria-label="Ask about Kishore"><i aria-hidden="true"></i>Ask about my work</a>
 
 <style>
 #work{background:var(--bg)}
@@ -443,7 +462,83 @@ if (EMAIL) {
   try { await navigator.clipboard.writeText(EMAIL); s.textContent = 'Copied.'; } catch (err) { s.textContent = EMAIL; }
  });
 }
+/* ---------- Portfolio guide ---------- */
+const deckOf = id => (cases.find(c => c.id === id) || {}).deck;
+const protoOf = id => (cases.find(c => c.id === id) || {}).proto;
+const goCase = (id, label) => '<button type="button" data-case="'+id+'">'+(label||'Show the card')+'</button>';
+const goLink = (href, label) => href ? '<a href="'+href+'">'+label+' ↗</a>' : '';
+const LI = 'https://www.linkedin.com/in/kishore-khaware-433aa17/';
+const kb = [
+ {k:['who','about','introduce','summary','yourself','kishore','overview','tell me'], a:'<p>Kishore is a hands-on design leader with 16+ years building AI-first enterprise products across security, HR-tech, ITSM, fintech and telecom.</p><p>He has led design at Mesh.ai and Klaar, managed Service Desk UX at SolarWinds, and worked at ServiceNow, Freshworks, Times Internet and Airtel.</p>', go:()=>'<a href="#work">See the work</a><a href="#path">See the path</a>'},
+ {k:['project','projects','work','portfolio','case','cases','studies','study','examples'], a:'<p>Six case files on this site:</p><ul><li>Mesh.ai: goal portfolio management (−42% support tickets)</li><li>ServiceNow: security incident response (18% faster)</li><li>SolarWinds: Service Desk requester bot</li><li>Freshworks: Freshbots bot builder (+25% agent efficiency)</li><li>Klaar: agentic goal creation</li><li>Times Card: payments app (1.5× engagement)</li></ul><p>Ask about any of them by name.</p>', go:()=>'<a href="#work">Go to the projects</a>'},
+ {k:['experience','career','history','background','years','jobs','roles','worked','companies','resume','cv'], a:'<p>16+ years, from graphic designer to head of design:</p><ul><li>SolarWinds, Design Manager (2026)</li><li>Klaar, Head of Design (2026)</li><li>Mesh.ai, Head of Design (2022 – 2026)</li><li>Times Internet, Chief Design Manager (2021 – 2022)</li><li>ServiceNow, Staff UX Designer (2019 – 2021)</li><li>Freshworks, Lead Product Designer (2018 – 2019)</li><li>Bharti Airtel, Lead UI/UX Designer (2015 – 2018)</li><li>Earlier: Snapdeal, Directi, his own studio and Tangence</li></ul>', go:()=>'<a href="#path">See the full path</a>'+(CV_URL?'<a href="'+CV_URL+'">Download CV</a>':'')},
+ {k:['mesh','goal portfolio','check-in','checkin','okr'], a:'<p><b>Mesh.ai, Head of Design (2022 – 2026).</b> As part of the founding team he built design from one person to five and led the app redesign hands-on.</p><p>Results: −42% customer support tickets with retention held at 100%, NPS up 120%, customer satisfaction up 35%, and load time down 33% with a WCAG-aligned design system.</p>', go:()=>goCase('mesh')+goLink(deckOf('mesh'),'Case study')+goLink(protoOf('mesh'),'Prototype')},
+ {k:['servicenow','service now','secops','security','incident','sir','mitre','analyst','soc'], a:'<p><b>ServiceNow, Staff UX Designer (2019 – 2021).</b> He designed the Agent Workspace for Security Incident Response, so analysts can triage critical incidents within SLA. Tasks got 18% faster.</p><p>His MITRE ATT&amp;CK threat-intelligence work won the SecOps Q4 Innovation Award and supported multi-million-dollar product adoption.</p>', go:()=>goCase('snow')+goLink(deckOf('snow'),'Case study')+goLink(protoOf('snow'),'Prototype')},
+ {k:['solarwinds','solar winds','itsm','service desk','requester','it support','ticketing','helpdesk'], a:'<p><b>SolarWinds, Design Manager, hands-on (2026).</b> He led UX for the Service Desk product, including a conversational requester bot. Employees describe an IT problem in plain words and get a fix or a ticket, without learning the ticketing system.</p>', go:()=>goCase('sw')+goLink(deckOf('sw'),'Case study')+goLink(protoOf('sw'),'Prototype')},
+ {k:['freshworks','freshbots','freshdesk','bot builder','no-code','nocode','api configuration','chatbot'], a:'<p><b>Freshworks, Lead Product Designer (2018 – 2019).</b> He designed the Freshbots bot builder and its API configuration, an agent-assist bot, and the handoff between customer, bot and human agent, so non-technical teams could build their own bots.</p><p>Support agent efficiency rose 25%, and ticket resolution time across Freshdesk and Freshcaller fell 15%. He also curated SAASD, a design event with 8 speakers and 500+ attendees.</p>', go:()=>goCase('fresh')+goLink(deckOf('fresh'),'Case study')},
+ {k:['klaar','klaarhq','ask klaar','agentic goal','goal creation','hr-tech','hrtech','performance'], a:'<p><b>Klaar, Head of Design (2026).</b> He led design for an AI-driven performance platform. The headline work is agentic goal creation: the Ask Klaar agent helps employees turn priorities into measurable goals, and the person stays in control at each step.</p><p>He also built the design system the platform scales on.</p>', go:()=>goCase('klaar')+goLink(deckOf('klaar'),'Case study')+goLink(protoOf('klaar'),'Prototype')},
+ {k:['times','times card','times internet','payment','payments','fintech','card','rewards'], a:'<p><b>Times Internet, Chief Design Manager (2021 – 2022).</b> He redesigned the Times Card payments app across web and mobile, bringing card payments, controls and rewards into one app.</p><p>Results: 1.5× engagement, daily actives up 40% through A/B testing, retention up 30%, and 60% more new users after the release. He also worked on Ad Campaign Manager and the Times of India app.</p>', go:()=>goCase('times')+goLink(deckOf('times'),'Case study')},
+ {k:['airtel','my airtel','telecom','upi','payments bank','consumer','scale','million'], a:'<p><b>Bharti Airtel, Lead UI/UX Designer (2015 – 2018).</b> He led design for the My Airtel app, including the home-screen refresh: 100M+ downloads at a 4.3★ rating. He also launched Airtel Payments Bank and UPI for 100M+ active users, and built and managed the design team.</p>'},
+ {k:['earlier','snapdeal','directi','talk to','flock','tangence','studio','founder','start','beginning'], a:'<p>Before 2015: Senior UX Designer at Snapdeal (rebrand and seller storefront), Visual and Interaction Designer at Directi (Talk.to, Flock, Poof and Tring), co-founder of a small design studio, and graphic designer to project manager at Tangence, where his career started in 2005.</p>'},
+ {k:['ai','agent','agentic','conversational','llm','genai','generative','bot','bots','machine','automation','copilot'], a:'<p>AI runs through eight years of his work:</p><ul><li>2018: Freshbots bot builder and agent assist at Freshworks</li><li>2019: analyst workspace and threat intelligence at ServiceNow</li><li>2026: Service Desk requester bot at SolarWinds</li><li>2026: agentic goal creation with Ask Klaar</li></ul><p>His principle: agents propose, people decide. He designs the preview, the approval step and the undo path, so automation earns trust.</p>', go:()=>goCase('klaar','Klaar card')+goCase('sw','SolarWinds card')+goCase('fresh','Freshworks card')},
+ {k:['lead','leader','leadership','manage','manager','team','teams','hire','hiring','mentor','mentoring','grow','culture','people'], a:'<p>He has led teams since Airtel. At Mesh.ai he built the design function from one to five with OKR-driven mentorship, reaching 100% goal completion. At ServiceNow, structured onboarding cut new designers\' time to productivity by 20%.</p><p>He is a top-rated mentor on ADPList, with mentees in 15 countries. In his words: design leadership is about lifting others, not standing above them.</p>', go:()=>'<a href="#voices">What his team says</a>'},
+ {k:['design system','design systems','systems','wcag','accessibility','accessible','component','tokens'], a:'<p>He builds systems behind screens: a WCAG-aligned design system and responsive framework at Mesh.ai (load time down 33%, better accessibility scores), and a design system at Klaar that set the foundation for scalable UI patterns and accessibility standards.</p>'},
+ {k:['impact','result','results','metric','metrics','numbers','outcome','outcomes','achievement','achievements'], a:'<p>Headline results:</p><ul><li>100M+ My Airtel downloads, 4.3★</li><li>−42% support tickets and NPS +120% at Mesh.ai</li><li>+25% agent efficiency at Freshworks</li><li>18% faster analyst tasks at ServiceNow</li><li>1.5× engagement at Times Card</li></ul>', go:()=>'<a href="#impact">See them all</a>'},
+ {k:['award','awards','recognition','prize','honour','honor'], a:'<p>Recognition:</p><ul><li>Top-rated mentor on ADPList (2023)</li><li>ServiceNow SecOps Q4 Innovation Award for MITRE ATT&amp;CK (2020)</li><li>ServiceNow GRC Q4 Best Product Solution, team (2020)</li><li>Gold Award for the Airtel Apps campaign (2016)</li></ul>'},
+ {k:['talk','talks','podcast','podcasts','speak','speaker','video','event','conference'], a:'<p>He speaks about design: Hello Meets (reviving traction by redesigning products), UX Now (designing for mass-market and niche audiences), the UMO DXS 22 lightning talks, Engine Boggie and Digital Influx (UX for kids, an Indian perspective).</p>', go:()=>'<a href="#voices">See the talks</a>'},
+ {k:['recommend','recommendation','recommendations','reference','references','testimonial','feedback','say about'], a:'<p>From LinkedIn recommendations: Rohan Zala (reported to him at Mesh.ai) says he "combines strong design judgment with practical product thinking". Rupesh Kumar (his manager at Airtel) says if you ask him for two approaches "he will come up with at least 4 or 5".</p>', go:()=>'<a href="#voices">Read them</a>'},
+ {k:['process','approach','how does he work','method','philosophy','belief','beliefs','principle','principles','craft'], a:'<p>Four beliefs: agents propose and people decide; craft matters, always; measure what changed; and lift others rather than standing above them. He stays hands-on at leadership level, down to the empty and error states.</p>', go:()=>'<a href="#beliefs">See the beliefs</a>'},
+ {k:['skill','skills','tools','figma','prototype','prototyping','research','strategy','expertise','strengths'], a:'<p>Strengths: UX strategy, research, interaction and visual design, prototyping (his case studies come with working HTML prototypes), design systems, and AI and conversational UX. Domains: security, HR-tech, ITSM, fintech, telecom and SaaS.</p>'},
+ {k:['education','study','studied','degree','course','certification','certified','university','college','iit','ciid'], a:'<p>Bachelor in Information Technology from IGNOU. Summer schools in interaction design and HCI at the Copenhagen Institute of Interaction Design, an HCI programme at IIT Bombay, and HFI certifications as a Usability Analyst and User Experience Analyst. He also took a UX design course at General Assembly in 2024.</p>'},
+ {k:['open to','new role','new roles','hiring him','available','availability','open','looking','job','role','opportunity','opportunities','relocate','location','where','based','bengaluru','bangalore','hyderabad','pune','remote','notice'], a:'<p>He is open to design leadership roles (Head of Design, Design Director) and Staff or Principal Product Designer roles in India: Bengaluru, Hyderabad or Pune.</p>', go:()=>'<a href="#contact">Get in touch</a>'},
+ {k:['contact','reach','email','mail','connect','linkedin','call','talk to','message','phone'], a:'<p>The quickest way is LinkedIn. Some work is shared in person rather than published, so ask him for a walkthrough.</p>', go:()=>goLink(LI,'Message on LinkedIn')+(EMAIL?'<a href="mailto:'+EMAIL+'">'+esc(EMAIL)+'</a>':'')},
+ {k:['salary','compensation','pay','ctc','expected','package'], a:'<p>That\'s best discussed with Kishore directly. Reach him on LinkedIn.</p>', go:()=>goLink(LI,'LinkedIn')},
+ {k:['best','favourite','favorite','proud','strongest','flagship','start with','recommend a'], a:'<p>For AI and agentic work, start with Klaar. For measurable business impact, Mesh.ai. For complex enterprise workflows, ServiceNow security incident response.</p>', go:()=>goCase('klaar','Klaar')+goCase('mesh','Mesh.ai')+goCase('snow','ServiceNow')},
+ {k:['hi','hello','hey','hola','namaste','good morning','good evening'], a:'<p>Hello! What would you like to know: his projects, experience, AI work or availability?</p>'},
+ {k:['thanks','thank you','thx','great','cool','awesome','nice'], a:'<p>Glad to help. If you\'d like to talk to Kishore himself, LinkedIn is quickest.</p>', go:()=>goLink(LI,'LinkedIn')}
+];
+const norm = t => ' ' + t.toLowerCase().replace(/[^a-z0-9+\- ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
+const answer = q => {
+ const t = norm(q); let best = null, score = 0;
+ kb.forEach((it, idx) => {
+  let s = 0;
+  it.k.forEach(w => { if (t.includes(' ' + w + ' ') || (w.length > 4 && t.includes(w))) s += w.includes(' ') ? 3 : 2; });
+  if (idx >= 3 && idx <= 10) s *= 3;   // a named company or product beats a generic topic
+  if (s > score) { score = s; best = it; }
+ });
+ if (!best) return {a:'<p>I only know what\'s on this site, and I don\'t have that one. Try asking about a company (Mesh.ai, ServiceNow, SolarWinds, Freshworks, Klaar, Times Card, Airtel), his AI work, leadership, results, or availability.</p>', go:()=>goLink(LI,'Ask Kishore on LinkedIn')};
+ return best;
+};
+const log = document.getElementById('log'), form = document.getElementById('askform'), qi = document.getElementById('q'), sugg = document.getElementById('sugg');
+const add = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
+let busy = false;
+const ask = q => {
+ q = q.trim(); if (!q || busy) return; busy = true;
+ add('me-msg', esc(q)); qi.value = '';
+ const wait = add('ag', '<div class="typing" aria-label="Typing"><i></i><i></i><i></i></div>');
+ setTimeout(() => {
+  const r = answer(q), go = r.go ? r.go() : '';
+  wait.innerHTML = r.a + (go ? '<div class="go">' + go + '</div>' : '');
+  log.scrollTop = log.scrollHeight; busy = false;
+ }, still ? 0 : 550);
+};
+form.addEventListener('submit', e => { e.preventDefault(); ask(qi.value); });
+const starters = ['What AI products has he designed?','Tell me about Mesh.ai','How does he lead teams?','Is he open to new roles?','Show his biggest results','How do I contact him?'];
+sugg.innerHTML = starters.map(s => '<button type="button">' + esc(s) + '</button>').join('');
+sugg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+log.addEventListener('click', e => {
+ const b = e.target.closest('[data-case]'); if (!b) return;
+ const c = document.getElementById('case-' + b.dataset.case); if (!c) return;
+ c.scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'center'});
+ setTimeout(() => { if (!c.classList.contains('open')) flip(c); }, still ? 0 : 600);
+});
+const fab = document.getElementById('fab'), askBox = document.getElementById('ask');
+const fabObs = new IntersectionObserver(es => es.forEach(en => fab.classList.toggle('show', !en.isIntersecting)), {threshold: 0.1});
+fabObs.observe(askBox);
+fab.addEventListener('click', e => { e.preventDefault(); askBox.scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'center'}); setTimeout(() => qi.focus({preventScroll:true}), still ? 0 : 500); });
+
 }
 </script>
+<script type="module">const h=self.claude?.hot,q=document.getElementById('q');if(h&&q){q.addEventListener('input',()=>h.snapshot(()=>({q:q.value})));h.ready(d=>{if(d&&d.q)q.value=d.q})}</script>
 </body>
 </html>

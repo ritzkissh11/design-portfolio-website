@@ -3,7 +3,8 @@
 A single-page portfolio website for Kishore Khaware, hands-on design leader for AI-first enterprise products.
 
 ## What's in it
-- Hero with an illustrated agent chat ("Agents propose. People decide.")
+- Hero with a working portfolio guide: visitors ask about projects, experience, AI work, leadership or availability and get answers with links to the matching case card. It's scripted (no API key, works on GitHub Pages); edit its answers in the `kb` array.
+- A floating "Ask about my work" button brings the guide back from anywhere on the page
 - Six case files — Mesh.ai, ServiceNow, SolarWinds, Freshworks, Klaar, Times Card — as gradient cards that tilt under the cursor, count up their headline number, and flip in 3D to show the description, takeaway and results
 - Career path, four design beliefs (tabbed), impact grid, recommendations, talks and contact
 
