@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#121314);--ink:light-dark(#141518,#f1f0ec);--mute:light-dark(#55575c,#a9aab0);--line:light-dark(#dddcd6,#2d2f33);--card:light-dark(#ffffff,#1c1d20);--blue:#1f45d6;--blue2:light-dark(#1f45d6,#7d9bff);--rust:#c2541f}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#141518,#f1f0ec);--mute:light-dark(#55575c,#a9aab0);--line:light-dark(#dddcd6,#2d2f33);--card:light-dark(#ffffff,#1c1d20);--blue:#1f45d6;--blue2:light-dark(#1f45d6,#7d9bff);--rust:#c2541f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -30,7 +30,8 @@ a{color:inherit}a:focus-visible,button:focus-visible,[role=tab]:focus-visible{ou
 <body>
 
 <style>
-nav.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);transition:box-shadow .25s}
+nav.top.scrolled{box-shadow:0 6px 24px -12px rgba(10,15,30,.28)}
 nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);max-width:none}
 nav.top .me{font:700 18px "Google Sans","Google Sans Flex",system-ui,sans-serif;text-decoration:none;letter-spacing:-.02em}
 nav.top ul{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:0;padding:0;align-items:center;font-size:15px}
@@ -44,16 +45,16 @@ nav.top .btn{min-height:40px;padding:0 16px}
 </div></nav>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(40px,6vw,88px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 .status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;color:var(--mute);margin:0 0 28px}
 .status i{width:8px;height:8px;border-radius:50%;background:#1f9d62;box-shadow:0 0 0 4px color-mix(in srgb,#1f9d62 22%,transparent)}
-.hero h1{font-size:clamp(44px,6.4vw,88px);font-weight:600}
-.hero h1 .nm{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.02em;color:var(--mute);margin-bottom:14px}
-.hero .lede{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:52ch;margin:28px 0 0}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero h1{font-size:clamp(36px,4.2vw,60px);font-weight:600}
+.hero h1 .nm{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.02em;color:var(--mute);margin-bottom:10px}
+.hero .lede{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:52ch;margin:18px 0 0}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .hero .ctas .btn.fill{background:var(--blue);border-color:var(--blue);color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:8px 20px;margin:40px 0 0;padding:20px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute);list-style:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute);list-style:none}
 .chips b{color:var(--ink);font-weight:600}
 /* agent panel */
 .stage{position:relative;border-radius:32px;padding:clamp(20px,3vw,36px);background:linear-gradient(160deg,#1f45d6,#14309c);color:#fff;overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:center}
@@ -79,18 +80,19 @@ nav.top .btn{min-height:40px;padding:0 16px}
 .cap{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;font-size:15px}
 .cap b{font:600 20px "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.02em}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.stage{min-height:0}
+.stage{min-height:0;padding:clamp(16px,2vw,24px)}
+.stage .cap{margin-top:14px}
 .app .bar>span:nth-child(2){display:flex;flex-direction:column;line-height:1.2}.app .bar .sub{font:400 12px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#6b6d73;margin:2px 0 0;margin-left:0}
 .app .bar .on{margin-left:auto;font:500 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#1f9d62}
-#log{height:clamp(260px,38vh,360px);overflow-y:auto;scroll-behavior:smooth}
+#log{height:clamp(190px,28vh,260px);overflow-y:auto;scroll-behavior:smooth}
 .ag a{color:#1f45d6;font-weight:600}.ag p{margin:0 0 6px}.ag p:last-child{margin:0}.ag ul{margin:6px 0;padding-left:18px}
 .ag .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .ag .go a,.ag .go button{all:unset;cursor:pointer;font:600 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;padding:7px 12px;border-radius:999px;background:#1f45d6;color:#fff}
 .ag .go a:focus-visible,.ag .go button:focus-visible,.sugg button:focus-visible{outline:3px solid #7d9bff;outline-offset:2px}
-.sugg{display:flex;gap:6px;overflow-x:auto;padding:0 18px 12px;scrollbar-width:none}
+.sugg{display:flex;gap:6px;overflow-x:auto;padding:0 24px 12px;scrollbar-width:none}
 .sugg button{all:unset;cursor:pointer;flex:none;font:500 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid #d9d8d2;color:#141518;min-height:20px}
 .sugg button:hover{border-color:#1f45d6;color:#1f45d6}
-.ask{display:flex;gap:8px;padding:12px;border-top:1px solid #ecebe6}
+.ask{display:flex;gap:8px;padding:12px 24px 16px;border-top:1px solid #ecebe6}
 .ask input{flex:1;font:16px "Google Sans","Google Sans Flex",system-ui,sans-serif;padding:12px 14px;border-radius:999px;border:1.5px solid #d9d8d2;background:#fafaf8;color:#141518;min-height:46px}
 .ask input:focus{outline:none;border-color:#1f45d6;background:#fff}
 .ask button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;background:#1f45d6;color:#fff;display:grid;place-items:center;font:600 20px "Google Sans","Google Sans Flex",system-ui,sans-serif}
@@ -101,9 +103,8 @@ nav.top .btn{min-height:40px;padding:0 16px}
 .tag{position:absolute;z-index:2;background:#ffe14d;color:#141518;font:600 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;padding:6px 10px;border-radius:8px;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 .tag.t1{left:14px;top:18px;transform:rotate(-4deg)}.tag.t2{right:18px;bottom:96px;transform:rotate(3deg);background:#fff}
 </style>
-<header id="top" class="band"><div class="wrap hero">
+<header id="top" class="band" style="padding-block:clamp(20px,2.4vw,32px) clamp(16px,2vw,24px)"><div class="wrap hero">
 <div>
-<p class="status"><i></i>Open to design leadership and Staff roles</p>
 <h1><span class="nm">Hi, I’m Kishore</span>I turn high-stakes workflows into <em class="s">intelligent</em> products that users can trust.</h1>
 <p class="lede">A hands-on design leader with 16+ years in security, HR-tech, ITSM, fintech and telecom. I design what sits behind the screens: what the agent suggests, what the person approves, and how both recover when it gets things wrong.</p>
 <div class="ctas"><a class="btn fill" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
@@ -156,7 +157,7 @@ nav.top .btn{min-height:40px;padding:0 16px}
 .case.open .nums span{opacity:1;transform:none}
 @media (hover:none){.case .side::before{display:none}}
 </style>
-<section id="work" class="band"><div class="wrap">
+<section id="work" class="band" style="padding-top:clamp(24px,2.6vw,36px)"><div class="wrap">
 <div class="head"><h2>Six case <em class="s">files</em>.</h2><p>Each one started as a messy, high-stakes workflow. Tap a card to flip it for the numbers, or open the full story and the working prototype.</p></div>
 <div class="grid" id="cases"></div>
 </div></section>
@@ -178,7 +179,7 @@ nav.top .btn{min-height:40px;padding:0 16px}
 <style>
 #path{background:var(--card);border-block:1px solid var(--line)}
 .path{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.path li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,2fr) auto;gap:8px 28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.path li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,240px) minmax(0,1fr) 120px;gap:8px 28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
 .path .c{font:600 22px "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.02em}.path .r{font-weight:500}.path .d{color:var(--mute);font-size:15px}
 .path .y{justify-self:end;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--bg);white-space:nowrap}
 .path li:first-child .y{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue2)}
@@ -337,7 +338,7 @@ nav.top .btn{min-height:40px;padding:0 16px}
 </div>
 <div class="mails"><span class="lab">Contact me</span><div data-mails></div></div>
 <div class="foot">
-<div><span>Recently</span>Design Manager, SolarWinds · Head of Design, Klaar</div>
+<div><span>Recently</span>Design Manager, SolarWinds</div>
 <div><span>Before</span>Mesh.ai · Times Internet · ServiceNow · Freshworks · Airtel</div>
 <div><span>Elsewhere</span><a href="https://www.linkedin.com/in/kishore-khaware-433aa17/">LinkedIn</a> · <a href="https://adplist.org/">ADPList</a></div>
 </div>
@@ -460,7 +461,6 @@ grid.querySelectorAll('[data-count]').forEach(el => seen.observe(el));
 
 const path = [
  ['SolarWinds','Design Manager (hands-on)','UX for the Service Desk product, including a conversational requester bot for employee IT support.','2026'],
- ['Klaar','Head of Design','An AI-driven performance platform: agentic goal creation, OKRs and talent development, on a new design system.','2026'],
  ['Mesh.ai','Head of Design','Built the design team from one to five and led the app redesign hands-on.','2022 – 2026'],
  ['Times Internet','Chief Design Manager','Times Card payments app, Ad Campaign Manager and the Times of India app.','2021 – 2022'],
  ['ServiceNow','Staff UX Designer','Security incident response, MITRE ATT&CK threat intelligence and regulatory compliance.','2019 – 2021'],
@@ -517,9 +517,9 @@ const goCase = (id, label) => '<button type="button" data-case="'+id+'">'+(label
 const goLink = (href, label) => href ? '<a href="'+href+'">'+label+' ↗</a>' : '';
 const LI = 'https://www.linkedin.com/in/kishore-khaware-433aa17/';
 const kb = [
- {k:['who','about','introduce','summary','yourself','kishore','overview','tell me'], a:'<p>Kishore is a hands-on design leader with 16+ years building AI-first enterprise products across security, HR-tech, ITSM, fintech and telecom.</p><p>He has led design at Mesh.ai and Klaar, managed Service Desk UX at SolarWinds, and worked at ServiceNow, Freshworks, Times Internet and Airtel.</p>', go:()=>'<a href="#work">See the work</a><a href="#path">See the path</a>'},
+ {k:['who','about','introduce','summary','yourself','kishore','overview','tell me'], a:'<p>Kishore is a hands-on design leader with 16+ years building AI-first enterprise products across security, HR-tech, ITSM, fintech and telecom.</p><p>He led design at Mesh.ai, managed Service Desk UX at SolarWinds, and worked at ServiceNow, Freshworks, Times Internet and Airtel.</p>', go:()=>'<a href="#work">See the work</a><a href="#path">See the path</a>'},
  {k:['project','projects','work','portfolio','case','cases','studies','study','examples'], a:'<p>Six case files on this site:</p><ul><li>Mesh.ai: goal portfolio management (−42% support tickets)</li><li>ServiceNow: security incident response (18% faster)</li><li>SolarWinds: Service Desk requester bot</li><li>Freshworks: Freshbots bot builder (+25% agent efficiency)</li><li>Klaar: agentic goal creation</li><li>Times Card: payments app (1.5× engagement)</li></ul><p>Ask about any of them by name.</p>', go:()=>'<a href="#work">Go to the projects</a>'},
- {k:['experience','career','history','background','years','jobs','roles','worked','companies','resume','cv'], a:'<p>16+ years, from visual designer to head of design:</p><ul><li>SolarWinds, Design Manager (2026)</li><li>Klaar, Head of Design (2026)</li><li>Mesh.ai, Head of Design (2022 – 2026)</li><li>Times Internet, Chief Design Manager (2021 – 2022)</li><li>ServiceNow, Staff UX Designer (2019 – 2021)</li><li>Freshworks, Lead Product Designer (2018 – 2019)</li><li>Bharti Airtel, Lead UI/UX Designer (2015 – 2018)</li><li>Earlier: Snapdeal and Directi (2011 – 2015)</li></ul>', go:()=>'<a href="#path">See the full path</a>'+(CV_URL?'<a href="'+CV_URL+'">Download CV</a>':'')},
+ {k:['experience','career','history','background','years','jobs','roles','worked','companies','resume','cv'], a:'<p>16+ years, from visual designer to head of design:</p><ul><li>SolarWinds, Design Manager (2026)</li><li>Mesh.ai, Head of Design (2022 – 2026)</li><li>Times Internet, Chief Design Manager (2021 – 2022)</li><li>ServiceNow, Staff UX Designer (2019 – 2021)</li><li>Freshworks, Lead Product Designer (2018 – 2019)</li><li>Bharti Airtel, Lead UI/UX Designer (2015 – 2018)</li><li>Earlier: Snapdeal and Directi (2011 – 2015)</li></ul>', go:()=>'<a href="#path">See the full path</a>'+(CV_URL?'<a href="'+CV_URL+'">Download CV</a>':'')},
  {k:['mesh','goal portfolio','check-in','checkin','okr'], a:'<p><b>Mesh.ai, Head of Design (2022 – 2026).</b> As part of the founding team he built design from one person to five and led the app redesign hands-on.</p><p>Results: −42% customer support tickets with retention held at 100%, NPS up 120%, customer satisfaction up 35%, and load time down 33% with a WCAG-aligned design system.</p>', go:()=>goCase('mesh')+goLink(deckOf('mesh'),'Case study')+goLink(protoOf('mesh'),'Prototype')},
  {k:['servicenow','service now','secops','security','incident','sir','mitre','analyst','soc'], a:'<p><b>ServiceNow, Staff UX Designer (2019 – 2021).</b> He designed the Agent Workspace for Security Incident Response, so analysts can triage critical incidents within SLA. Tasks got 18% faster.</p><p>His MITRE ATT&amp;CK threat-intelligence work won the SecOps Q4 Innovation Award and supported multi-million-dollar product adoption.</p>', go:()=>goCase('snow')+goLink(deckOf('snow'),'Case study')+goLink(protoOf('snow'),'Prototype')},
  {k:['solarwinds','solar winds','itsm','service desk','requester','it support','ticketing','helpdesk'], a:'<p><b>SolarWinds, Design Manager, hands-on (2026).</b> He led UX for the Service Desk product, including a conversational requester bot. Employees describe an IT problem in plain words and get a fix or a ticket, without learning the ticketing system.</p>', go:()=>goCase('sw')+goLink(deckOf('sw'),'Case study')+goLink(protoOf('sw'),'Prototype')},
@@ -586,6 +586,9 @@ const fabObs = new IntersectionObserver(es => es.forEach(en => fab.classList.tog
 fabObs.observe(askBox);
 fab.addEventListener('click', e => { e.preventDefault(); askBox.scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'center'}); setTimeout(() => qi.focus({preventScroll:true}), still ? 0 : 500); });
 
+const topNav = document.querySelector('nav.top');
+const onScroll = () => topNav.classList.toggle('scrolled', scrollY > 4);
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
 }
 </script>
 <script type="module">const h=self.claude?.hot,q=document.getElementById('q');if(h&&q){q.addEventListener('input',()=>h.snapshot(()=>({q:q.value})));h.ready(d=>{if(d&&d.q)q.value=d.q})}</script>
