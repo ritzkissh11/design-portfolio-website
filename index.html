@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kishore Khaware portfolio</title>
+<meta name="claude:search" content="A product design leader's portfolio website with a large headline, an illustrated AI agent chat in the hero, a grid of gradient case-study cards that tilt under the cursor and flip over to show results with one big number each, a career path list, interactive design beliefs, an impact grid and a blue contact panel. Similar to a personal designer portfolio or case-file landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#121314);--ink:light-dark(#141518,#f1f0ec);--mute:light-dark(#55575c,#a9aab0);--line:light-dark(#dddcd6,#2d2f33);--card:light-dark(#ffffff,#1c1d20);--blue:#1f45d6;--blue2:light-dark(#1f45d6,#7d9bff);--rust:#c2541f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Google Sans","Google Sans Flex",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.03em;line-height:1.05;margin:0}
+em.s{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+a{color:inherit}a:focus-visible,button:focus-visible,[role=tab]:focus-visible{outline:3px solid var(--blue2);outline-offset:3px;border-radius:8px}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px/1 "Google Sans","Google Sans Flex",system-ui,sans-serif;text-decoration:none;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
+.btn.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.head{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px 48px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.head h2{font-size:clamp(40px,6vw,72px);font-weight:600}.head p{margin:0;color:var(--mute);max-width:52ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);max-width:none}
+nav.top .me{font:700 18px "Google Sans","Google Sans Flex",system-ui,sans-serif;text-decoration:none;letter-spacing:-.02em}
+nav.top ul{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:0;padding:0;align-items:center;font-size:15px}
+nav.top ul a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+nav.top .btn{min-height:40px;padding:0 16px}
+@media(max-width:560px){nav.top .hide{display:none}}
+</style>
+<nav class="top" aria-label="Primary"><div class="wrap">
+<a class="me" href="#top">Kishore Khaware</a>
+<ul><li class="hide"><a href="#work">Work</a></li><li class="hide"><a href="#path">Path</a></li><li class="hide"><a href="#beliefs">Beliefs</a></li><li><a href="#contact">Contact</a></li><li data-cv><a class="btn fill" href="#" data-cvlink>Download CV</a></li></ul>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(40px,6vw,88px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;color:var(--mute);margin:0 0 28px}
+.status i{width:8px;height:8px;border-radius:50%;background:#1f9d62;box-shadow:0 0 0 4px color-mix(in srgb,#1f9d62 22%,transparent)}
+.hero h1{font-size:clamp(44px,6.4vw,88px);font-weight:600}
+.hero h1 .nm{display:block;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:10px;text-decoration-style:dotted;text-decoration-color:var(--mute)}
+.hero .lede{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:52ch;margin:28px 0 0}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero .ctas .btn.fill{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px 20px;margin:40px 0 0;padding:20px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute);list-style:none}
+.chips b{color:var(--ink);font-weight:600}
+/* agent panel */
+.stage{position:relative;border-radius:32px;padding:clamp(20px,3vw,36px);background:linear-gradient(160deg,#1f45d6,#14309c);color:#fff;overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:center}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.4px);background-size:22px 22px}
+.stage::after{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-160px;border-radius:50%;border:1px solid rgba(255,255,255,.25);box-shadow:0 0 0 60px rgba(255,255,255,.04),0 0 0 120px rgba(255,255,255,.03)}
+.app{position:relative;z-index:1;background:#fff;color:#141518;border-radius:20px;box-shadow:0 30px 60px -20px rgba(5,12,40,.55),0 0 0 1px rgba(255,255,255,.3);overflow:hidden}
+.app .bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #ecebe6;font:600 14px "Google Sans","Google Sans Flex",system-ui,sans-serif}
+.app .bar .av{width:26px;height:26px;border-radius:8px;background:#141518;display:grid;place-items:center}
+.app .bar .av::after{content:"";width:10px;height:10px;border-radius:50%;background:#7d9bff;box-shadow:0 0 0 3px rgba(125,155,255,.35)}
+.app .bar small{margin-left:auto;font:500 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#1f9d62}
+.msgs{padding:18px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.45}
+.me-msg{align-self:flex-end;background:#141518;color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px;max-width:80%}
+.ag{align-self:flex-start;background:#f2f1ec;padding:12px 14px;border-radius:16px 16px 16px 4px;max-width:92%}
+.draft{margin-top:10px;background:#fff;border:1.5px dashed #1f45d6;border-radius:12px;padding:12px 14px}
+.draft b{display:block;font:600 15px "Google Sans","Google Sans Flex",system-ui,sans-serif;margin-bottom:6px}
+.kr{display:flex;align-items:center;gap:8px;font-size:13px;color:#55575c;margin-top:4px}
+.kr i{flex:none;width:8px;height:8px;border-radius:2px;background:#1f45d6}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.acts span{font:600 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid #141518}
+.acts span:first-child{background:#1f45d6;border-color:#1f45d6;color:#fff}
+.typing{display:flex;gap:4px;padding:4px 2px}.typing i{width:6px;height:6px;border-radius:50%;background:#9a9ba0;animation:b 1.2s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.cap{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;font-size:15px}
+.cap b{font:600 20px "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.02em}
+.tag{position:absolute;z-index:2;background:#ffe14d;color:#141518;font:600 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;padding:6px 10px;border-radius:8px;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.tag.t1{left:14px;top:18px;transform:rotate(-4deg)}.tag.t2{right:18px;bottom:96px;transform:rotate(3deg);background:#fff}
+</style>
+<header id="top" class="band"><div class="wrap hero">
+<div>
+<p class="status"><i></i>Open to design leadership and Staff roles · Bengaluru, Hyderabad, Pune</p>
+<h1><span class="nm">Kishore Khaware</span> designs AI that users can <em class="s">trust</em>.</h1>
+<p class="lede">A hands-on design leader with 16+ years in security, HR-tech, ITSM, fintech and telecom. I design what sits behind the screens: what the agent suggests, what the person approves, and how both recover when it gets things wrong.</p>
+<div class="ctas"><a class="btn fill" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
+<ul class="chips"><li><b>16+ years</b> hands-on</li><li><b>100M+</b> users reached</li><li><b>1 → 5</b> team built at Mesh.ai</li><li><b>Top-rated</b> ADPList mentor</li></ul>
+</div>
+<figure class="stage" aria-label="Illustration: an AI agent drafts a goal and offers Accept or Refine, so the person makes the call">
+<span class="tag t1">Agent proposes</span>
+<div class="app" aria-hidden="true">
+<div class="bar"><span class="av"></span>Goal assistant<small>● Drafting</small></div>
+<div class="msgs">
+<div class="me-msg">Help me set a goal for my team this quarter.</div>
+<div class="ag">From your team's last cycle, here's a draft:
+<div class="draft"><b>Cut time-to-first-response in half</b>
+<div class="kr"><i></i>Median first response under 4 hours</div>
+<div class="kr"><i></i>Self-service resolves 30% of requests</div>
+<div class="kr"><i></i>Weekly check-in, every Friday</div>
+<div class="acts"><span>Accept</span><span>Refine</span><span>Start over</span></div></div></div>
+<div class="ag"><div class="typing"><i></i><i></i><i></i></div></div>
+</div></div>
+<span class="tag t2">Person decides</span>
+<figcaption class="cap"><b>Agents propose. People decide.</b><span>The idea under most of my recent work.</span></figcaption>
+</figure>
+</div></header>
+
+<style>
+#work{background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.case{position:relative;perspective:1400px;min-height:580px;color:var(--i)}
+.case .flip{position:relative;display:grid;height:100%;min-height:inherit;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--f,0deg)));transition:transform .7s cubic-bezier(.34,1.3,.64,1)}
+.case.open{--f:180deg}.case.hot .flip{transition:transform .15s ease-out}.case.open.hot .flip{transition:transform .7s cubic-bezier(.34,1.3,.64,1)}
+.case .side{grid-area:1/1;position:relative;border-radius:28px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;min-height:100%;background:var(--g);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04);transition:box-shadow .3s}
+.case .back{transform:rotateY(180deg);gap:18px}
+.case .side::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%);opacity:0;transition:opacity .3s}
+.case.hot .side::before{opacity:1}.case.hot .side{box-shadow:0 30px 60px -28px rgba(10,15,40,.55)}
+.case .side>*{position:relative}
+.case .co{font:700 30px/1 "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.03em}.case .pr{font-size:17px;margin-top:4px;opacity:.85}
+.case .big{font:600 clamp(64px,8vw,116px)/.92 "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.055em;margin-top:auto;padding-top:48px;font-variant-numeric:tabular-nums}
+.case .th{font:600 clamp(19px,1.9vw,23px)/1.3 "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.015em;margin:16px 0 0;max-width:30ch}
+.case .meta{font-size:14px;opacity:.78;margin:14px 0 0}
+.case .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.case .btn{min-height:46px;font-size:14px;padding:0 18px;transition:transform .2s,background .2s}
+.case .btn:hover{transform:translateY(-2px)}
+.case .btn.fill{background:var(--i);color:var(--c);border-color:var(--i)}
+.case .tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none;font-size:13px}
+.case .tags li{border:1px solid currentColor;border-radius:999px;padding:3px 10px;opacity:.8}
+.case .hint{position:absolute;top:clamp(24px,3vw,40px);right:clamp(24px,3vw,40px);font-size:13px;opacity:.7}
+.back dl{margin:8px 0 0;display:grid;gap:18px}.back dt{font-size:14px;opacity:.75}.back dd{margin:4px 0 0;font:500 18px/1.45 "Google Sans","Google Sans Flex",system-ui,sans-serif}
+.nums{display:flex;flex-wrap:wrap;gap:8px}.nums span{border:1.5px solid currentColor;border-radius:12px;padding:8px 12px;font:600 15px "Google Sans","Google Sans Flex",system-ui,sans-serif;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.case.open .nums span{opacity:1;transform:none}
+@media (hover:none){.case .side::before{display:none}}
+</style>
+<section id="work" class="band"><div class="wrap">
+<div class="head"><h2>Six case <em class="s">files</em>.</h2><p>Each one started as a messy, high-stakes workflow. Tap a card to flip it for the numbers, or open the full story and the working prototype.</p></div>
+<div class="grid" id="cases"></div>
+</div></section>
+
+<style>
+.archive{margin-top:20px;border-radius:28px;border:1.5px dashed var(--line);padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:24px 40px;align-items:center}
+@media(max-width:820px){.archive{grid-template-columns:minmax(0,1fr)}}
+.archive .n{font:600 72px/1 "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.05em;color:var(--blue2)}
+.archive h3{font-size:26px;font-weight:600}.archive ul{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.archive li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+</style>
+<div class="band" style="padding-top:0"><div class="wrap"><article class="archive">
+<div><div class="n">+7</div><div style="color:var(--mute);font-size:15px">from the archive</div></div>
+<div><h3>More stories, best told in person.</h3><ul>
+<li>My Airtel home screen refresh</li><li>Airtel Payments Bank & UPI</li><li>ServiceNow Regulatory Intelligence</li><li>MITRE ATT&amp;CK threat intelligence</li><li>Times of India app</li><li>Snapdeal seller storefront</li><li>Talk.to & Flock at Directi</li></ul></div>
+<a class="btn" href="https://www.linkedin.com/in/kishore-khaware-433aa17/">Ask me for the rest →</a>
+</article></div></div>
+
+<style>
+#path{background:var(--card);border-block:1px solid var(--line)}
+.path{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.path li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,2fr) auto;gap:8px 28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.path .c{font:600 22px "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.02em}.path .r{font-weight:500}.path .d{color:var(--mute);font-size:15px}
+.path .y{justify-self:end;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--bg);white-space:nowrap}
+.path li:first-child .y{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue2)}
+@media(max-width:760px){.path li{grid-template-columns:minmax(0,1fr) auto}.path .r{grid-column:1}.path .d{grid-column:1/-1}.path .y{grid-row:1;grid-column:2}}
+</style>
+<section id="path" class="band"><div class="wrap">
+<div class="head"><h2>The <em class="s">path</em>.</h2><p>From graphic designer to head of design. The titles changed; the job stayed the same: make complicated work feel calm.</p></div>
+<ol class="path" id="pathlist"></ol>
+</div></section>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
+@media(max-width:820px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabs button{all:unset;cursor:pointer;border-top:2px solid var(--line);padding:16px 4px 6px;font:600 17px/1.3 "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.01em;color:var(--mute);min-height:44px}
+.tabs button em{display:block;font:italic 30px/1 "Instrument Serif",serif;margin-bottom:8px}
+.tabs button[aria-selected=true]{border-color:var(--blue2);color:var(--ink)}.tabs button[aria-selected=true] em{color:var(--blue2)}
+.belief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:820px){.belief{grid-template-columns:minmax(0,1fr)}}
+.viz{border-radius:28px;background:var(--card);border:1px solid var(--line);min-height:340px;padding:32px;display:flex;align-items:center;justify-content:center}
+.belief h3{font-size:clamp(30px,3.6vw,44px);font-weight:600}.belief p{color:var(--mute);font-size:18px;max-width:46ch}
+.belief .k{font:italic 64px/1 "Instrument Serif",serif;color:var(--blue2);margin-bottom:14px}
+.bars{width:100%;max-width:380px;display:grid;gap:14px}.bars div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.bars span{height:28px;border-radius:8px;background:var(--line)}.bars .a span{background:var(--blue)}
+.dots{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;justify-content:center}.dots i{width:44px;height:44px;border-radius:50%;background:var(--blue);opacity:.25}.dots i.on{opacity:1}.dots i:first-child{width:64px;height:64px;opacity:1;background:var(--ink)}
+.ruler{position:relative;width:100%;max-width:360px;aspect-ratio:4/3;border:1.5px solid var(--ink);border-radius:16px;padding:28px;display:grid;gap:12px;align-content:start}
+.ruler span{height:14px;border-radius:4px;background:var(--line)}.ruler span:first-child{height:22px;width:70%;background:var(--ink)}
+.ruler b{position:absolute;font:600 12px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#fff;background:var(--rust);padding:2px 6px;border-radius:4px}
+</style>
+<section id="beliefs" class="band"><div class="wrap">
+<div class="head"><h2>Four <em class="s">beliefs</em>.</h2><p>How I work, and what a team gets when I join. Pick one.</p></div>
+<div class="tabs" role="tablist" aria-label="Four beliefs" id="tabs"></div>
+<div class="belief" role="tabpanel" id="panel" aria-live="polite"></div>
+</div></section>
+
+<style>
+#impact{background:var(--card);border-block:1px solid var(--line)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.bento{grid-template-columns:minmax(0,1fr)}}
+.tile{border-radius:24px;border:1px solid var(--line);background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.tile .src{font-size:13px;color:var(--mute)}.tile .v{font:600 clamp(44px,4.4vw,60px)/1 "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.045em;margin-top:auto}
+.tile .w{font-size:15px}
+.tile.hero2{grid-column:span 2;grid-row:span 2;background:#141518;color:#fff;border:0}
+.tile.hero2 .src{color:#b5b6bb}.tile.hero2 .v{font-size:clamp(72px,9vw,128px);color:#7d9bff}
+@media(max-width:520px){.tile.hero2{grid-column:auto;grid-row:auto}}
+.tile.rec{grid-column:span 2}.tile.rec ul{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:10px}
+.tile.rec li{display:flex;gap:12px;font-size:15px}.tile.rec li b{flex:0 0 52px;font-family:"Google Sans","Google Sans Flex",system-ui,sans-serif}
+@media(max-width:520px){.tile.rec{grid-column:auto}}
+</style>
+<section id="impact" class="band"><div class="wrap">
+<div class="head"><h2>At <em class="s">scale</em>.</h2><p>Measured results from shipped work, as reported by the teams at the time.</p></div>
+<div class="bento">
+<div class="tile hero2"><span class="src">Bharti Airtel · My Airtel app</span><span class="v">100M+</span><span class="w" style="font-size:18px">downloads at a 4.3★ rating, plus Airtel Payments Bank and UPI for 100M+ active users. Where I learned that small decisions repeat a hundred million times.</span></div>
+<div class="tile"><span class="src">Mesh.ai · app redesign</span><span class="v">−42%</span><span class="w">customer support tickets, retention held at 100%</span></div>
+<div class="tile"><span class="src">Mesh.ai · data-led design</span><span class="v">+120%</span><span class="w">NPS, with customer satisfaction up 35%</span></div>
+<div class="tile"><span class="src">Freshworks · Freshbots</span><span class="v">+25%</span><span class="w">support agent efficiency</span></div>
+<div class="tile"><span class="src">ServiceNow · SecOps</span><span class="v">18%</span><span class="w">faster task completion for security analysts</span></div>
+<div class="tile"><span class="src">Times Card</span><span class="v">1.5×</span><span class="w">app engagement; +30% retention, +60% new users</span></div>
+<div class="tile"><span class="src">Leadership</span><span class="v">1 → 5</span><span class="w">design team built at Mesh.ai, 100% OKR completion</span></div>
+<div class="tile rec"><span class="src">Recognition</span><ul>
+<li><b>2023</b>Top-rated mentor on ADPList, designers in 15 countries</li>
+<li><b>2020</b>ServiceNow SecOps Q4 Innovation Award, MITRE ATT&amp;CK</li>
+<li><b>2019</b>Curated SAASD at Freshworks: 8 speakers, 500+ attendees</li>
+<li><b>2016</b>Gold Award, Airtel Apps campaign</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.voices{grid-template-columns:minmax(0,1fr)}}
+.voices figure{margin:0;border-radius:24px;padding:28px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:24px}
+.voices blockquote{margin:0;font:500 clamp(19px,1.8vw,22px)/1.4 "Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.01em}
+.voices blockquote::before{content:"“";display:block;font:italic 72px/.6 "Instrument Serif",serif;color:var(--blue2);margin-bottom:8px}
+.voices figcaption{margin-top:auto;font-size:14px;color:var(--mute)}.voices figcaption b{display:block;color:var(--ink);font-size:15px}
+.talks{margin-top:56px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px 48px}
+@media(max-width:820px){.talks{grid-template-columns:minmax(0,1fr)}}
+.talks h3{font-size:32px;font-weight:600}.talks ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.talks a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:44px}
+.talks a span:last-child{color:var(--mute);font-size:14px;white-space:nowrap}
+</style>
+<section id="voices" class="band"><div class="wrap">
+<div class="head"><h2>In their <em class="s">words</em>.</h2><p>From LinkedIn recommendations by people I've managed and worked for.</p></div>
+<div class="voices">
+<figure><blockquote>He combines strong design judgment with practical product thinking, and challenges assumptions.</blockquote><figcaption><b>Rohan Zala</b>Reported to Kishore at Mesh.ai</figcaption></figure>
+<figure><blockquote>He encouraged me to focus on solving the right problems rather than just polishing outputs.</blockquote><figcaption><b>Harsha Peddinti</b>Reported to Kishore at Mesh.ai</figcaption></figure>
+<figure><blockquote>Ask him for 2 different approaches and he will come up with at least 4 or 5.</blockquote><figcaption><b>Rupesh Kumar</b>Managed Kishore at Bharti Airtel</figcaption></figure>
+</div>
+<div class="talks"><h3>Talks &amp; podcasts</h3><ul>
+<li><a href="https://youtu.be/3wOMfSBJKYk"><span>Reviving traction and retention by redesigning products</span><span>Hello Meets ↗</span></a></li>
+<li><a href="https://youtu.be/U8_ll9Bw6o4"><span>Designing for mass-market and niche audiences</span><span>UX Now ↗</span></a></li>
+<li><a href="https://www.youtube.com/live/lciteHp8XoI"><span>DXS 22, lightning talks</span><span>UMO Design ↗</span></a></li>
+<li><a href="https://www.youtube.com/live/p0bjcPcu1t8"><span>Achieving heights in UI/UX</span><span>Engine Boggie ↗</span></a></li>
+<li><a href="https://youtu.be/5RryG8TFUqo"><span>UX for kids, an Indian perspective</span><span>Digital Influx ↗</span></a></li>
+</ul></div>
+</div></section>
+
+<style>
+.hello{position:relative;overflow:hidden;border-radius:32px;background:var(--blue);color:#fff;padding:clamp(32px,6vw,80px)}
+.hello::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.25);box-shadow:0 0 0 70px rgba(255,255,255,.05)}
+.hello h2{font-size:clamp(56px,9vw,120px);font-weight:600;position:relative}
+.hello p{font-size:18px;max-width:52ch;color:#dfe5ff;position:relative}
+.hello .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;position:relative}
+.hello .btn.fill{background:#fff;color:var(--blue);border-color:#fff}
+.hello .foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.25);font-size:15px;position:relative}
+.hello .foot span{display:block;font-size:13px;color:#bccaff;margin-bottom:4px}
+@media(max-width:720px){.hello .foot{grid-template-columns:minmax(0,1fr)}}
+#copied{font-size:14px;align-self:center}
+</style>
+<section id="contact" class="band"><div class="wrap"><div class="hello">
+<h2>Say <em class="s">hello</em>.</h2>
+<p>Hiring for a design leader, or a Staff designer who can lead? Some work is shared in person rather than published, so ask for a walkthrough.</p>
+<div class="row">
+<a class="btn fill" href="https://www.linkedin.com/in/kishore-khaware-433aa17/">Message me on LinkedIn ↗</a>
+<span data-mail hidden><a class="btn" href="#" id="mail"></a> <button class="btn" type="button" id="copy">Copy email</button></span>
+<a class="btn" href="#" data-cvlink data-cv>Download CV</a>
+<span id="copied" role="status"></span>
+</div>
+<div class="foot">
+<div><span>Recently</span>Design Manager, SolarWinds · Head of Design, Klaar</div>
+<div><span>Before</span>Mesh.ai · Times Internet · ServiceNow · Freshworks · Airtel</div>
+<div><span>Elsewhere</span><a href="https://www.linkedin.com/in/kishore-khaware-433aa17/">LinkedIn</a> · <a href="https://adplist.org/">ADPList</a></div>
+</div>
+</div></div></section>
+
+<style>
+footer{padding:0 max(5vw,16px) 48px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;border-top:1px solid var(--line);padding-top:32px;font-size:14px;color:var(--mute)}
+footer b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+footer .end{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+<footer><div class="wrap">
+<div><b>Now</b>Looking for the next team to build with.</div>
+<div><b>Type</b>Google Sans for everything you read; Instrument Serif italic for the one word that matters.</div>
+<div><b>Colour</b>One blue for action, warm paper for calm, a gradient per case.</div>
+<div><b>Made with</b>Designed by me, built with Claude.</div>
+<div class="end"><span>© 2026 Kishore Khaware</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
+
+<script>
+{
+/* Fill these in to switch on the email and CV buttons */
+const EMAIL = '';
+const CV_URL = '';
+
+const deck = k => 'https://www.figma.com/deck/' + k;
+const gh = p => 'https://ritzkissh11.github.io/' + p;
+const cases = [
+ {id:'klaar', wide:1, c:'#141518', i:'#f4f3ef', p:'#24262b', co:'Klaar', pr:'Agentic goal creation', big:'1 chat', th:'replaces the blank goal form. The agent drafts; employees turn priorities into measurable goals.', meta:'HR-tech · Head of Design · 2026', tags:['Agentic AI','Human in the loop','Prototype'],
+  deck:deck('uB0WAlubZQDHtsx4s4Ag8x/Klaar-Goal-Agentic-Experience-presentation'), proto:gh('-portfolio-klaar/klaar-agentic-goals.html'),
+  desc:'How the Ask Klaar agent helps people draft, refine and commit to goals, with the person in control at each step.', take:'Helping employees turn priorities into measurable goals.', nums:['Agent drafts, person approves','Design system for scale'],
+  shot:'<span class="lbl">Ask Klaar</span><div style="background:#fff;color:#141518;border-radius:14px;padding:12px 14px;align-self:flex-end;max-width:80%">Draft a goal from my Q1 priorities</div><div style="background:#34373d;border-radius:14px;padding:12px 14px;max-width:90%">Here are 3 options. Pick one and I\'ll add key results.<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap"><span style="background:#7d9bff;color:#0b1433;border-radius:999px;padding:5px 10px;font-weight:600">Use this</span><span style="border:1px solid #f4f3ef;border-radius:999px;padding:5px 10px">Edit</span></div></div>'},
+ {id:'sw', wide:1, c:'#ffe2cf', i:'#2a1408', p:'#fff6ef', co:'SolarWinds', pr:'Service Desk requester bot', big:'1 front door', th:'for every IT request. Ask in plain words, get a fix or a ticket.', meta:'ITSM · Design Manager (hands-on) · 2026', tags:['Conversational AI','ITSM','Self-service'],
+  deck:deck('slU2mDTSlfb33t9f28Jpub/SolarWinds-ITSM-Requester-Bot-presentation'), proto:gh('solarwinds-requester-bot/index.html'),
+  desc:'A conversational way into IT support, so employees can resolve or log issues without learning the ticketing system.', take:'Helping employees resolve IT issues through self-service.', nums:['Plain-language requests','Fix first, ticket second'],
+  shot:'<span class="lbl">Requester bot</span><div style="background:#2a1408;color:#fff;border-radius:14px;padding:12px 14px;align-self:flex-end;max-width:80%">My VPN keeps dropping</div><div style="background:#fff;border-radius:14px;padding:12px 14px;max-width:90%">Two articles usually fix this. Want to try them, or should I raise a ticket?<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap"><span style="border:1px solid #2a1408;border-radius:999px;padding:5px 10px">Show fixes</span><span style="background:#c2541f;color:#fff;border-radius:999px;padding:5px 10px;font-weight:600">Raise ticket</span></div></div>'},
+ {id:'mesh', c:'#dbe5ff', i:'#0b1a3d', co:'Mesh.ai', pr:'Goal portfolio management', big:'−42%', th:'support tickets after the redesign, with customer retention held at 100%.', meta:'HR-tech · Head of Design · 2022–2026', tags:['Employee enablement','Goal management','B2B SaaS'],
+  deck:deck('LjraLEz9eTE3qxeiZqNkYs/Mesh-Goal-Portfolio-mgmt-presentation'), proto:gh('mesh-goal-checkin-experience/goal-checkin-prototype.html'),
+  desc:'Bring goals into view so teams can understand how priorities connect, from individual goals to the wider portfolio.', take:'Making goal check-ins a weekly habit.', nums:['100% retention','−42% tickets','+35% CSAT','NPS +120%','−33% load time']},
+ {id:'snow', c:'#ffffff', i:'#141518', co:'ServiceNow', pr:'Security incident response', big:'18%', th:'faster task completion for analysts triaging critical incidents.', meta:'Security operations · Staff UX Designer · 2019–2021', tags:['Security','Enterprise SaaS','Award winner'],
+  deck:deck('gYMtZniMFTYaAJNwK0h9ot/Servicenow---Agent-Workspace--Security-Incident-Response_presentation'), proto:gh('Servicenow-Agent-Workspace/index.html'),
+  desc:'A clearer Agent Workspace for SecOps analysts, so the right incident gets worked first, plus the MITRE ATT&CK threat-intelligence tool.', take:'Helping analysts triage critical incidents within SLA.', nums:['18% faster tasks','Q4 Innovation Award','Multi-million-dollar adoption']},
+ {id:'fresh', c:'#1f45d6', i:'#ffffff', co:'Freshworks', pr:'Freshbots bot builder', big:'+25%', th:'support agent efficiency, with bots non-technical teams build themselves.', meta:'Conversational AI · Lead Product Designer · 2018–2019', tags:['Conversational AI','No-code','B2B SaaS'],
+  deck:deck('mQ39jKXZOzZNQvPKk5jYxe/Freshbots--Bot-Builder-AI-workflow-Presentation'),
+  desc:'The admin bot builder and its API configuration, an agent-assist bot, and the handoff between customer, bot and human agent.', take:'Letting non-technical teams build their own bots.', nums:['+25% agent efficiency','−15% resolution time']},
+ {id:'times', c:'#fff0b3', i:'#2b2200', co:'Times Card', pr:'Payments app, web and mobile', big:'1.5×', th:'app engagement, shaped by data rather than opinion.', meta:'Fintech · Chief Design Manager · 2021–2022', tags:['Fintech','Web & mobile','B2C'],
+  deck:deck('6QzHQEkqk9xUy2NuOjT3tf/Times-Card-Portfolio---Presentation'),
+  desc:'A data-led redesign bringing card payments, controls and rewards into one app across mobile and web.', take:'Bringing card payments, controls and rewards into one app.', nums:['1.5× engagement','+40% daily actives','+30% retention','+60% new users']}
+];
+const order = ['mesh','snow','sw','fresh','klaar','times'];
+cases.sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id));
+const grad = {
+ mesh:['#3F8EA1','#C4E7ED','dark'], snow:['#4D7B68','#CDEFDF','dark'], sw:['#FF6200','#FFA56D','dark'],
+ fresh:['#213565','#98B8FF','light'], klaar:['#0E1FA5','#B997FF','light'], times:['#010101','#898787','light']
+};
+cases.forEach(x => {
+ x.wide = 0; x.shot = '';
+ const [a,b,t] = grad[x.id];
+ /* the end of the gradient that the text sits on fills the lower left; the other colour glows from the top right */
+ x.bg = t === 'dark' ? 'linear-gradient(210deg,'+a+' 0%,'+b+' 62%)' : 'linear-gradient(30deg,'+a+' 40%,'+b+' 100%)';
+ x.c = t === 'dark' ? b : a;
+ x.i = t === 'dark' ? '#0d1512' : '#ffffff';
+});
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const links = x => '<a class="btn fill" href="'+x.deck+'">Case study ↗</a>' + (x.proto ? '<a class="btn" href="'+x.proto+'">Prototype ↗</a>' : '');
+const card = x => {
+ const flipBtn = (open, label) => '<button class="btn" type="button" data-flip aria-expanded="'+open+'" aria-controls="case-'+x.id+'">'+label+'</button>';
+ const front = '<div class="front side"><span class="hint" aria-hidden="true">Flip for numbers ↻</span><div class="co">'+esc(x.co)+'</div><div class="pr">'+esc(x.pr)+'</div><ul class="tags">'+x.tags.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><div class="big" data-count="'+esc(x.big)+'">'+esc(x.big)+'</div><p class="th">'+esc(x.th)+'</p><p class="meta">'+esc(x.meta)+'</p><div class="row">'+links(x)+flipBtn(false,'See the numbers')+'</div></div>';
+ const back = '<div class="back side" aria-hidden="true"><div class="co">'+esc(x.co)+'</div><dl><div><dt>What it is</dt><dd>'+esc(x.desc)+'</dd></div><div><dt>Takeaway</dt><dd style="font-weight:600;font-size:22px">'+esc(x.take)+'</dd></div><div><dt>The numbers</dt><dd class="nums">'+x.nums.map((n,k)=>'<span style="transition-delay:'+(0.35+k*0.08)+'s">'+esc(n)+'</span>').join('')+'</dd></div></dl><div class="row" style="margin-top:auto">'+links(x)+flipBtn(true,'Flip back')+'</div></div>';
+ return '<article class="case" id="case-'+x.id+'" aria-label="'+esc(x.co)+', '+esc(x.pr)+'" style="--c:'+x.c+';--i:'+x.i+';--g:'+x.bg+'"><div class="flip">'+front+back+'</div></article>';
+};
+const grid = document.getElementById('cases');
+grid.innerHTML = cases.map(card).join('');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flip = c => {
+ const open = c.classList.toggle('open');
+ const f = c.querySelector('.front'), b = c.querySelector('.back');
+ f.setAttribute('aria-hidden', open); b.setAttribute('aria-hidden', !open);
+ f.inert = open; b.inert = !open;
+ setTimeout(() => { const t = c.querySelector(open ? '.back [data-flip]' : '.front [data-flip]'); t && t.focus({preventScroll:true}); }, still ? 0 : 350);
+};
+grid.querySelectorAll('.back').forEach(b => { b.inert = true; });
+grid.addEventListener('click', e => {
+ const b = e.target.closest('[data-flip]'); if (b) { flip(b.closest('.case')); return; }
+ if (e.target.closest('a,button')) return;
+ const c = e.target.closest('.case'); if (c && !c.classList.contains('open')) flip(c);
+});
+grid.addEventListener('keydown', e => { if (e.key === 'Escape') { const c = e.target.closest('.case.open'); if (c) flip(c); } });
+if (!still && matchMedia('(hover:hover)').matches) {
+ grid.addEventListener('pointermove', e => {
+  const c = e.target.closest('.case'); if (!c) return;
+  const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+  c.classList.add('hot');
+  c.style.setProperty('--rx', ((0.5 - py) * 7).toFixed(2) + 'deg');
+  c.style.setProperty('--ry', ((px - 0.5) * 9 * (c.classList.contains('open') ? -1 : 1)).toFixed(2) + 'deg');
+  const s = c.classList.contains('open') ? 1 - px : px;
+  c.style.setProperty('--mx', (s * 100).toFixed(1) + '%'); c.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+ });
+ grid.addEventListener('pointerout', e => {
+  const c = e.target.closest('.case'); if (!c || c.contains(e.relatedTarget)) return;
+  c.classList.remove('hot'); c.style.setProperty('--rx','0deg'); c.style.setProperty('--ry','0deg');
+ });
+}
+const countUp = el => {
+ const full = el.dataset.count, m = full.match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
+ if (!m || still) return;
+ const end = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length, t0 = performance.now(), dur = 1100;
+ const step = now => {
+  const k = Math.min(1, (now - t0) / dur), v = end * (1 - (1 - k) ** 3);
+  el.textContent = m[1] + v.toFixed(dec) + m[3];
+  if (k < 1) requestAnimationFrame(step); else el.textContent = full;
+ };
+ requestAnimationFrame(step);
+};
+const seen = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { countUp(en.target); seen.unobserve(en.target); } }), {threshold: 0.6});
+grid.querySelectorAll('[data-count]').forEach(el => seen.observe(el));
+
+const path = [
+ ['SolarWinds','Design Manager (hands-on)','UX for the Service Desk product, including a conversational requester bot for employee IT support.','2026'],
+ ['Klaar','Head of Design','An AI-driven performance platform: agentic goal creation, OKRs and talent development, on a new design system.','2026'],
+ ['Mesh.ai','Head of Design','Built the design team from one to five and led the app redesign hands-on.','2022 – 2026'],
+ ['Times Internet','Chief Design Manager','Times Card payments app, Ad Campaign Manager and the Times of India app.','2021 – 2022'],
+ ['ServiceNow','Staff UX Designer','Security incident response, MITRE ATT&CK threat intelligence and regulatory compliance.','2019 – 2021'],
+ ['Freshworks','Lead Product Designer','Freshbots bot builder and agent assist; Freshdesk and Freshcaller workflows.','2018 – 2019'],
+ ['Bharti Airtel','Lead UI/UX Designer','My Airtel app, Airtel Payments Bank and UPI; built and managed the design team.','2015 – 2018'],
+ ['Earlier','Designer, co-founder','Snapdeal, Directi (Talk.to, Flock), a studio of my own, and Tangence, where it started.','2005 – 2015']
+];
+document.getElementById('pathlist').innerHTML = path.map(r => '<li><span class="c">'+esc(r[0])+'</span><span class="r">'+esc(r[1])+'</span><span class="d">'+esc(r[2])+'</span><span class="y">'+esc(r[3])+'</span></li>').join('');
+
+const beliefs = [
+ {t:'Agents propose. People decide.', p:'The more that\'s at stake, the more a person should be the one who decides. I design the preview, the approve step and the undo path, so automation earns trust instead of assuming it.',
+  v:'<div style="width:100%;max-width:380px;display:grid;gap:12px"><div style="border:1.5px dashed var(--blue2);border-radius:14px;padding:16px"><b style="font-family:Google Sans">Suggested: close 14 duplicate tickets</b><div style="color:var(--mute);font-size:14px;margin-top:4px">Preview what changes before anything happens</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="btn" style="background:var(--blue);color:#fff;border-color:var(--blue);min-height:40px">Approve</span><span class="btn" style="min-height:40px">Review each</span><span class="btn" style="min-height:40px;border-style:dashed">Undo for 30 days</span></div></div>'},
+ {t:'Craft matters, always.', p:'Strategy that ships badly is still a bad experience. I stay hands-on at leadership level: in the file, in the spacing, in the empty and error states nobody asked for.',
+  v:'<div class="ruler"><span></span><span></span><span style="width:85%"></span><span style="width:60%"></span><b style="left:28px;top:6px">24</b><b style="right:-14px;top:60px;background:var(--blue)">16</b></div>'},
+ {t:'Measure what changed.', p:'Design decisions get argued with data, not opinion. Analytics and A/B tests go into the plan from day one, so we know whether the redesign worked.',
+  v:'<div class="bars"><div><span style="all:unset">Before</span><span style="width:100%"></span></div><div class="a"><span style="all:unset">After</span><span style="width:58%"></span></div><p style="margin:4px 0 0;font-size:14px;color:var(--mute)">Support tickets at Mesh.ai, before and after the redesign: −42%</p></div>'},
+ {t:'Lift others, don\'t stand above them.', p:'Design leadership is about lifting others. I grew a founding team from one to five and mentor designers in 15 countries, and the best measure is how they grow without me.',
+  v:'<div class="dots"><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>'}
+];
+const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+const nums = ['One','Two','Three','Four'];
+tabs.innerHTML = beliefs.map((b,i) => '<button role="tab" id="tab'+i+'" aria-controls="panel" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'"><em>'+nums[i]+'</em>'+esc(b.t)+'</button>').join('');
+const show = i => {
+ [...tabs.children].forEach((t,j) => { t.setAttribute('aria-selected', j===i); t.tabIndex = j===i ? 0 : -1; });
+ panel.setAttribute('aria-labelledby','tab'+i);
+ panel.innerHTML = '<div class="viz" aria-hidden="true">'+beliefs[i].v+'</div><div><div class="k">'+nums[i]+'</div><h3>'+esc(beliefs[i].t)+'</h3><p>'+esc(beliefs[i].p)+'</p></div>';
+};
+show(0);
+tabs.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) show([...tabs.children].indexOf(b)); });
+tabs.addEventListener('keydown', e => {
+ const i = [...tabs.children].indexOf(document.activeElement); if (i < 0) return;
+ const n = e.key === 'ArrowRight' ? (i+1)%4 : e.key === 'ArrowLeft' ? (i+3)%4 : -1;
+ if (n >= 0) { e.preventDefault(); show(n); tabs.children[n].focus(); }
+});
+
+document.querySelectorAll('[data-cv]').forEach(el => { if (!CV_URL) el.hidden = true; });
+document.querySelectorAll('[data-cvlink]').forEach(a => { if (CV_URL) a.href = CV_URL; });
+if (EMAIL) {
+ const m = document.getElementById('mail'); m.textContent = EMAIL; m.href = 'mailto:' + EMAIL;
+ document.querySelector('[data-mail]').hidden = false;
+ document.getElementById('copy').addEventListener('click', async () => {
+  const s = document.getElementById('copied');
+  try { await navigator.clipboard.writeText(EMAIL); s.textContent = 'Copied.'; } catch (err) { s.textContent = EMAIL; }
+ });
+}
+}
+</script>
+</body>
+</html>
