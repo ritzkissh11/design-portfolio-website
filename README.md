@@ -14,4 +14,4 @@ Everything lives in `index.html` (plain HTML, CSS and JavaScript, no build step)
 - Contact emails are in `EMAILS` at the top of the script; the CV button points to `Kishore_Khaware_Resume.pdf` in this repo (replace the file to update it).
 
 ## Publishing with GitHub Pages
-Settings → Pages → Build and deployment → Deploy from a branch → `main` / root. The site will appear at `https://ritzkissh11.github.io/Design-Portfolio-Website/`.
+Settings → Pages → Build and deployment → Deploy from a branch → `main` / root. The site will appear at `https://ritzkissh11.github.io/design-portfolio-website/`.
