@@ -40,7 +40,7 @@ nav.top .btn{min-height:40px;padding:0 16px}
 </style>
 <nav class="top" aria-label="Primary"><div class="wrap">
 <a class="me" href="#top">Kishore Khaware</a>
-<ul><li class="hide"><a href="#work">Work</a></li><li class="hide"><a href="#path">Path</a></li><li class="hide"><a href="#beliefs">Beliefs</a></li><li class="hide"><a href="#lead">How I lead</a></li><li><a href="#contact">Contact</a></li><li data-cv><a class="btn fill" href="#" data-cvlink>Download CV</a></li></ul>
+<ul><li class="hide"><a href="#work">Work</a></li><li class="hide"><a href="#path">Path</a></li><li class="hide"><a href="#beliefs">Beliefs</a></li><li class="hide"><a href="#lead">How I lead</a></li><li class="cm"><button class="cmbtn" type="button" id="cmbtn" aria-expanded="false" aria-controls="cmenu">Contact me <span aria-hidden="true">▾</span></button><div class="cmenu" id="cmenu" hidden><p>Email me at</p><div data-mails></div></div></li><li data-cv><a class="btn fill" href="#" data-cvlink download>Download CV</a></li></ul>
 </div></nav>
 
 <style>
@@ -104,7 +104,7 @@ nav.top .btn{min-height:40px;padding:0 16px}
 <header id="top" class="band"><div class="wrap hero">
 <div>
 <p class="status"><i></i>Open to design leadership and Staff roles</p>
-<h1><span class="nm">Hi, I’m Kishore</span>I turn high-stakes workflows into <em class="s">intelligent</em> products.</h1>
+<h1><span class="nm">Hi, I’m Kishore</span>I turn high-stakes workflows into <em class="s">intelligent</em> products that users can trust.</h1>
 <p class="lede">A hands-on design leader with 16+ years in security, HR-tech, ITSM, fintech and telecom. I design what sits behind the screens: what the agent suggests, what the person approves, and how both recover when it gets things wrong.</p>
 <div class="ctas"><a class="btn fill" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
 <ul class="chips"><li><b>16+ years</b> hands-on</li><li><b>100M+</b> users reached</li><li><b>1 → 5</b> team built at Mesh.ai</li><li><b>Top-rated</b> ADPList mentor</li></ul>
@@ -314,16 +314,27 @@ nav.top .btn{min-height:40px;padding:0 16px}
 .hello .foot span{display:block;font-size:13px;color:#bccaff;margin-bottom:4px}
 @media(max-width:720px){.hello .foot{grid-template-columns:minmax(0,1fr)}}
 #copied{font-size:14px;align-self:center}
+.cm{position:relative}
+.cmbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;font:15px "Google Sans","Google Sans Flex",system-ui,sans-serif}
+.cmbtn:focus-visible{outline:3px solid var(--blue2);outline-offset:3px;border-radius:8px}
+.cmenu{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,86vw);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.35)}
+.cmenu p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.mrow{display:flex;align-items:center;gap:8px;padding:6px 0}.mrow a{flex:1;font-weight:600;text-decoration:none;overflow-wrap:anywhere;min-height:36px;display:flex;align-items:center}
+.mrow button{all:unset;cursor:pointer;font:600 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid currentColor}
+.mrow button:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.hello .mails{position:relative;margin-top:28px;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.12);max-width:560px}
+.hello .mails .lab{display:block;font:600 18px "Google Sans","Google Sans Flex",system-ui,sans-serif;margin-bottom:6px}.hello .mrow a{color:#fff;font-size:17px}
+
 </style>
 <section id="contact" class="band"><div class="wrap"><div class="hello">
 <h2>Say <em class="s">hello</em>.</h2>
 <p>Hiring for a design leader, or a Staff designer who can lead? Some work is shared in person rather than published, so ask for a walkthrough.</p>
 <div class="row">
 <a class="btn fill" href="https://www.linkedin.com/in/kishore-khaware-433aa17/">Message me on LinkedIn ↗</a>
-<span data-mail hidden><a class="btn" href="#" id="mail"></a> <button class="btn" type="button" id="copy">Copy email</button></span>
-<a class="btn" href="#" data-cvlink data-cv>Download CV</a>
+<a class="btn" href="#" data-cvlink data-cv download>Download CV ↓</a>
 <span id="copied" role="status"></span>
 </div>
+<div class="mails"><span class="lab">Contact me</span><div data-mails></div></div>
 <div class="foot">
 <div><span>Recently</span>Design Manager, SolarWinds · Head of Design, Klaar</div>
 <div><span>Before</span>Mesh.ai · Times Internet · ServiceNow · Freshworks · Airtel</div>
@@ -348,8 +359,9 @@ footer .end{grid-column:1/-1;display:flex;justify-content:space-between;flex-wra
 <script>
 {
 /* Fill these in to switch on the email and CV buttons */
-const EMAIL = '';
-const CV_URL = '';
+const EMAILS = ['kishore_khaware@yahoo.com','ritzkissh11@gmail.com'];
+const EMAIL = EMAILS[0];
+const CV_URL = 'Kishore_Khaware_Resume.pdf';
 
 const deck = k => 'https://www.figma.com/deck/' + k;
 const gh = p => 'https://ritzkissh11.github.io/' + p;
@@ -483,14 +495,18 @@ tabs.addEventListener('keydown', e => {
 
 document.querySelectorAll('[data-cv]').forEach(el => { if (!CV_URL) el.hidden = true; });
 document.querySelectorAll('[data-cvlink]').forEach(a => { if (CV_URL) a.href = CV_URL; });
-if (EMAIL) {
- const m = document.getElementById('mail'); m.textContent = EMAIL; m.href = 'mailto:' + EMAIL;
- document.querySelector('[data-mail]').hidden = false;
- document.getElementById('copy').addEventListener('click', async () => {
-  const s = document.getElementById('copied');
-  try { await navigator.clipboard.writeText(EMAIL); s.textContent = 'Copied.'; } catch (err) { s.textContent = EMAIL; }
- });
-}
+const mailRows = EMAILS.map(m => '<div class="mrow"><a href="mailto:'+m+'">'+m+'</a><button type="button" data-copy="'+m+'" aria-label="Copy '+m+'">Copy</button></div>').join('');
+document.querySelectorAll('[data-mails]').forEach(el => { el.innerHTML = mailRows; });
+document.addEventListener('click', async e => {
+ const b = e.target.closest('[data-copy]'); if (!b) return;
+ try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Select it'; }
+ setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+});
+const cmb = document.getElementById('cmbtn'), cmenu = document.getElementById('cmenu');
+const setMenu = open => { cmenu.hidden = !open; cmb.setAttribute('aria-expanded', open); };
+cmb.addEventListener('click', e => { e.stopPropagation(); setMenu(cmenu.hidden); if (!cmenu.hidden) cmenu.querySelector('a').focus(); });
+document.addEventListener('click', e => { if (!cmenu.hidden && !e.target.closest('.cm')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cmenu.hidden) { setMenu(false); cmb.focus(); } });
 /* ---------- Portfolio guide ---------- */
 const deckOf = id => (cases.find(c => c.id === id) || {}).deck;
 const protoOf = id => (cases.find(c => c.id === id) || {}).proto;
@@ -521,7 +537,7 @@ const kb = [
  {k:['skill','skills','tools','figma','prototype','prototyping','research','strategy','expertise','strengths'], a:'<p>Strengths: UX strategy, research, interaction and visual design, prototyping (his case studies come with working HTML prototypes), design systems, and AI and conversational UX. Domains: security, HR-tech, ITSM, fintech, telecom and SaaS.</p>'},
  {k:['education','study','studied','degree','course','certification','certified','university','college','iit','ciid'], a:'<p>Bachelor in Information Technology from IGNOU. Summer schools in interaction design and HCI at the Copenhagen Institute of Interaction Design, an HCI programme at IIT Bombay, and HFI certifications as a Usability Analyst and User Experience Analyst. He also took a UX design course at General Assembly in 2024.</p>'},
  {k:['open to','new role','new roles','hiring him','available','availability','open','looking','job','role','opportunity','opportunities','relocate','location','where','based','bengaluru','bangalore','hyderabad','pune','delhi','ncr','gurugram','gurgaon','noida','remote','notice'], a:'<p>He is open to design leadership roles (Head of Design, Design Director) and Staff or Principal Product Designer roles in India: Bengaluru, Hyderabad, Pune or Delhi NCR.</p>', go:()=>'<a href="#contact">Get in touch</a>'},
- {k:['contact','reach','email','mail','connect','linkedin','call','talk to','message','phone'], a:'<p>The quickest way is LinkedIn. Some work is shared in person rather than published, so ask him for a walkthrough.</p>', go:()=>goLink(LI,'Message on LinkedIn')+(EMAIL?'<a href="mailto:'+EMAIL+'">'+esc(EMAIL)+'</a>':'')},
+ {k:['contact','reach','email','mail','connect','linkedin','call','talk to','message','phone'], a:'<p>Email him at kishore_khaware@yahoo.com or ritzkissh11@gmail.com, or message him on LinkedIn. Some work is shared in person rather than published, so ask him for a walkthrough.</p>', go:()=>EMAILS.map(m=>'<a href="mailto:'+m+'">'+m+'</a>').join('')+goLink(LI,'LinkedIn')},
  {k:['salary','compensation','pay','ctc','expected','package'], a:'<p>That\'s best discussed with Kishore directly. Reach him on LinkedIn.</p>', go:()=>goLink(LI,'LinkedIn')},
  {k:['best','favourite','favorite','proud','strongest','flagship','start with','recommend a'], a:'<p>For AI and agentic work, start with Klaar. For measurable business impact, Mesh.ai. For complex enterprise workflows, ServiceNow security incident response.</p>', go:()=>goCase('klaar','Klaar')+goCase('mesh','Mesh.ai')+goCase('snow','ServiceNow')},
  {k:['hi','hello','hey','hola','namaste','good morning','good evening'], a:'<p>Hello! What would you like to know: his projects, experience, AI work or availability?</p>'},
