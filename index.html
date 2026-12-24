@@ -361,7 +361,8 @@ footer .end{grid-column:1/-1;display:flex;justify-content:space-between;flex-wra
 /* Fill these in to switch on the email and CV buttons */
 const EMAILS = ['kishore_khaware@yahoo.com','ritzkissh11@gmail.com'];
 const EMAIL = EMAILS[0];
-const CV_URL = 'Kishore_Khaware_Resume.pdf';
+/* On GitHub Pages the CV downloads from this repo; anywhere else it opens on GitHub */
+const CV_URL = location.hostname.endsWith('github.io') ? 'Kishore_Khaware_Resume.pdf' : 'https://github.com/ritzkissh11/Design-Portfolio-Website/blob/main/Kishore_Khaware_Resume.pdf';
 
 const deck = k => 'https://www.figma.com/deck/' + k;
 const gh = p => 'https://ritzkissh11.github.io/' + p;
@@ -494,7 +495,7 @@ tabs.addEventListener('keydown', e => {
 });
 
 document.querySelectorAll('[data-cv]').forEach(el => { if (!CV_URL) el.hidden = true; });
-document.querySelectorAll('[data-cvlink]').forEach(a => { if (CV_URL) a.href = CV_URL; });
+document.querySelectorAll('[data-cvlink]').forEach(a => { if (CV_URL) a.href = CV_URL; if (/^https?:/.test(CV_URL)) a.removeAttribute('download'); });
 const mailRows = EMAILS.map(m => '<div class="mrow"><a href="mailto:'+m+'">'+m+'</a><button type="button" data-copy="'+m+'" aria-label="Copy '+m+'">Copy</button></div>').join('');
 document.querySelectorAll('[data-mails]').forEach(el => { el.innerHTML = mailRows; });
 document.addEventListener('click', async e => {
