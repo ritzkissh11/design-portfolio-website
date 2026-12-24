@@ -136,6 +136,7 @@ nav.top .btn{min-height:40px;padding:0 16px}
 .case.open{--f:180deg}.case.hot .flip{transition:transform .15s ease-out}.case.open.hot .flip{transition:transform .7s cubic-bezier(.34,1.3,.64,1)}
 .case .side{grid-area:1/1;position:relative;border-radius:28px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;min-height:100%;background:var(--g);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04);transition:box-shadow .3s}
 .case .back{transform:rotateY(180deg);gap:18px}
+.case.lite .side{text-shadow:0 1px 2px rgba(0,0,0,.28)}.case.lite .btn{text-shadow:none}
 .case .side::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%);opacity:0;transition:opacity .3s}
 .case.hot .side::before{opacity:1}.case.hot .side{box-shadow:0 30px 60px -28px rgba(10,15,40,.55)}
 .case .side>*{position:relative}
@@ -351,7 +352,7 @@ footer .end{grid-column:1/-1;display:flex;justify-content:space-between;flex-wra
 <footer><div class="wrap">
 <div><b>Now</b>Looking for the next team to build with.</div>
 <div><b>Type</b>Google Sans for everything you read; Instrument Serif italic for the one word that matters.</div>
-<div><b>Colour</b>One blue for action, warm paper for calm, a gradient per case.</div>
+<div><b>Colour</b>One blue for action, warm paper for calm, and a gradient per case from my Figma card library.</div>
 <div><b>Made with</b>Designed by me, built with Claude.</div>
 <div class="end"><span>© 2026 Kishore Khaware</span><a href="#top">Back to top ↑</a></div>
 </div></footer>
@@ -390,6 +391,7 @@ const cases = [
 ];
 const order = ['mesh','snow','sw','fresh','klaar','times'];
 cases.sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id));
+/* Card backgrounds come from the "Project card background" frames in the Card Management Figma file */
 const grad = {
  mesh:['#3F8EA1','#C4E7ED','dark'], snow:['#4D7B68','#CDEFDF','dark'], sw:['#FF6200','#FFA56D','dark'],
  fresh:['#213565','#98B8FF','light'], klaar:['#0E1FA5','#B997FF','light'], times:['#010101','#898787','light']
@@ -397,10 +399,10 @@ const grad = {
 cases.forEach(x => {
  x.wide = 0; x.shot = '';
  const [a,b,t] = grad[x.id];
- /* the end of the gradient that the text sits on fills the lower left; the other colour glows from the top right */
- x.bg = t === 'dark' ? 'linear-gradient(210deg,'+a+' 0%,'+b+' 62%)' : 'linear-gradient(30deg,'+a+' 40%,'+b+' 100%)';
+ x.bg = 'url(images/cards/' + x.id + '.jpg) center/cover no-repeat, linear-gradient(135deg,' + a + ',' + b + ')';
  x.c = t === 'dark' ? b : a;
  x.i = t === 'dark' ? '#0d1512' : '#ffffff';
+ x.lite = t === 'light';
 });
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const links = x => '<a class="btn fill" href="'+x.deck+'">Case study ↗</a>' + (x.proto ? '<a class="btn" href="'+x.proto+'">Prototype ↗</a>' : '');
@@ -408,7 +410,7 @@ const card = x => {
  const flipBtn = (open, label) => '<button class="btn" type="button" data-flip aria-expanded="'+open+'" aria-controls="case-'+x.id+'">'+label+'</button>';
  const front = '<div class="front side"><span class="hint" aria-hidden="true">Flip for numbers ↻</span><div class="co">'+esc(x.co)+'</div><div class="pr">'+esc(x.pr)+'</div><ul class="tags">'+x.tags.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><div class="big" data-count="'+esc(x.big)+'">'+esc(x.big)+'</div><p class="th">'+esc(x.th)+'</p><p class="meta">'+esc(x.meta)+'</p><div class="row">'+links(x)+flipBtn(false,'See the numbers')+'</div></div>';
  const back = '<div class="back side" aria-hidden="true"><div class="co">'+esc(x.co)+'</div><dl><div><dt>What it is</dt><dd>'+esc(x.desc)+'</dd></div><div><dt>Takeaway</dt><dd style="font-weight:600;font-size:22px">'+esc(x.take)+'</dd></div><div><dt>The numbers</dt><dd class="nums">'+x.nums.map((n,k)=>'<span style="transition-delay:'+(0.35+k*0.08)+'s">'+esc(n)+'</span>').join('')+'</dd></div></dl><div class="row" style="margin-top:auto">'+links(x)+flipBtn(true,'Flip back')+'</div></div>';
- return '<article class="case" id="case-'+x.id+'" aria-label="'+esc(x.co)+', '+esc(x.pr)+'" style="--c:'+x.c+';--i:'+x.i+';--g:'+x.bg+'"><div class="flip">'+front+back+'</div></article>';
+ return '<article class="case'+(x.lite?' lite':'')+'" id="case-'+x.id+'" aria-label="'+esc(x.co)+', '+esc(x.pr)+'" style="--c:'+x.c+';--i:'+x.i+';--g:'+x.bg+'"><div class="flip">'+front+back+'</div></article>';
 };
 const grid = document.getElementById('cases');
 grid.innerHTML = cases.map(card).join('');
