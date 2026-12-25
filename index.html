@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kishore Khaware portfolio</title>
-<meta name="claude:search" content="A product design leader's portfolio website with an ask-me search bar at the top that opens a chat guide, a large headline, six pastel gradient case-study cards each showing a product logo, a demo button and one key result, a career path list, a blue How I lead band on a three-part leadership framework, an impact grid and a contact panel. Similar to a personal designer portfolio landing page.">
+<meta name="claude:search" content="A product design leader's portfolio website with a greeting and an Ask about me button that opens a chat guide, a large headline, six soft pastel case-study cards each showing a product logo, a demo button and one key result, a career path list, a blue How I lead band on a three-part leadership framework, an impact grid and a contact panel. Similar to a personal designer portfolio landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
@@ -132,7 +132,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 .hero .hi{margin:0;font-size:clamp(26px,2.4vw,32px);color:var(--ink2)}
 .hero h1{font-weight:400;font-size:clamp(38px,4.4vw,60px);line-height:1.05;letter-spacing:-.02em;color:var(--ink2);max-width:22ch;margin-top:8px}
 .hero h1 b{font-weight:600}
-.hero .lede{margin:8px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:76ch;line-height:1.55}
+.hero .lede{margin:13px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:76ch;line-height:1.55}
 .stats{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:clamp(18px,1.8vw,24px);color:var(--ink2)}
 .stats b{font-weight:600;color:var(--ink)}
 .stats li+li::before{}@media(min-width:601px){.stats li+li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink);margin-right:16px;vertical-align:middle}}
@@ -141,7 +141,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 </style>
 <section id="top" class="band hero"><div class="wrap"><div class="in">
 <h1>I turn high-stakes workflows into <b>intelligent</b> products that <b>users</b> can trust.</h1>
-<p class="lede">A hands-on design leader with 16+ years in security, HR-tech, ITSM, fintech and telecom. I design what sits behind the screens: what the agent suggests, what the person approves, and how both recover when it gets things wrong.</p>
+<p class="lede">A hands-on design leader with 16+ years in security, HR-tech, ITSM, fintech and telecom. I design what sits behind the screens; what the agent suggests, what the person approves, and how both recover when it gets things wrong.</p>
 <ul class="stats"><li><b>16+ years</b> hands-on</li><li><b>100M+</b> users reached</li><li><b>Top-rated</b> ADPList mentor</li></ul>
 <div class="ctas"><a class="btn fill" href="#work">See Case Studies</a><a class="btn" href="#side">View Side Projects</a></div>
 </div></div></section>
@@ -210,24 +210,23 @@ body.asking .fab{opacity:0;pointer-events:none}
 #lead h2{color:#fff;font-size:clamp(40px,4.4vw,60px);font-weight:600;letter-spacing:-.02em}
 .fw{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 36px;padding:0;list-style:none;font-size:clamp(16px,1.5vw,20px)}.fw li:first-child{font-size:16px}
 .fw b{font-weight:600}.fw strong{font-weight:600;margin-right:2px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 @media(max-width:960px){.three{grid-template-columns:minmax(0,1fr)}}
 .e{border-radius:28px;padding:32px 36px;background:#fff;color:var(--ink2);display:flex;flex-direction:column;gap:14px}
-.e h3{font:500 clamp(38px,3.4vw,48px)/1 var(--f);letter-spacing:-.02em}
+.e h3{font:500 clamp(38px,3.4vw,48px)/1.25 var(--f);letter-spacing:-.02em;background:linear-gradient(90deg,#8c56ff,#5200ff);-webkit-background-clip:text;background-clip:text;color:transparent;justify-self:start;width:max-content;max-width:100%}
 .e h4{margin:0;font:600 18px var(--f)}
 .e p{margin:0;font-size:16px}
 .e ul{list-style:none;margin:auto 0 0;padding:16px 0 0;border-top:1px solid rgba(214,212,207,.4);display:grid;gap:8px}
 .e li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;font-size:14px;align-items:baseline}
 .e li b{font:600 20px var(--f)}
-.ai{margin-top:20px;border-radius:24px;background:linear-gradient(100deg,#d7c6ff,#e7ddff);color:var(--ink2);padding:20px 32px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 24px;align-items:center}
+.ai{margin-top:32px;border-radius:24px;background:#fff;color:var(--ink2);padding:20px 32px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 24px;align-items:center}
 .ai small{grid-column:1/-1;font:500 20px var(--f);background:linear-gradient(90deg,#8c56ff,#5200ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ai h3{font:600 clamp(28px,2.6vw,36px)/1.1 var(--f);letter-spacing:-.02em}
 .ai p{margin:0;font:500 16px/1.5 var(--f)}
 @media(max-width:820px){.ai{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="lead" class="band"><div class="wrap">
-<div class="head"><h2>How I lead.</h2></div>
-<ol class="fw"><li><strong>My 3E framework :</strong></li><li>1. <b>Efficiency</b> → we get there faster</li><li>2. <b>Effectiveness</b> → it's the right place</li><li>3. <b>Enablement</b> → the team can do it again</li></ol>
+<div class="head"><h2>I lead by 3E’s Framework.</h2></div>
 <div class="three">
 <article class="e"><h3>Efficiency</h3><h4>Remove the friction from making things.</h4><p>Shared systems, clear rituals and fast onboarding, so designers spend their time on the problem, not on rework.</p><ul><li><b>−33%</b>Load time from a responsive framework and WCAG design system at Mesh.ai</li><li><b>−20%</b>Time to productivity for new designers at ServiceNow</li></ul></article>
 <article class="e"><h3>Effectiveness</h3><h4>Ship what moves the outcome.</h4><p>Start from the problem behind the request, put analytics and A/B tests in the plan, and judge the work by what changed for users and the business.</p><ul><li><b>−42%</b>Support tickets after the Mesh.ai redesign, retention held at 100%</li><li><b>+40%</b>Daily active users through A/B testing on Times Card</li></ul></article>
@@ -245,9 +244,9 @@ body.asking .fab{opacity:0;pointer-events:none}
 .tile .src{font:500 16px var(--f);color:var(--ink2)}
 .tile .v{font:600 56px/1 var(--f);letter-spacing:-.02em;margin-top:auto;color:var(--vc,#141518)}
 .tile .w{font-size:14px;color:var(--vc,#141518)}
-.big{border-radius:24px;padding:32px;color:#fff;background:linear-gradient(125deg,#500506,#c61e1d);display:flex;flex-direction:column;gap:8px;min-height:419px}
-.big .brand{display:flex;align-items:center;gap:8px;font:600 32px var(--f)}.big .brand img{height:40px;width:auto;filter:brightness(0) invert(1)}
-.big .v{font:600 clamp(80px,9vw,128px)/1 var(--f);letter-spacing:-.03em;margin-top:auto}
+.big{border-radius:24px;padding:32px;color:#333;border:2px solid #ebd8d8;background:linear-gradient(125deg,#fff9f9,#fff6f6);display:flex;flex-direction:column;gap:8px;min-height:419px}
+.big .brand{display:flex;align-items:center;gap:12px;font:700 32px var(--f);color:#e20010}.big .brand img{height:40px;width:auto}
+.big .v{font:600 clamp(80px,9vw,128px)/1 var(--f);letter-spacing:-.03em;margin-top:auto;color:#e20010}
 .big p{margin:0;font-size:20px;max-width:540px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.05fr);gap:16px;margin-top:16px}
 @media(max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}}
@@ -259,16 +258,16 @@ body.asking .fab{opacity:0;pointer-events:none}
 <div class="bento">
 <div class="big"><div class="brand"><img src="images/airtel.png" alt="airtel">My Airtel app</div><span class="v">100M+</span><p>Downloads at a 4.3★ rating, plus Airtel Payments Bank and UPI for 100M+ active users. Where I learned that small decisions repeat a hundred million times.</p></div>
 <div class="tiles">
-<div class="tile" style="--g:linear-gradient(120deg,#9de5f5,#c9eaef);--vc:#004554"><span class="src">Mesh.ai · app redesign</span><span class="v">−42%</span><span class="w">Customer support tickets, retention held at 100%</span></div>
-<div class="tile" style="--g:linear-gradient(120deg,#9de5f5,#c9eaef)"><span class="src">Mesh.ai · data-led design</span><span class="v">+120%</span><span class="w">NPS, with customer satisfaction up 35%</span></div>
-<div class="tile" style="--g:linear-gradient(120deg,#bfd1ff,#c7d8ff)"><span class="src">Freshworks · Freshbots</span><span class="v">+25%</span><span class="w">support agent efficiency</span></div>
-<div class="tile" style="--g:linear-gradient(120deg,#8cdfbf,#6be4b6)"><span class="src">ServiceNow · SecOps</span><span class="v">18%</span><span class="w">faster task completion for security analysts</span></div>
+<div class="tile" style="--g:#f4fdff;--vc:#004554;border:1px solid #c9e0e5"><span class="src">Mesh.ai · app redesign</span><span class="v">−42%</span><span class="w">Customer support tickets, retention held at 100%</span></div>
+<div class="tile" style="--g:#f4fdff;border:1px solid #c9e0e5"><span class="src">Mesh.ai · data-led design</span><span class="v">+120%</span><span class="w">NPS, with customer satisfaction up 35%</span></div>
+<div class="tile" style="--g:#f7f9ff;border:1px solid #c4d5ff"><span class="src">Freshworks · Freshbots</span><span class="v">+25%</span><span class="w">support agent efficiency</span></div>
+<div class="tile" style="--g:#f6fffc;border:1px solid #c9ebde"><span class="src">ServiceNow · SecOps</span><span class="v">18%</span><span class="w">faster task completion for security analysts</span></div>
 </div>
 </div>
 <div class="row2">
-<div class="tile" style="--g:linear-gradient(120deg,#ffde6c,#fff2c6);border:1px solid #e9ca5a"><span class="src">Times Card</span><span class="v" style="font-size:54px">1.5×</span><span class="w">app engagement; +30% retention, +60% new users</span></div>
-<div class="tile" style="--g:linear-gradient(300deg,#fffaf6,#fdd8be);border:1px solid var(--line)"><span class="src">Leadership</span><span class="v" style="font-size:54px">1 → 5</span><span class="w">design team built at Mesh.ai, 100% OKR completion</span></div>
-<div class="tile rec" style="--g:linear-gradient(160deg,#f6f6f6,#e1e1e1);border:1px solid var(--line)"><span class="src">Recognition</span><ul><li><b>2023</b>Top-rated mentor on ADPList, designers in 15 countries</li><li><b>2020</b>ServiceNow SecOps Q4 Innovation Award, MITRE ATT&amp;CK</li><li><b>2019</b>Curated SAASD at Freshworks: 8 speakers, 500+ attendees</li><li><b>2016</b>Gold Award, Airtel Apps campaign</li></ul></div>
+<div class="tile" style="--g:#fffaf4;border:1px solid #ffe1bd"><span class="src">Times Card</span><span class="v" style="font-size:54px">1.5×</span><span class="w">app engagement; +30% retention, +60% new users</span></div>
+<div class="tile" style="--g:#f6f3fd;border:1px solid #dfd2ff"><span class="src">Leadership</span><span class="v" style="font-size:54px">1 → 5</span><span class="w">design team built at Mesh.ai, 100% OKR completion</span></div>
+<div class="tile rec" style="--g:rgba(247,247,247,.8);border:1px solid #dddcd6"><span class="src">Recognition</span><ul><li><b>2023</b>Top-rated mentor on ADPList, designers in 15 countries</li><li><b>2020</b>ServiceNow SecOps Q4 Innovation Award, MITRE ATT&amp;CK</li><li><b>2019</b>Curated SAASD at Freshworks: 8 speakers, 500+ attendees</li><li><b>2016</b>Gold Award, Airtel Apps campaign</li></ul></div>
 </div>
 </div></section>
 
@@ -302,7 +301,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 </div></section>
 
 <style>
-.frame{border-radius:24px;padding:clamp(16px,3vw,40px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 26px,rgba(255,255,255,0) 26px 52px),linear-gradient(160deg,#7c96f7 0%,#4d6ff3 45%,#2a55ee 100%)}
+.frame{border-radius:24px;padding:clamp(16px,3vw,40px);background:linear-gradient(160deg,rgba(0,50,242,.2),rgba(82,0,255,.2)),#5a7cf7 url("images/contact-tile.jpg") 0 0/164px 420px repeat}
 .hello{position:relative;overflow:hidden;border-radius:32px;background:#fff;color:var(--ink2);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:24px}
 .hello::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid #bccaff;pointer-events:none}
 .hello h2{font:400 clamp(64px,8vw,120px)/1 var(--f);letter-spacing:-.02em;position:relative}
@@ -311,6 +310,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 .hello .row .btn{color:var(--blue);border-color:var(--blue)}
 .mails{max-width:560px;padding:18px 20px;border-radius:20px;background:rgba(31,69,214,.08);position:relative}
 .mails .lab{display:block;font:600 16px var(--f);margin-bottom:6px}
+.mline{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.mline a{font:600 16px var(--f);color:var(--blue);text-decoration:none;overflow-wrap:anywhere}.mline a:hover{text-decoration:underline}.mline i{width:5px;height:5px;border-radius:50%;background:#333}
 .hello .foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:24px;border-top:1px solid #7d9bff;font-size:16px;position:relative}
 .hello .foot span{display:block;font:500 14px var(--f);color:var(--mute);margin-bottom:4px}
 @media(max-width:720px){.hello .foot{grid-template-columns:minmax(0,1fr)}}
@@ -319,7 +319,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 <h2>Say ‘hello’</h2>
 <p>Hiring for a design leader, or a Staff designer who can lead? Some work is shared in person rather than published, so ask for a walkthrough.</p>
 <div class="row"><a class="btn" href="https://www.linkedin.com/in/kishore-khaware-433aa17/">Message me on LinkedIn ↗</a><a class="btn" href="#" data-cvlink download>Download CV ↓</a></div>
-<div class="mails"><span class="lab">Contact me</span><div data-mails></div></div>
+<div class="mails"><span class="lab">Contact me</span><p class="mline"></p></div>
 <div class="foot">
 <div><span>Recently</span>Design Manager, SolarWinds</div>
 <div><span>Before</span>Mesh.ai · Times Internet · ServiceNow · Freshworks · Airtel</div>
@@ -359,17 +359,17 @@ const gh = p => 'https://ritzkissh11.github.io/' + p;
 
 /* Case files, in the order and styling of the Figma template */
 const cases = [
- {id:'mesh', co:'Mesh.ai', pr:'Goal portfolio management', tags:['HR-tech','B2B SAAS','Employee enablement/ Goal management'], img:'mesh', alt:'Mesh Goals', demo:'Watch Quick Demo', big:'−42%', th:'Support tickets after the redesign, with customer retention held at 100%.', g:'linear-gradient(160deg,#b3eefd,#c9eaef)', a:'#b6d8de', t:'#004554',
+ {id:'mesh', co:'Mesh.ai', pr:'Goal portfolio management', tags:['HR-tech','B2B SAAS','Employee enablement/ Goal management'], img:'mesh', alt:'Mesh Goals', demo:'Watch Quick Demo', big:'−42%', th:'Support tickets after the redesign, with customer retention held at 100%.', g:'linear-gradient(160deg,#c9eaef,#b8e4ff)', a:'rgba(0,0,0,.1)', t:'#004554',
   deck:deck('LjraLEz9eTE3qxeiZqNkYs/Mesh-Goal-Portfolio-mgmt-presentation'), proto:gh('mesh-goal-checkin-experience/goal-checkin-prototype.html')},
- {id:'snow', co:'ServiceNow', pr:'Security incident response', tags:['Security operations','Enterprise SaaS'], img:'snow', alt:'ServiceNow Agent Workspace', demo:'View Quick Demo', big:'56%', th:'less time to finish tasks within SLA', g:'linear-gradient(160deg,#6be4b6,#a6e7c9)', a:'#8dd8bb', t:'#004554',
+ {id:'snow', co:'ServiceNow', pr:'Security incident response', tags:['Security operations','Enterprise SaaS'], img:'snow', alt:'ServiceNow Agent Workspace', demo:'View Quick Demo', big:'56%', th:'less time to finish tasks within SLA', g:'linear-gradient(160deg,#bfebd7,#ddf9ff)', a:'rgba(0,0,0,.1)', t:'#004554',
   deck:deck('gYMtZniMFTYaAJNwK0h9ot/Servicenow---Agent-Workspace--Security-Incident-Response_presentation'), proto:gh('Servicenow-Agent-Workspace/index.html')},
- {id:'sw', co:'SolarWinds', pr:'Service Desk requester bot', tags:['Conversational AI','ITSM Self-service','Enterprise SaaS'], img:'sw', alt:'SolarWinds Service Desk requester bot', demo:'Watch Quick Demo', big:'64%', th:'Less time to raise a request', g:'linear-gradient(160deg,#ffc9a8,#ffcda0)', a:'#fac29b', t:'#672a05',
+ {id:'sw', co:'SolarWinds', pr:'Service Desk requester bot', tags:['Conversational AI','ITSM Self-service','Enterprise SaaS'], img:'sw', alt:'SolarWinds Service Desk requester bot', demo:'Watch Quick Demo', big:'64%', th:'Less time to raise a request', g:'linear-gradient(160deg,#ffdcca,#ffcc93)', a:'rgba(0,0,0,.1)', t:'#672a05',
   deck:deck('slU2mDTSlfb33t9f28Jpub/SolarWinds-ITSM-Requester-Bot-presentation'), proto:gh('solarwinds-requester-bot/index.html')},
- {id:'fresh', co:'Freshworks', pr:'Freshbots bot builder', tags:['Conversational AI','No-code Bot Configuration','B2B SAAS'], img:'fresh', alt:'Freshbots', demo:'View Quick Demo', big:'+25%', th:'support agent efficiency, with bots non-technical teams build themselves.', g:'linear-gradient(160deg,#b7cbff,#a1b7eb)', a:'#9eb3ea', t:'#011750',
+ {id:'fresh', co:'Freshworks', pr:'Freshbots bot builder', tags:['Conversational AI','No-code Bot Configuration','B2B SAAS'], img:'fresh', alt:'Freshbots', demo:'View Quick Demo', big:'+25%', th:'support agent efficiency, with bots non-technical teams build themselves.', g:'linear-gradient(160deg,#e4f0ff,#c5c4fe)', a:'rgba(0,0,0,.1)', t:'#011750',
   deck:deck('mQ39jKXZOzZNQvPKk5jYxe/Freshbots--Bot-Builder-AI-workflow-Presentation')},
- {id:'times', co:'Times Card', pr:'Payments app, web and mobile', tags:['Fintech','E-Commerce','Web & mobile','B2C Payments'], img:'times', alt:'Times Card', demo:'View Quick Demo', big:'1.5X', th:'app engagement, shaped by data rather than opinion.', g:'linear-gradient(160deg,#ffde6c,#fff2c6)', a:'#fce189', t:'#443501',
+ {id:'times', co:'Times Card', pr:'Payments app, web and mobile', tags:['Fintech','E-Commerce','Web & mobile','B2C Payments'], img:'times', alt:'Times Card', demo:'View Quick Demo', big:'1.5X', th:'app engagement, shaped by data rather than opinion.', g:'linear-gradient(160deg,#ffdfbd,#fffbc4)', a:'#fce189', t:'#443501',
   deck:deck('6QzHQEkqk9xUy2NuOjT3tf/Times-Card-Portfolio---Presentation')},
- {id:'klaar', co:'KlaarHQ', pr:'Agentic goal creation', tags:['Conversational AI','ITSM Self-service','Enterprise SaaS'], img:'klaar', alt:'Ask Klaar', demo:'Watch Quick Demo', big:'1', th:'chat replaces the blank goal form.', g:'linear-gradient(160deg,#e0e1ff,#eee7ff)', a:'#dfddfd', t:'#000cea',
+ {id:'klaar', co:'KlaarHQ', pr:'Agentic goal creation', tags:['Conversational AI','ITSM Self-service','Enterprise SaaS'], img:'klaar', alt:'Ask Klaar', demo:'Watch Quick Demo', big:'1', th:'chat replaces the blank goal form.', g:'linear-gradient(160deg,#d8d1ff,#ffebf3)', a:'#e3d5f0', t:'#000cea',
   deck:deck('uB0WAlubZQDHtsx4s4Ag8x/Klaar-Goal-Agentic-Experience-presentation'), proto:gh('-portfolio-klaar/klaar-agentic-goals.html')}
 ];
 const card = x => '<article class="case" id="case-'+x.id+'" style="--g:'+x.g+';--a:'+x.a+';--t:'+x.t+'">'
@@ -409,6 +409,7 @@ document.addEventListener('click', e => {
 /* Contact: emails, copy, CV links */
 const mailRows = EMAILS.map(m => '<div class="mrow"><a href="mailto:'+m+'">'+m+'</a><button type="button" data-copy="'+m+'" aria-label="Copy '+m+'">Copy</button></div>').join('');
 document.querySelectorAll('[data-mails]').forEach(el => { el.innerHTML = mailRows; });
+document.querySelectorAll('.mline').forEach(el => { el.innerHTML = EMAILS.map(m => '<a href="mailto:'+m+'">'+m+'</a>').join('<i aria-hidden="true"></i>'); });
 document.addEventListener('click', async e => {
  const b = e.target.closest('[data-copy]'); if (!b) return;
  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Select it'; }
