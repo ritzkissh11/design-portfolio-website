@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kishore Khaware portfolio</title>
-<meta name="claude:search" content="A product design leader's portfolio website with a large headline, a working chat guide in the hero that answers visitors' questions about the designer's work and experience, a grid of gradient case-study cards that tilt under the cursor and flip over to show results with one big number each, a career path list, a How I lead section on a three-part leadership framework and the beliefs behind it, an impact grid and a blue contact panel. Similar to a personal designer portfolio or case-file landing page.">
+<meta name="claude:search" content="A product design leader's portfolio website with a large headline, an ask field in the hero that opens a floating chat guide answering visitors' questions about the designer's work and experience, a grid of gradient case-study cards that tilt under the cursor and flip over to show results with one big number each, a career path list, a How I lead section on a three-part leadership framework and the beliefs behind it, an impact grid and a blue contact panel. Similar to a personal designer portfolio or case-file landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
@@ -39,6 +39,7 @@ nav.top .me svg{width:26px;height:auto;display:block}
 nav.top ul{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:0;padding:0;align-items:center;font-size:15px}
 nav.top ul a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
 nav.top .btn{min-height:40px;padding:0 16px}
+nav.top a.cvt{color:var(--blue2);font-weight:600}nav.top a.cvt:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:560px){nav.top .hide{display:none}}
 nav.top .rail{display:none}
 /* Wide screens: links become a fixed rail in the top-right corner */
@@ -54,14 +55,14 @@ nav.top .rail{display:list-item}
 nav.top .sep{width:72px;height:1px;background:var(--line);margin:12px 16px 10px 0}
 nav.top .soc{display:flex;flex-direction:column;align-items:flex-end;padding-right:16px}
 nav.top .soc a{padding:0;min-height:34px;font-size:14px}
-nav.top li[data-cv]{margin-top:12px;margin-right:16px}
-nav.top li[data-cv] a{padding:0 16px;min-height:38px;color:var(--bg)}nav.top li[data-cv] a:hover{color:var(--bg)}
+nav.top li[data-cv]{margin-top:4px}
+nav.top ul a.cvt{color:var(--blue2)}
 nav.top .cmenu{right:calc(100% + 12px);top:0}
 }
 </style>
 <nav class="top" aria-label="Primary"><div class="wrap">
 <a class="me" href="#top" aria-label="Kishore Khaware, back to top"><svg viewBox="0 0 23 25" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.9922 15.6709C12.7843 14.8156 14.1375 14.8158 14.9287 15.6719L21.7451 23.0479C22.3375 23.6888 21.8816 24.7279 21.0088 24.7266L15.3809 24.7178C14.8162 24.7169 14.2779 24.4777 13.8994 24.0586L10.3486 20.126C9.65492 19.3575 9.66186 18.1864 10.3652 17.4268L11.9922 15.6709Z"/><path d="M19.4551 0C21.1949 0.000254516 22.1051 2.06874 20.9297 3.35156L3.47461 22.4004C2.2422 23.7453 1.56297e-06 22.873 0 21.0488V17.3975C5.60275e-05 16.8946 0.190033 16.4105 0.53125 16.041L14.752 0.642578C15.1305 0.232737 15.6637 1.64407e-05 16.2217 0H19.4551Z"/><path d="M5.46191 0C6.01403 0.00020322 6.46191 0.447841 6.46191 1V6.87012C6.46191 7.12631 6.36289 7.37278 6.18652 7.55859L3.4502 10.4414C2.20612 11.7518 7.76239e-07 10.8714 0 9.06445V1C0 0.447717 0.447715 1.99719e-06 1 0H5.46191Z"/></svg></a>
-<ul><li class="hide"><a href="#work">Work</a></li><li class="hide"><a href="#path">Path</a></li><li class="hide"><a href="#lead">How I lead</a></li><li class="hide rail"><a href="#impact">Impact</a></li><li class="hide rail"><a href="#voices">In their words</a></li><li class="cm"><button class="cmbtn" type="button" id="cmbtn" aria-expanded="false" aria-controls="cmenu">Contact me <span aria-hidden="true">▾</span></button><div class="cmenu" id="cmenu" hidden><p>Email me at</p><div data-mails></div></div></li><li data-cv><a class="btn fill" href="#" data-cvlink download>Download CV</a></li><li class="rail" aria-hidden="true"><div class="sep"></div></li><li class="rail"><div class="soc"><a href="https://www.linkedin.com/in/kishore-khaware-433aa17/">LinkedIn ↗</a><a href="https://adplist.org/">ADPList ↗</a></div></li></ul>
+<ul><li class="hide"><a href="#work">Work</a></li><li class="hide"><a href="#path">Path</a></li><li class="hide"><a href="#lead">How I lead</a></li><li class="hide rail"><a href="#impact">Impact</a></li><li class="hide rail"><a href="#voices">In their words</a></li><li class="cm"><button class="cmbtn" type="button" id="cmbtn" aria-expanded="false" aria-controls="cmenu">Contact me <span aria-hidden="true">▾</span></button><div class="cmenu" id="cmenu" hidden><p>Email me at</p><div data-mails></div></div></li><li data-cv><a class="cvt" href="#" data-cvlink download>Download CV ↓</a></li><li class="rail" aria-hidden="true"><div class="sep"></div></li><li class="rail"><div class="soc"><a href="https://www.linkedin.com/in/kishore-khaware-433aa17/">LinkedIn ↗</a><a href="https://adplist.org/">ADPList ↗</a></div></li></ul>
 </div></nav>
 
 <style>
@@ -80,11 +81,11 @@ nav.top .cmenu{right:calc(100% + 12px);top:0}
 .stage{position:relative;border-radius:32px;padding:clamp(20px,3vw,36px);background:linear-gradient(160deg,#1f45d6,#14309c);color:#fff;overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:center}
 .stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.4px);background-size:22px 22px}
 .stage::after{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-160px;border-radius:50%;border:1px solid rgba(255,255,255,.25);box-shadow:0 0 0 60px rgba(255,255,255,.04),0 0 0 120px rgba(255,255,255,.03)}
-.app{position:relative;z-index:1;background:#fff;color:#141518;border-radius:20px;box-shadow:0 30px 60px -20px rgba(5,12,40,.55),0 0 0 1px rgba(255,255,255,.3);overflow:hidden}
-.app .bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #ecebe6;font:600 14px "Google Sans","Google Sans Flex",system-ui,sans-serif}
-.app .bar .av{width:26px;height:26px;border-radius:8px;background:#141518;display:grid;place-items:center}
-.app .bar .av::after{content:"";width:10px;height:10px;border-radius:50%;background:#7d9bff;box-shadow:0 0 0 3px rgba(125,155,255,.35)}
-.app .bar small{margin-left:auto;font:500 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#1f9d62}
+.pop{position:relative;z-index:1;background:#fff;color:#141518;border-radius:20px;box-shadow:0 30px 60px -20px rgba(5,12,40,.55),0 0 0 1px rgba(255,255,255,.3);overflow:hidden}
+.pop .bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #ecebe6;font:600 14px "Google Sans","Google Sans Flex",system-ui,sans-serif}
+.pop .bar .av{width:26px;height:26px;border-radius:8px;background:#141518;display:grid;place-items:center}
+.pop .bar .av::after{content:"";width:10px;height:10px;border-radius:50%;background:#7d9bff;box-shadow:0 0 0 3px rgba(125,155,255,.35)}
+.pop .bar small{margin-left:auto;font:500 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#1f9d62}
 .msgs{padding:18px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.45}
 .me-msg{align-self:flex-end;background:#141518;color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px;max-width:80%}
 .ag{align-self:flex-start;background:#f2f1ec;padding:12px 14px;border-radius:16px 16px 16px 4px;max-width:92%}
@@ -102,8 +103,8 @@ nav.top .cmenu{right:calc(100% + 12px);top:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .stage{min-height:0;padding:clamp(16px,2vw,24px)}
 .stage .cap{margin-top:14px}
-.app .bar>span:nth-child(2){display:flex;flex-direction:column;line-height:1.2}.app .bar .sub{font:400 12px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#6b6d73;margin:2px 0 0;margin-left:0}
-.app .bar .on{margin-left:auto;font:500 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#1f9d62}
+.pop .bar>span:nth-child(2){display:flex;flex-direction:column;line-height:1.2}.pop .bar .sub{font:400 12px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#6b6d73;margin:2px 0 0;margin-left:0}
+.pop .bar .on{margin-left:auto;font:500 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#1f9d62}
 #log{height:clamp(190px,28vh,260px);overflow-y:auto;scroll-behavior:smooth}
 .ag a{color:#1f45d6;font-weight:600}.ag p{margin:0 0 6px}.ag p:last-child{margin:0}.ag ul{margin:6px 0;padding-left:18px}
 .ag .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -120,6 +121,22 @@ nav.top .cmenu{right:calc(100% + 12px);top:0}
 .cap span{opacity:.85}
 .fab{position:fixed;right:max(16px,3vw);bottom:max(16px,3vh);z-index:20;display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;min-height:52px;border-radius:999px;background:#141518;color:#fff;font:600 15px "Google Sans","Google Sans Flex",system-ui,sans-serif;text-decoration:none;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transform:translateY(120%);opacity:0;transition:transform .35s,opacity .35s}
 .fab.show{transform:none;opacity:1}.fab i{width:36px;height:36px;border-radius:50%;background:#1f45d6;display:grid;place-items:center}.fab i::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+.askbox{position:relative;align-self:center}
+.askl{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:600 15px "Google Sans","Google Sans Flex",system-ui,sans-serif;color:var(--mute)}
+.askl .dot{width:8px;height:8px;border-radius:50%;background:#1f9d62;box-shadow:0 0 0 4px color-mix(in srgb,#1f9d62 22%,transparent)}
+.fieldwrap{position:relative}
+.askbox .ask{border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 8px;background:var(--card);box-shadow:0 14px 34px -22px rgba(10,15,40,.45);transition:border-color .2s,box-shadow .2s}
+.askbox .ask:focus-within,.askbox.open .ask{border-color:var(--blue2);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 14%,transparent)}
+.askbox .ask input{border:0;background:none;color:var(--ink);min-height:48px;font-size:17px;padding:0 14px}
+.askbox .ask input:focus{outline:none;background:none}
+.askbox .ask button{width:48px;height:48px}
+.askbox .sugg{flex-wrap:wrap;padding:14px 0 0;overflow:visible;gap:8px}
+.askbox .sugg button{border-color:var(--line);color:var(--ink);background:var(--card)}
+.pop{position:absolute;left:0;right:0;top:calc(100% + 12px);z-index:30;background:#fff;color:#141518;border-radius:22px;overflow:hidden;box-shadow:0 28px 70px -18px rgba(10,15,40,.4),0 2px 10px rgba(10,15,40,.06),0 0 0 1px rgba(10,15,40,.06);transform-origin:28px 0;animation:popin .18s ease-out}
+.pop::before{content:"";position:absolute;top:-7px;left:28px;width:14px;height:14px;background:#fff;transform:rotate(45deg);box-shadow:-1px -1px 0 rgba(10,15,40,.06)}
+@keyframes popin{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.pop .bar .x{all:unset;cursor:pointer;margin-left:auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:400 24px/1 "Google Sans","Google Sans Flex",system-ui,sans-serif;color:#55575c}
+.pop .bar .x:hover{background:#f2f1ec}.pop .bar .x:focus-visible{outline:3px solid #7d9bff}
 .tag{position:absolute;z-index:2;background:#ffe14d;color:#141518;font:600 13px "Google Sans","Google Sans Flex",system-ui,sans-serif;padding:6px 10px;border-radius:8px;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 .tag.t1{left:14px;top:18px;transform:rotate(-4deg)}.tag.t2{right:18px;bottom:96px;transform:rotate(3deg);background:#fff}
 </style>
@@ -130,20 +147,22 @@ nav.top .cmenu{right:calc(100% + 12px);top:0}
 <div class="ctas"><a class="btn fill" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
 <ul class="chips"><li><b>16+ years</b> hands-on</li><li><b>100M+</b> users reached</li><li><b>1 → 5</b> team built at Mesh.ai</li><li><b>Top-rated</b> ADPList mentor</li></ul>
 </div>
-<section class="stage" id="ask" aria-label="Ask about Kishore">
-<div class="app">
-<div class="bar"><span class="av" aria-hidden="true"></span><span>Ask about Kishore<small class="sub">Answers from his portfolio, CV and LinkedIn</small></span><small class="on">● Online</small></div>
+<section class="askbox" id="ask" aria-label="Ask about Kishore">
+<p class="askl"><span class="dot" aria-hidden="true"></span>Ask my portfolio guide</p>
+<div class="fieldwrap">
+<form id="askform" class="ask" autocomplete="off">
+<label for="q" class="vh">Ask about Kishore's work</label>
+<input id="q" name="q" type="text" placeholder="Ask about my work or experience" maxlength="200" aria-haspopup="dialog" aria-expanded="false" aria-controls="askpop">
+<button type="submit" aria-label="Send">→</button>
+</form>
+<div class="pop" id="askpop" role="dialog" aria-label="Ask about Kishore" hidden>
+<div class="bar"><span class="av" aria-hidden="true"></span><span>Ask about Kishore<small class="sub">Scripted; answers from his portfolio, CV and LinkedIn</small></span><button type="button" class="x" id="askclose" aria-label="Close the guide">×</button></div>
 <div class="msgs" id="log" role="log" aria-live="polite" aria-label="Conversation">
 <div class="ag">Hi, I'm Kishore's portfolio guide. Ask me about his projects, experience, AI work, leadership, or how to reach him.</div>
 </div>
-<div class="sugg" id="sugg" aria-label="Suggested questions"></div>
-<form id="askform" class="ask" autocomplete="off">
-<label for="q" class="vh">Your question</label>
-<input id="q" name="q" type="text" placeholder="e.g. What AI products has he designed?" maxlength="200">
-<button type="submit" aria-label="Send">→</button>
-</form>
 </div>
-<p class="cap"><b>Agents propose. People decide.</b><span>This guide is scripted and only knows what's on this site.</span></p>
+</div>
+<div class="sugg" id="sugg" aria-label="Suggested questions"></div>
 </section>
 </div></header>
 <a class="fab" id="fab" href="#ask" aria-label="Ask about Kishore"><i aria-hidden="true"></i>Ask about my work</a>
@@ -552,10 +571,16 @@ const ask = q => {
   log.scrollTop = log.scrollHeight; busy = false;
  }, still ? 0 : 550);
 };
-form.addEventListener('submit', e => { e.preventDefault(); ask(qi.value); });
+const pop = document.getElementById('askpop'), askWrap = document.getElementById('ask');
+const openPop = () => { if (!pop.hidden) return; pop.hidden = false; askWrap.classList.add('open'); qi.setAttribute('aria-expanded','true'); };
+const closePop = () => { pop.hidden = true; askWrap.classList.remove('open'); qi.setAttribute('aria-expanded','false'); qi.focus(); };
+qi.addEventListener('focus', openPop); qi.addEventListener('click', openPop);
+document.getElementById('askclose').addEventListener('click', closePop);
+askWrap.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); closePop(); } });
+form.addEventListener('submit', e => { e.preventDefault(); openPop(); ask(qi.value); });
 const starters = ['What AI products has he designed?','Tell me about Mesh.ai','How does he lead teams?','Is he open to new roles?','Show his biggest results','How do I contact him?'];
 sugg.innerHTML = starters.map(s => '<button type="button">' + esc(s) + '</button>').join('');
-sugg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+sugg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { openPop(); ask(b.textContent); } });
 log.addEventListener('click', e => {
  const b = e.target.closest('[data-case]'); if (!b) return;
  const c = document.getElementById('case-' + b.dataset.case); if (!c) return;
