@@ -67,6 +67,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 /* right-hand links */
 .rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;position:fixed;top:32px;right:max(24px,2.4vw);z-index:30;text-align:right}
 @media(min-width:1180px){.top,.band,footer{padding-right:200px}}
+@media(min-width:1180px){.rail{padding:10px 0 10px 16px;border-radius:18px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(20,21,24,.05),0 10px 30px -16px rgba(10,15,40,.3)}}
 .rail a,.rail .cmbtn{display:inline-flex;align-items:center;min-height:34px;padding-right:16px;position:relative;text-decoration:none;color:var(--mute2);font:15px var(--f);background:none;border:0;cursor:pointer}
 .rail a:hover,.rail .cmbtn:hover{color:var(--ink)}
 .rail a.on{color:var(--ink);font-weight:500}.rail a.on::after{content:"";position:absolute;right:0;top:50%;width:2px;height:16px;margin-top:-8px;border-radius:2px;background:var(--blue)}
@@ -181,7 +182,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 
 <style>
 #side{padding-bottom:clamp(80px,10vw,200px)}
-.soon{border-radius:28px;border:1.5px dashed var(--line);padding:36px 40px;font:600 clamp(44px,5.6vw,80px)/1.2 var(--f);letter-spacing:-.02em;color:#666;text-align:center}
+.soon{padding:36px 40px;font:600 clamp(44px,5.6vw,80px)/1.2 var(--f);letter-spacing:-.02em;color:#666;text-align:center}
 </style>
 <section id="side" class="band" style="padding-top:clamp(40px,4.5vw,60px)"><div class="wrap">
 <div class="head"><h2>Side projects</h2></div>
@@ -202,7 +203,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 </div></section>
 
 <style>
-#lead{color:#fff;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 22px,rgba(255,255,255,0) 22px 48px,rgba(0,20,120,.06) 48px 70px),linear-gradient(115deg,#7f98f6 0%,#5d7df2 35%,#2f5df0 70%,#2a55ee 100%)}
+#lead{color:#fff;background:#7597f3 url("images/lead-bg.jpg") center/cover no-repeat}
 #lead .head{margin-bottom:24px}
 #lead h2{color:#fff;font-size:clamp(40px,4.4vw,60px);font-weight:600;letter-spacing:-.02em}
 .fw{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 36px;padding:0;list-style:none;font-size:clamp(16px,1.5vw,20px)}.fw li:first-child{font-size:16px}
