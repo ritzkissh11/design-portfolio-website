@@ -40,10 +40,28 @@ nav.top ul{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:0;pad
 nav.top ul a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
 nav.top .btn{min-height:40px;padding:0 16px}
 @media(max-width:560px){nav.top .hide{display:none}}
+nav.top .rail{display:none}
+/* Wide screens: links become a fixed rail in the top-right corner */
+@media(min-width:1180px){
+.wrap{max-width:min(1240px,calc(100vw - 380px))}
+nav.top{position:relative;background:var(--bg);backdrop-filter:none;box-shadow:none!important}
+nav.top ul{position:fixed;top:32px;right:max(24px,2.4vw);z-index:20;flex-direction:column;flex-wrap:nowrap;align-items:flex-end;gap:0;text-align:right}
+nav.top ul a,nav.top .cmbtn{min-height:34px;padding-right:16px;position:relative;color:var(--mute);transition:color .2s}
+nav.top ul a:hover,nav.top .cmbtn:hover,nav.top ul a.on{color:var(--ink)}
+nav.top ul a.on::after{content:"";position:absolute;right:0;top:50%;width:3px;height:16px;margin-top:-8px;border-radius:2px;background:var(--blue2)}
+nav.top .hide{display:list-item}
+nav.top .rail{display:list-item}
+nav.top .sep{width:72px;height:1px;background:var(--line);margin:12px 16px 10px 0}
+nav.top .soc{display:flex;flex-direction:column;align-items:flex-end;padding-right:16px}
+nav.top .soc a{padding:0;min-height:34px;font-size:14px}
+nav.top li[data-cv]{margin-top:12px;margin-right:16px}
+nav.top li[data-cv] a{padding:0 16px;min-height:38px;color:var(--bg)}nav.top li[data-cv] a:hover{color:var(--bg)}
+nav.top .cmenu{right:calc(100% + 12px);top:0}
+}
 </style>
 <nav class="top" aria-label="Primary"><div class="wrap">
 <a class="me" href="#top" aria-label="Kishore Khaware, back to top"><svg viewBox="0 0 23 25" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.9922 15.6709C12.7843 14.8156 14.1375 14.8158 14.9287 15.6719L21.7451 23.0479C22.3375 23.6888 21.8816 24.7279 21.0088 24.7266L15.3809 24.7178C14.8162 24.7169 14.2779 24.4777 13.8994 24.0586L10.3486 20.126C9.65492 19.3575 9.66186 18.1864 10.3652 17.4268L11.9922 15.6709Z"/><path d="M19.4551 0C21.1949 0.000254516 22.1051 2.06874 20.9297 3.35156L3.47461 22.4004C2.2422 23.7453 1.56297e-06 22.873 0 21.0488V17.3975C5.60275e-05 16.8946 0.190033 16.4105 0.53125 16.041L14.752 0.642578C15.1305 0.232737 15.6637 1.64407e-05 16.2217 0H19.4551Z"/><path d="M5.46191 0C6.01403 0.00020322 6.46191 0.447841 6.46191 1V6.87012C6.46191 7.12631 6.36289 7.37278 6.18652 7.55859L3.4502 10.4414C2.20612 11.7518 7.76239e-07 10.8714 0 9.06445V1C0 0.447717 0.447715 1.99719e-06 1 0H5.46191Z"/></svg></a>
-<ul><li class="hide"><a href="#work">Work</a></li><li class="hide"><a href="#path">Path</a></li><li class="hide"><a href="#lead">How I lead</a></li><li class="cm"><button class="cmbtn" type="button" id="cmbtn" aria-expanded="false" aria-controls="cmenu">Contact me <span aria-hidden="true">▾</span></button><div class="cmenu" id="cmenu" hidden><p>Email me at</p><div data-mails></div></div></li><li data-cv><a class="btn fill" href="#" data-cvlink download>Download CV</a></li></ul>
+<ul><li class="hide"><a href="#work">Work</a></li><li class="hide"><a href="#path">Path</a></li><li class="hide"><a href="#lead">How I lead</a></li><li class="hide rail"><a href="#impact">Impact</a></li><li class="hide rail"><a href="#voices">In their words</a></li><li class="cm"><button class="cmbtn" type="button" id="cmbtn" aria-expanded="false" aria-controls="cmenu">Contact me <span aria-hidden="true">▾</span></button><div class="cmenu" id="cmenu" hidden><p>Email me at</p><div data-mails></div></div></li><li data-cv><a class="btn fill" href="#" data-cvlink download>Download CV</a></li><li class="rail" aria-hidden="true"><div class="sep"></div></li><li class="rail"><div class="soc"><a href="https://www.linkedin.com/in/kishore-khaware-433aa17/">LinkedIn ↗</a><a href="https://adplist.org/">ADPList ↗</a></div></li></ul>
 </div></nav>
 
 <style>
@@ -550,6 +568,12 @@ fabObs.observe(askBox);
 fab.addEventListener('click', e => { e.preventDefault(); askBox.scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'center'}); setTimeout(() => qi.focus({preventScroll:true}), still ? 0 : 500); });
 
 const topNav = document.querySelector('nav.top');
+const spyLinks = [...topNav.querySelectorAll('ul a[href^="#"]')];
+const spy = new IntersectionObserver(es => es.forEach(en => {
+ if (!en.isIntersecting) return;
+ spyLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+}), {rootMargin: '-45% 0px -50% 0px'});
+spyLinks.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) spy.observe(t); });
 const onScroll = () => topNav.classList.toggle('scrolled', scrollY > 4);
 addEventListener('scroll', onScroll, {passive: true}); onScroll();
 }
