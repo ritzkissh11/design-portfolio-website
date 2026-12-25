@@ -42,7 +42,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 .ask input::placeholder{color:#999}
 .ask button{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;color:#fff;font:600 14px var(--f);padding:0 16px;min-height:38px;border-radius:40px;background:linear-gradient(135deg,#436ef9,#2246d8)}
 .ask button svg{width:15px;height:auto}
-.pop{position:absolute;left:0;right:0;top:calc(100% + 12px);z-index:40;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 28px 70px -18px rgba(10,15,40,.4),0 2px 10px rgba(10,15,40,.06),0 0 0 1px rgba(10,15,40,.06);animation:popin .18s ease-out}
+.pop{position:absolute;right:0;width:max-content;max-width:min(560px,calc(100vw - 32px));top:calc(100% + 12px);z-index:40;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 28px 70px -18px rgba(10,15,40,.4),0 2px 10px rgba(10,15,40,.06),0 0 0 1px rgba(10,15,40,.06);animation:popin .18s ease-out}
 @keyframes popin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .pop .bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #ecebe6;font:600 14px var(--f)}
 .pop .bar span{display:flex;flex-direction:column;line-height:1.2}.pop .bar small{font:400 12px var(--f);color:#6b6d73;margin-top:2px}
@@ -438,7 +438,8 @@ const answer = q => {
 const log = document.getElementById('log'), form = document.getElementById('askform'), qi = document.getElementById('q'), sugg = document.getElementById('sugg');
 const pop = document.getElementById('askpop'), askWrap = document.getElementById('ask');
 const openPop = () => { if (!pop.hidden) return; pop.hidden = false; qi.setAttribute('aria-expanded','true'); };
-const closePop = () => { pop.hidden = true; qi.setAttribute('aria-expanded','false'); qi.focus(); };
+let justClosed = false;
+const closePop = () => { pop.hidden = true; qi.setAttribute('aria-expanded','false'); justClosed = true; qi.focus(); setTimeout(() => { justClosed = false; }, 0); };
 const add = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
 let busy = false;
 const ask = q => {
@@ -447,8 +448,9 @@ const ask = q => {
  const wait = add('ag', '<div class="typing" aria-label="Typing"><i></i><i></i><i></i></div>');
  setTimeout(() => { const r = answer(q), go = r.go ? r.go() : ''; wait.innerHTML = r.a + (go ? '<div class="go">' + go + '</div>' : ''); log.scrollTop = log.scrollHeight; busy = false; }, still ? 0 : 550);
 };
-qi.addEventListener('focus', openPop); qi.addEventListener('click', openPop);
-document.getElementById('askclose').addEventListener('click', closePop);
+qi.addEventListener('focus', () => { if (!justClosed) openPop(); }); qi.addEventListener('click', e => { if (!justClosed) openPop(); });
+document.getElementById('askclose').addEventListener('click', e => { e.stopPropagation(); closePop(); });
+document.addEventListener('click', e => { if (!pop.hidden && !e.target.closest('#ask')) { pop.hidden = true; qi.setAttribute('aria-expanded','false'); } });
 askWrap.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); closePop(); } });
 form.addEventListener('submit', e => { e.preventDefault(); if (qi.value.trim()) ask(qi.value); else openPop(); });
 const starters = ['What AI products has he designed?','Tell me about Mesh.ai','How does he lead teams?','Is he open to new roles?','Show his biggest results','How do I contact him?'];
