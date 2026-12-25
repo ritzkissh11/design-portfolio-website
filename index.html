@@ -35,9 +35,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 .top .wrap{display:flex;align-items:center;gap:clamp(24px,4vw,64px);max-width:1240px}
 .logo{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:var(--ink)}
 .logo svg{width:26px;height:auto;display:block}
-.guide{position:relative;flex:1;max-width:964px}
-.ring{padding:4px;border-radius:24px;background:linear-gradient(90deg,rgba(150,168,255,.75),rgba(110,135,250,.75) 50%,rgba(150,168,255,.75))}
-.ask{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #f7f7f7;border-radius:20px;padding:8px 8px 8px 16px;box-shadow:0 1px 3px 1px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.3)}
+.guide{position:relative;flex:1;max-width:601px}
+.ring{padding:2px;border-radius:24px;background:linear-gradient(90deg,rgba(150,168,255,.75),rgba(110,135,250,.75) 50%,rgba(150,168,255,.75))}
+.ask{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #f7f7f7;border-radius:20px;padding:8px 12px;box-shadow:0 1px 3px 1px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.3)}
 .ask input{flex:1;border:0;outline:0;background:none;font:16px var(--f);color:var(--ink);min-height:38px}
 .ask input::placeholder{color:#999}
 .ask button{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;color:#fff;font:600 14px var(--f);padding:0 16px;min-height:38px;border-radius:40px;background:linear-gradient(135deg,#436ef9,#2246d8)}
@@ -98,6 +98,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 </div>
 <ul class="rail" id="rail" aria-label="Primary">
 <li class="hide-s"><a href="#work">Work</a></li>
+<li class="hide-s"><a href="#side">Side projects</a></li>
 <li class="hide-s"><a href="#path">Path</a></li>
 <li class="hide-s"><a href="#lead">How I lead</a></li>
 <li class="hide-s"><a href="#impact">Impact</a></li>
@@ -130,19 +131,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 <h1>I turn high-stakes workflows into <b>intelligent</b> products that <b>users</b> can trust.</h1>
 <p class="lede">A hands-on design leader with 16+ years in security, HR-tech, ITSM, fintech and telecom. I design what sits behind the screens: what the agent suggests, what the person approves, and how both recover when it gets things wrong.</p>
 <ul class="stats"><li><b>16+ years</b> hands-on</li><li><b>100M+</b> users reached</li><li><b>Top-rated</b> ADPList mentor</li></ul>
-<div class="ctas"><a class="btn fill" href="#work">See Case Studies</a><a class="btn" href="https://github.com/ritzkissh11">View Side Projects</a></div>
+<div class="ctas"><a class="btn fill" href="#work">See Case Studies</a><a class="btn" href="#side">View Side Projects</a></div>
 </div></div></section>
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:24px}}
-.case{border-radius:28px;padding:40px;background:var(--g);display:flex;flex-direction:column;gap:24px;transition:transform .25s,box-shadow .25s}
+.case{border-radius:28px;padding:40px 40px 16px;background:var(--g);display:flex;flex-direction:column;gap:24px;transition:transform .25s,box-shadow .25s}
 .case:hover{transform:translateY(-4px);box-shadow:0 30px 60px -32px rgba(10,15,40,.35)}
 .case.hl{box-shadow:0 0 0 4px var(--blue)}
 .case h3{font-size:clamp(36px,3.4vw,48px);font-weight:600;letter-spacing:-.02em;color:var(--t)}
 .case .pr{margin:8px 0 0;font-size:17px;color:var(--ink2)}
 .case .tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
-.case .tags li{font:500 14px var(--f);color:#0d1512;padding:3px 10px;border-radius:999px;border:1px solid rgba(13,21,18,.35);background:rgba(255,255,255,.35)}
+.case .tags li{font:500 14px var(--f);color:#0d1512;padding:3px 10px;border-radius:999px;border:1px solid rgba(13,21,18,.35);background:rgba(13,21,18,.04)}
 .show{position:relative;border-radius:16px;padding:8px;background:rgba(13,21,18,.04)}
 .show img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#fff}
 .show .demo{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:var(--blue);border-color:var(--blue);color:#fff;padding:0 32px;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(31,69,214,.7)}
@@ -155,7 +156,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 @media(max-width:600px){.case{padding:24px}.stat{flex-direction:column;align-items:flex-start;gap:8px}.acts{gap:8px;padding:10px}.acts .btn{padding:0 12px;white-space:nowrap;font-size:15px}.show .demo{position:static;transform:none;display:flex;margin:8px auto 0;width:max-content}.ask button .lbl{display:none}.ask button{padding:0 12px}}
 </style>
 <section id="work" class="band"><div class="wrap">
-<div class="head"><h2>Six case files.</h2><p>Each one started as a messy, high-stakes workflow. Watch a quick demo, open the full story, or try the working prototype.</p></div>
+<div class="head"><h2>Case studies.</h2><p>Each one started as a messy, high-stakes workflow. Watch a quick demo, open the full story, or try the working prototype.</p></div>
 <div class="grid" id="cases"></div>
 </div></section>
 
@@ -174,6 +175,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 </article></div></div>
 
 <style>
+#side{padding-bottom:clamp(80px,10vw,200px)}
+.soon{border-radius:28px;border:1.5px dashed var(--line);padding:36px 40px;font:600 clamp(44px,5.6vw,80px)/1.2 var(--f);letter-spacing:-.02em;color:#666;text-align:center}
+</style>
+<section id="side" class="band" style="padding-top:clamp(40px,4.5vw,60px)"><div class="wrap">
+<div class="head"><h2>Side projects</h2></div>
+<div class="soon">Coming Soon...</div>
+</div></section>
+
+<style>
 .path{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .path li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,240px) minmax(0,1fr) 120px;gap:8px 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
 .path .c{font:600 20px var(--f)}.path .r{font:500 16px var(--f)}.path .d{color:var(--mute2)}
@@ -190,7 +200,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 #lead{color:#fff;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 22px,rgba(255,255,255,0) 22px 48px,rgba(0,20,120,.06) 48px 70px),linear-gradient(115deg,#7f98f6 0%,#5d7df2 35%,#2f5df0 70%,#2a55ee 100%)}
 #lead .head{margin-bottom:24px}
 #lead h2{color:#fff;font-size:clamp(40px,4.4vw,60px);font-weight:600;letter-spacing:-.02em}
-.fw{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 36px;padding:0;list-style:none;font-size:clamp(16px,1.5vw,20px)}
+.fw{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 36px;padding:0;list-style:none;font-size:clamp(16px,1.5vw,20px)}.fw li:first-child{font-size:16px}
 .fw b{font-weight:600}.fw strong{font-weight:600;margin-right:2px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:960px){.three{grid-template-columns:minmax(0,1fr)}}
@@ -412,6 +422,8 @@ const kb = [
  {k:['best','favourite','favorite','proud','strongest','flagship','start with','recommend a'], a:'<p>For AI and agentic work, start with Klaar. For measurable business impact, Mesh.ai. For complex enterprise workflows, ServiceNow security incident response.</p>', go:()=>goCase('klaar','Klaar')+goCase('mesh','Mesh.ai')+goCase('snow','ServiceNow')},
  {k:['hi','hello','hey','hola','namaste','good morning','good evening'], a:'<p>Hello! What would you like to know: his projects, experience, AI work or availability?</p>'},
  {k:['thanks','thank you','thx','great','cool','awesome','nice'], a:'<p>Glad to help. If you\'d like to talk to Kishore himself, LinkedIn is quickest.</p>', go:()=>goLink(LI,'LinkedIn')}
+,
+ {k:['side project','side projects','personal project','hobby','experiments'], a:'<p>Side projects are coming soon to this site. Meanwhile, his working prototypes are linked from each case study card.</p>', go:()=>'<a href="#side">Go to side projects</a>'}
 ];
 
 const norm = t => ' ' + t.toLowerCase().replace(/[^a-z0-9+\- ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
