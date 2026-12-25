@@ -68,7 +68,15 @@ body.asking .fab{opacity:0;pointer-events:none}
 .rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;position:fixed;top:32px;right:max(24px,2.4vw);z-index:30;text-align:right}
 @media(min-width:1180px){.top,.band,footer{padding-right:200px}}
 @media(min-width:1180px){.rail{padding:10px 0 10px 16px;border-radius:18px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
-@media(min-width:1180px){.top .wrap{flex-wrap:wrap;row-gap:0}.top .logo{flex:1 0 100%;min-height:28px}.top .guide{margin-left:auto}}
+@media(min-width:1180px){.pop{left:auto;right:200px;width:600px}}
+.top .wrap{justify-content:flex-start}
+.hello-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.greet{margin:0;display:flex;align-items:center;gap:.3em;font-size:clamp(24px,2.4vw,32px);line-height:40px;color:var(--ink2)}
+.kname{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:inherit;text-decoration:none;min-height:44px}
+.kname svg{width:.82em;height:auto;display:block;color:var(--ink)}
+.askme{display:inline-flex;align-items:center;min-height:40px;padding:6px 20px;border:0;border-radius:40px;cursor:pointer;color:#fff;font:600 clamp(17px,1.5vw,20px) var(--f);background:linear-gradient(135deg,#436ef9,#2246d8);box-shadow:0 8px 20px -10px rgba(34,70,216,.7)}
+.askme:hover{filter:brightness(1.08)}
+@media(max-width:1179px){.top .wrap{justify-content:space-between}}
 .rail a,.rail .cmbtn{display:inline-flex;align-items:center;min-height:34px;padding-right:16px;position:relative;text-decoration:none;color:var(--mute2);font:15px var(--f);background:none;border:0;cursor:pointer}
 .rail a:hover,.rail .cmbtn:hover{color:var(--ink)}
 .rail a.on{color:var(--ink);font-weight:500}.rail a.on::after{content:"";position:absolute;right:0;top:50%;width:2px;height:16px;margin-top:-8px;border-radius:2px;background:var(--blue)}
@@ -89,22 +97,16 @@ body.asking .fab{opacity:0;pointer-events:none}
 </style>
 <header class="top">
 <div class="wrap">
-<a class="logo" href="#top" aria-label="Kishore Khaware, back to top"><svg viewBox="0 0 23 25" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.9922 15.6709C12.7843 14.8156 14.1375 14.8158 14.9287 15.6719L21.7451 23.0479C22.3375 23.6888 21.8816 24.7279 21.0088 24.7266L15.3809 24.7178C14.8162 24.7169 14.2779 24.4777 13.8994 24.0586L10.3486 20.126C9.65492 19.3575 9.66186 18.1864 10.3652 17.4268L11.9922 15.6709Z"/><path d="M19.4551 0C21.1949 0.000254516 22.1051 2.06874 20.9297 3.35156L3.47461 22.4004C2.2422 23.7453 1.56297e-06 22.873 0 21.0488V17.3975C5.60275e-05 16.8946 0.190033 16.4105 0.53125 16.041L14.752 0.642578C15.1305 0.232737 15.6637 1.64407e-05 16.2217 0H19.4551Z"/><path d="M5.46191 0C6.01403 0.00020322 6.46191 0.447841 6.46191 1V6.87012C6.46191 7.12631 6.36289 7.37278 6.18652 7.55859L3.4502 10.4414C2.20612 11.7518 7.76239e-07 10.8714 0 9.06445V1C0 0.447717 0.447715 1.99719e-06 1 0H5.46191Z"/></svg></a>
-<div class="guide" id="ask">
-<div class="ring">
-<form id="askform" class="ask" autocomplete="off" role="search">
-<label for="q" class="vh">Ask about Kishore's work</label>
-<input id="q" name="q" type="text" placeholder="e.g. Answers from his portfolio, CV and LinkedIn" maxlength="200" aria-haspopup="dialog" aria-expanded="false" aria-controls="askpop">
-<button type="submit"><svg viewBox="0 0 23 25" fill="currentColor" aria-hidden="true"><path d="M11.99 15.67c.79-.85 2.15-.85 2.94 0l6.82 7.38c.59.64.14 1.68-.74 1.68l-5.63-.01c-.56 0-1.1-.24-1.48-.66l-3.55-3.93c-.69-.77-.69-1.94.02-2.7l1.62-1.76Z"/><path d="M19.46 0c1.74 0 2.65 2.07 1.47 3.35L3.47 22.4C2.24 23.75 0 22.87 0 21.05V17.4c0-.5.19-.99.53-1.36L14.75.64c.38-.41.91-.64 1.47-.64h3.24Z"/><path d="M5.46 0c.55 0 1 .45 1 1v5.87c0 .26-.1.5-.28.69L3.45 10.44C2.21 11.75 0 10.87 0 9.06V1c0-.55.45-1 1-1h4.46Z"/></svg><span class="lbl">Ask about Kishore</span><span class="vh">Ask</span></button>
-</form>
-</div>
+<div class="hello-row" id="ask">
+<p class="greet">Hi, I’m <a class="kname" href="#top" aria-label="Kishore, back to top"><svg viewBox="0 0 23 25" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.9922 15.6709C12.7843 14.8156 14.1375 14.8158 14.9287 15.6719L21.7451 23.0479C22.3375 23.6888 21.8816 24.7279 21.0088 24.7266L15.3809 24.7178C14.8162 24.7169 14.2779 24.4777 13.8994 24.0586L10.3486 20.126C9.65492 19.3575 9.66186 18.1864 10.3652 17.4268L11.9922 15.6709Z"/><path d="M19.4551 0C21.1949 0.000254516 22.1051 2.06874 20.9297 3.35156L3.47461 22.4004C2.2422 23.7453 1.56297e-06 22.873 0 21.0488V17.3975C5.60275e-05 16.8946 0.190033 16.4105 0.53125 16.041L14.752 0.642578C15.1305 0.232737 15.6637 1.64407e-05 16.2217 0H19.4551Z"/><path d="M5.46191 0C6.01403 0.00020322 6.46191 0.447841 6.46191 1V6.87012C6.46191 7.12631 6.36289 7.37278 6.18652 7.55859L3.4502 10.4414C2.20612 11.7518 7.76239e-07 10.8714 0 9.06445V1C0 0.447717 0.447715 1.99719e-06 1 0H5.46191Z"/></svg><span aria-hidden="true">ishore</span></a></p>
+<button type="button" class="askme" id="askme" aria-haspopup="dialog" aria-expanded="false" aria-controls="askpop">Ask about me</button>
 <div class="pop" id="askpop" role="dialog" aria-label="Ask about Kishore" hidden>
 <div class="bar"><span>Ask about Kishore<small>Scripted; answers only from his portfolio, CV and LinkedIn</small></span><button type="button" class="x" id="askclose" aria-label="Close the guide">×</button></div>
 <div id="log" role="log" aria-live="polite" aria-label="Conversation">
 <div class="ag">Hi, I'm Kishore's portfolio guide. Ask me about his projects, experience, AI work, leadership, or how to reach him.</div>
 </div>
 <div class="sugg" id="sugg" aria-label="Suggested questions"></div>
-<form class="follow" id="followform" autocomplete="off"><label for="q2" class="vh">Ask a follow-up question</label><input id="q2" type="text" placeholder="Ask a follow-up…" maxlength="200"><button type="submit">Ask</button></form>
+<form class="follow" id="followform" autocomplete="off"><label for="q2" class="vh">Ask a question about Kishore</label><input id="q2" type="text" placeholder="Ask about my projects, experience or AI work…" maxlength="200"><button type="submit">Ask</button></form>
 </div>
 </div>
 <ul class="rail" id="rail" aria-label="Primary">
@@ -124,7 +126,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 </header>
 
 <style>
-.hero{padding-top:24px;padding-bottom:60px}
+.hero{padding-top:48px;padding-bottom:60px}
 .hero .wrap{max-width:1240px}
 .hero .in{max-width:1140px;display:flex;flex-direction:column;gap:12px}
 .hero .hi{margin:0;font-size:clamp(26px,2.4vw,32px);color:var(--ink2)}
@@ -138,7 +140,6 @@ body.asking .fab{opacity:0;pointer-events:none}
 .ctas .fill{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 <section id="top" class="band hero"><div class="wrap"><div class="in">
-<p class="hi">Hi, I’m Kishore</p>
 <h1>I turn high-stakes workflows into <b>intelligent</b> products that <b>users</b> can trust.</h1>
 <p class="lede">A hands-on design leader with 16+ years in security, HR-tech, ITSM, fintech and telecom. I design what sits behind the screens: what the agent suggests, what the person approves, and how both recover when it gets things wrong.</p>
 <ul class="stats"><li><b>16+ years</b> hands-on</li><li><b>100M+</b> users reached</li><li><b>Top-rated</b> ADPList mentor</li></ul>
@@ -472,32 +473,26 @@ const answer = q => {
  return best;
 };
 
-const log = document.getElementById('log'), form = document.getElementById('askform'), qi = document.getElementById('q'), sugg = document.getElementById('sugg');
+const log = document.getElementById('log'), askBtn = document.getElementById('askme'), sugg = document.getElementById('sugg');
 const pop = document.getElementById('askpop'), askWrap = document.getElementById('ask');
-/* The answers open in a panel docked at the bottom of the screen, lined up with the search bar on wide screens */
-const placePop = () => {
- if (innerWidth >= 1180) { const r = askWrap.getBoundingClientRect(); pop.style.setProperty('--pl', r.left + 'px'); pop.style.setProperty('--pw', r.width + 'px'); }
- else { pop.style.removeProperty('--pl'); pop.style.removeProperty('--pw'); }
-};
-addEventListener('resize', () => { if (!pop.hidden) placePop(); });
-const openPop = () => { if (!pop.hidden) return; placePop(); pop.hidden = false; document.body.classList.add('asking'); qi.setAttribute('aria-expanded','true'); };
-const hidePop = () => { pop.hidden = true; document.body.classList.remove('asking'); qi.setAttribute('aria-expanded','false'); };
-const closePop = () => { hidePop(); if (qi.getBoundingClientRect().bottom > 0) qi.focus({preventScroll:true}); };
+/* "Ask about me" opens the guide in a panel docked at the bottom of the screen */
+const q2 = document.getElementById('q2');
+const openPop = () => { if (pop.hidden) { pop.hidden = false; document.body.classList.add('asking'); askBtn.setAttribute('aria-expanded','true'); } q2.focus({preventScroll:true}); };
+const hidePop = () => { pop.hidden = true; document.body.classList.remove('asking'); askBtn.setAttribute('aria-expanded','false'); };
+const closePop = () => { hidePop(); if (askBtn.getBoundingClientRect().bottom > 0) askBtn.focus({preventScroll:true}); };
+askBtn.addEventListener('click', e => { e.stopPropagation(); if (pop.hidden) openPop(); else closePop(); });
 const add = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
 let busy = false;
 const ask = q => {
  q = q.trim(); if (!q || busy) return; busy = true; openPop();
- add('me-msg', esc(q)); qi.value = '';
+ add('me-msg', esc(q));
  const wait = add('ag', '<div class="typing" aria-label="Typing"><i></i><i></i><i></i></div>');
  setTimeout(() => { const r = answer(q), go = r.go ? r.go() : ''; wait.innerHTML = r.a + (go ? '<div class="go">' + go + '</div>' : ''); log.scrollTop = log.scrollHeight; busy = false; }, still ? 0 : 550);
 };
-qi.addEventListener('input', () => { if (qi.value.trim()) openPop(); });
-const q2 = document.getElementById('q2');
 document.getElementById('followform').addEventListener('submit', e => { e.preventDefault(); const v = q2.value; q2.value = ''; ask(v); });
 document.getElementById('askclose').addEventListener('click', e => { e.stopPropagation(); closePop(); });
 document.addEventListener('click', e => { if (!pop.hidden && !e.target.closest('#ask') && !e.target.closest('#fab')) hidePop(); });
 askWrap.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); closePop(); } });
-form.addEventListener('submit', e => { e.preventDefault(); if (qi.value.trim()) ask(qi.value); else { openPop(); q2.focus(); } });
 const starters = ['What AI products has he designed?','Tell me about Mesh.ai','How does he lead teams?','Is he open to new roles?','Show his biggest results','How do I contact him?'];
 sugg.innerHTML = starters.map(s => '<button type="button">' + esc(s) + '</button>').join('');
 sugg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
@@ -510,7 +505,7 @@ log.addEventListener('click', e => {
 const fab = document.getElementById('fab');
 const fabObs = new IntersectionObserver(es => es.forEach(en => fab.classList.toggle('show', !en.isIntersecting)), {threshold: 0.1});
 fabObs.observe(askWrap);
-fab.addEventListener('click', e => { e.preventDefault(); openPop(); q2.focus(); });
+fab.addEventListener('click', e => { e.preventDefault(); openPop(); });
 
 /* Highlight the section in view in the right-hand links */
 const spyLinks = [...document.querySelectorAll('#rail a[href^="#"]')];
@@ -518,6 +513,6 @@ const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersect
 spyLinks.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) spy.observe(t); });
 }
 </script>
-<script type="module">const h=self.claude?.hot,q=document.getElementById('q');if(h&&q){q.addEventListener('input',()=>h.snapshot(()=>({q:q.value})));h.ready(d=>{if(d&&d.q)q.value=d.q})}</script>
+<script type="module">const h=self.claude?.hot,q=document.getElementById('q2');if(h&&q){q.addEventListener('input',()=>h.snapshot(()=>({q:q.value})));h.ready(d=>{if(d&&d.q)q.value=d.q})}</script>
 </body>
 </html>
