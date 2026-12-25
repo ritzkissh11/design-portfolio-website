@@ -322,6 +322,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;p
 .fab.show{transform:none;opacity:1}.fab i{width:36px;height:36px;border-radius:50%;background:var(--blue);display:grid;place-items:center}.fab i::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
 </style>
 <footer><div class="wrap"><span>© 2026 Kishore Khaware</span><a href="#top">Back to top ↑</a></div></footer>
+<style>
+.vd{border:0;padding:0;background:transparent;width:min(1100px,94vw);max-width:none;overflow:visible}
+.vd::backdrop{background:rgba(8,10,20,.78);backdrop-filter:blur(4px)}
+.vd .in{position:relative;background:#000;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.vd video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.vd .cap{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;margin-bottom:12px;font:600 18px var(--f)}
+.vd .cap small{display:block;font:400 14px var(--f);opacity:.75}
+.vd .vx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font:400 26px/1 var(--f);cursor:pointer}.vd .vx:hover{background:rgba(255,255,255,.28)}
+</style>
+<dialog class="vd" id="vd" aria-labelledby="vdt"><div class="cap"><span id="vdt"></span><button type="button" class="vx" id="vdx" aria-label="Close video">×</button></div><div class="in"><video id="vdv" controls playsinline preload="none"></video></div></dialog>
 <a class="fab" id="fab" href="#ask" aria-label="Ask about Kishore"><i aria-hidden="true"></i>Ask about my work</a>
 
 <script>
@@ -352,7 +362,7 @@ const cases = [
 ];
 const card = x => '<article class="case" id="case-'+x.id+'" style="--g:'+x.g+';--a:'+x.a+';--t:'+x.t+'">'
  + '<div><h3>'+esc(x.co)+'</h3><p class="pr">'+esc(x.pr)+'</p><ul class="tags">'+x.tags.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'
- + '<div class="show"><img src="images/cards/'+x.img+'-shot.jpg" alt="'+esc(x.alt)+'"><a class="btn demo" href="'+(x.proto||x.deck)+'">'+esc(x.demo)+'</a></div>'
+ + '<div class="show"><img src="images/cards/'+x.img+'-shot.jpg" alt="'+esc(x.alt)+'"><a class="btn demo" href="videos/'+x.id+'.mp4" data-video="'+x.id+'" aria-haspopup="dialog">'+esc(x.demo)+'</a></div>'
  + '<p class="stat"><b>'+esc(x.big)+'</b><span>'+esc(x.th)+'</span></p>'
  + '<div class="acts"><a class="btn fill" href="'+x.deck+'">Case study ↗</a>'+(x.proto?'<a class="btn" href="'+x.proto+'">Prototype ↗</a>':'')+'</div></article>';
 document.getElementById('cases').innerHTML = cases.map(card).join('');
@@ -368,6 +378,22 @@ const path = [
 ];
 document.getElementById('pathlist').innerHTML = path.map(r => '<li><span class="c">'+esc(r[0])+'</span><span class="r">'+esc(r[1])+'</span><span class="d">'+esc(r[2])+'</span><span class="y">'+esc(r[3])+'</span></li>').join('');
 
+
+/* Quick demo films open in a player over the page */
+const vd = document.getElementById('vd'), vdv = document.getElementById('vdv'), vdt = document.getElementById('vdt');
+let vdFrom = null;
+const closeVideo = () => { vdv.pause(); vd.close(); };
+vd.addEventListener('close', () => { vdv.pause(); vdv.removeAttribute('src'); vdv.load(); if (vdFrom) vdFrom.focus(); });
+document.getElementById('vdx').addEventListener('click', closeVideo);
+vd.addEventListener('click', e => { if (e.target === vd) closeVideo(); });
+document.addEventListener('click', e => {
+ const a = e.target.closest('[data-video]'); if (!a || typeof vd.showModal !== 'function') return;
+ e.preventDefault(); vdFrom = a;
+ const c = cases.find(x => x.id === a.dataset.video);
+ vdt.innerHTML = esc(c.co) + '<small>' + esc(c.pr) + ' · quick demo</small>';
+ vdv.src = a.getAttribute('href'); vdv.poster = 'images/cards/' + c.img + '-shot.jpg';
+ vd.showModal(); const pl = vdv.play(); if (pl && pl.catch) pl.catch(() => {});
+});
 /* Contact: emails, copy, CV links */
 const mailRows = EMAILS.map(m => '<div class="mrow"><a href="mailto:'+m+'">'+m+'</a><button type="button" data-copy="'+m+'" aria-label="Copy '+m+'">Copy</button></div>').join('');
 document.querySelectorAll('[data-mails]').forEach(el => { el.innerHTML = mailRows; });
