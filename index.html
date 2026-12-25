@@ -32,22 +32,29 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 
 <style>
 .top{padding:32px max(5vw,16px) 0}
-.top .wrap{display:flex;align-items:center;gap:clamp(24px,4vw,64px);max-width:1240px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,4vw,64px);max-width:1240px}
 .logo{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:var(--ink)}
 .logo svg{width:26px;height:auto;display:block}
-.guide{position:relative;flex:1;max-width:601px}
+.guide{position:relative;flex:0 1 600px;max-width:600px}
 .ring{padding:2px;border-radius:24px;background:linear-gradient(90deg,rgba(150,168,255,.75),rgba(110,135,250,.75) 50%,rgba(150,168,255,.75))}
 .ask{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #f7f7f7;border-radius:20px;padding:8px 12px;box-shadow:0 1px 3px 1px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.3)}
 .ask input{flex:1;border:0;outline:0;background:none;font:16px var(--f);color:var(--ink);min-height:38px}
 .ask input::placeholder{color:#999}
 .ask button{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;color:#fff;font:600 14px var(--f);padding:0 16px;min-height:38px;border-radius:40px;background:linear-gradient(135deg,#436ef9,#2246d8)}
 .ask button svg{width:15px;height:auto}
-.pop{position:absolute;right:0;width:max-content;max-width:min(560px,calc(100vw - 32px));top:calc(100% + 12px);z-index:40;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 28px 70px -18px rgba(10,15,40,.4),0 2px 10px rgba(10,15,40,.06),0 0 0 1px rgba(10,15,40,.06);animation:popin .18s ease-out}
-@keyframes popin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.pop{position:fixed;bottom:24px;left:var(--pl,16px);width:var(--pw,calc(100vw - 32px));max-height:calc(100vh - 48px);display:flex;flex-direction:column;z-index:60;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 28px 70px -18px rgba(10,15,40,.4),0 2px 10px rgba(10,15,40,.06),0 0 0 1px rgba(10,15,40,.06);animation:popin .18s ease-out}
+@keyframes popin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pop[hidden]{display:none}
+.pop .bar{flex:none}.pop .sugg{flex:none}
+@media(max-width:600px){.pop{bottom:12px}.pop .sugg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pop .sugg button{flex:none}}
+.follow{flex:none;display:flex;gap:8px;padding:12px 14px;border-top:1px solid #ecebe6}
+.follow input{flex:1;border:1px solid #d9d8d2;border-radius:999px;padding:0 16px;min-height:42px;font:15px var(--f);color:var(--ink);outline:0}.follow input:focus{border-color:var(--blue)}
+.follow button{border:0;cursor:pointer;color:#fff;font:600 14px var(--f);padding:0 18px;min-height:42px;border-radius:999px;background:linear-gradient(135deg,#436ef9,#2246d8)}
+body.asking .fab{opacity:0;pointer-events:none}
 .pop .bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #ecebe6;font:600 14px var(--f)}
 .pop .bar span{display:flex;flex-direction:column;line-height:1.2}.pop .bar small{font:400 12px var(--f);color:#6b6d73;margin-top:2px}
 .pop .x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:none;cursor:pointer;font:400 24px/1 var(--f);color:#55575c}.pop .x:hover{background:#f2f1ec}
-#log{max-height:min(48vh,420px);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.45}
+#log{flex:1 1 auto;min-height:120px;max-height:min(52vh,480px);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.45}
 .me-msg{align-self:flex-end;background:#141518;color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px;max-width:80%}
 .ag{align-self:flex-start;background:#f2f1ec;padding:12px 14px;border-radius:16px 16px 16px 4px;max-width:92%}
 .ag p{margin:0 0 6px}.ag p:last-child{margin:0}.ag ul{margin:6px 0;padding-left:18px}.ag a{color:var(--blue);font-weight:600}
@@ -58,7 +65,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 .sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 16px}
 .sugg button{cursor:pointer;font:500 13px var(--f);padding:8px 12px;border-radius:999px;border:1px solid #d9d8d2;background:#fff;color:#141518}.sugg button:hover{border-color:var(--blue);color:var(--blue)}
 /* right-hand links */
-.rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;position:absolute;top:32px;right:max(24px,2.4vw);z-index:30;text-align:right}
+.rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;position:fixed;top:32px;right:max(24px,2.4vw);z-index:30;text-align:right}
+@media(min-width:1180px){.top,.band,footer{padding-right:200px}}
 .rail a,.rail .cmbtn{display:inline-flex;align-items:center;min-height:34px;padding-right:16px;position:relative;text-decoration:none;color:var(--mute2);font:15px var(--f);background:none;border:0;cursor:pointer}
 .rail a:hover,.rail .cmbtn:hover{color:var(--ink)}
 .rail a.on{color:var(--ink);font-weight:500}.rail a.on::after{content:"";position:absolute;right:0;top:50%;width:2px;height:16px;margin-top:-8px;border-radius:2px;background:var(--blue)}
@@ -94,6 +102,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 <div class="ag">Hi, I'm Kishore's portfolio guide. Ask me about his projects, experience, AI work, leadership, or how to reach him.</div>
 </div>
 <div class="sugg" id="sugg" aria-label="Suggested questions"></div>
+<form class="follow" id="followform" autocomplete="off"><label for="q2" class="vh">Ask a follow-up question</label><input id="q2" type="text" placeholder="Ask a follow-up…" maxlength="200"><button type="submit">Ask</button></form>
 </div>
 </div>
 <ul class="rail" id="rail" aria-label="Primary">
@@ -364,7 +373,7 @@ const card = x => '<article class="case" id="case-'+x.id+'" style="--g:'+x.g+';-
  + '<div><h3>'+esc(x.co)+'</h3><p class="pr">'+esc(x.pr)+'</p><ul class="tags">'+x.tags.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'
  + '<div class="show"><img src="images/cards/'+x.img+'-shot.jpg" alt="'+esc(x.alt)+'"><a class="btn demo" href="videos/'+x.id+'.mp4" data-video="'+x.id+'" aria-haspopup="dialog">'+esc(x.demo)+'</a></div>'
  + '<p class="stat"><b>'+esc(x.big)+'</b><span>'+esc(x.th)+'</span></p>'
- + '<div class="acts"><a class="btn fill" href="'+x.deck+'">Case study ↗</a>'+(x.proto?'<a class="btn" href="'+x.proto+'">Prototype ↗</a>':'')+'</div></article>';
+ + '<div class="acts"><a class="btn fill" href="'+x.deck+'" target="_blank" rel="noopener">Case study ↗</a>'+(x.proto?'<a class="btn" href="'+x.proto+'" target="_blank" rel="noopener">Prototype ↗</a>':'')+'</div></article>';
 document.getElementById('cases').innerHTML = cases.map(card).join('');
 
 const path = [
@@ -413,7 +422,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cmenu.hid
 const deckOf = id => (cases.find(c => c.id === id) || {}).deck;
 const protoOf = id => (cases.find(c => c.id === id) || {}).proto;
 const goCase = (id, label) => '<button type="button" data-case="'+id+'">'+(label||'Show the card')+'</button>';
-const goLink = (href, label) => href ? '<a href="'+href+'">'+label+' ↗</a>' : '';
+const goLink = (href, label) => href ? '<a href="'+href+'" target="_blank" rel="noopener">'+label+' ↗</a>' : '';
 const LI = 'https://www.linkedin.com/in/kishore-khaware-433aa17/';
 const kb = [
  {k:['who','about','introduce','summary','yourself','kishore','overview','tell me'], a:'<p>Kishore is a hands-on design leader with 16+ years building AI-first enterprise products across security, HR-tech, ITSM, fintech and telecom.</p><p>He led design at Mesh.ai, managed Service Desk UX at SolarWinds, and worked at ServiceNow, Freshworks, Times Internet and Airtel.</p>', go:()=>'<a href="#work">See the work</a><a href="#path">See the path</a>'},
@@ -463,9 +472,15 @@ const answer = q => {
 
 const log = document.getElementById('log'), form = document.getElementById('askform'), qi = document.getElementById('q'), sugg = document.getElementById('sugg');
 const pop = document.getElementById('askpop'), askWrap = document.getElementById('ask');
-const openPop = () => { if (!pop.hidden) return; pop.hidden = false; qi.setAttribute('aria-expanded','true'); };
-let justClosed = false;
-const closePop = () => { pop.hidden = true; qi.setAttribute('aria-expanded','false'); justClosed = true; qi.focus(); setTimeout(() => { justClosed = false; }, 0); };
+/* The answers open in a panel docked at the bottom of the screen, lined up with the search bar on wide screens */
+const placePop = () => {
+ if (innerWidth >= 1180) { const r = askWrap.getBoundingClientRect(); pop.style.setProperty('--pl', r.left + 'px'); pop.style.setProperty('--pw', r.width + 'px'); }
+ else { pop.style.removeProperty('--pl'); pop.style.removeProperty('--pw'); }
+};
+addEventListener('resize', () => { if (!pop.hidden) placePop(); });
+const openPop = () => { if (!pop.hidden) return; placePop(); pop.hidden = false; document.body.classList.add('asking'); qi.setAttribute('aria-expanded','true'); };
+const hidePop = () => { pop.hidden = true; document.body.classList.remove('asking'); qi.setAttribute('aria-expanded','false'); };
+const closePop = () => { hidePop(); if (qi.getBoundingClientRect().bottom > 0) qi.focus({preventScroll:true}); };
 const add = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
 let busy = false;
 const ask = q => {
@@ -474,11 +489,13 @@ const ask = q => {
  const wait = add('ag', '<div class="typing" aria-label="Typing"><i></i><i></i><i></i></div>');
  setTimeout(() => { const r = answer(q), go = r.go ? r.go() : ''; wait.innerHTML = r.a + (go ? '<div class="go">' + go + '</div>' : ''); log.scrollTop = log.scrollHeight; busy = false; }, still ? 0 : 550);
 };
-qi.addEventListener('focus', () => { if (!justClosed) openPop(); }); qi.addEventListener('click', e => { if (!justClosed) openPop(); });
+qi.addEventListener('input', () => { if (qi.value.trim()) openPop(); });
+const q2 = document.getElementById('q2');
+document.getElementById('followform').addEventListener('submit', e => { e.preventDefault(); const v = q2.value; q2.value = ''; ask(v); });
 document.getElementById('askclose').addEventListener('click', e => { e.stopPropagation(); closePop(); });
-document.addEventListener('click', e => { if (!pop.hidden && !e.target.closest('#ask')) { pop.hidden = true; qi.setAttribute('aria-expanded','false'); } });
+document.addEventListener('click', e => { if (!pop.hidden && !e.target.closest('#ask') && !e.target.closest('#fab')) hidePop(); });
 askWrap.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); closePop(); } });
-form.addEventListener('submit', e => { e.preventDefault(); if (qi.value.trim()) ask(qi.value); else openPop(); });
+form.addEventListener('submit', e => { e.preventDefault(); if (qi.value.trim()) ask(qi.value); else { openPop(); q2.focus(); } });
 const starters = ['What AI products has he designed?','Tell me about Mesh.ai','How does he lead teams?','Is he open to new roles?','Show his biggest results','How do I contact him?'];
 sugg.innerHTML = starters.map(s => '<button type="button">' + esc(s) + '</button>').join('');
 sugg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
@@ -491,7 +508,7 @@ log.addEventListener('click', e => {
 const fab = document.getElementById('fab');
 const fabObs = new IntersectionObserver(es => es.forEach(en => fab.classList.toggle('show', !en.isIntersecting)), {threshold: 0.1});
 fabObs.observe(askWrap);
-fab.addEventListener('click', e => { e.preventDefault(); scrollTo({top: 0, behavior: still ? 'auto' : 'smooth'}); setTimeout(() => qi.focus({preventScroll:true}), still ? 0 : 500); });
+fab.addEventListener('click', e => { e.preventDefault(); openPop(); q2.focus(); });
 
 /* Highlight the section in view in the right-hand links */
 const spyLinks = [...document.querySelectorAll('#rail a[href^="#"]')];
