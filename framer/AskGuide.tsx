@@ -72,6 +72,7 @@ const answer = q => {
 
 const STARTERS = ["What AI products has he designed?", "Tell me about Mesh.ai", "How does he lead teams?", "Is he open to new roles?", "Show his biggest results", "How do I contact him?"]
 const BLUE = "#1f45d6"
+const TEXTURE = "https://cdn.jsdelivr.net/gh/ritzkissh11/design-portfolio-website@8d6007f3fa4ee1bd0f383e45e0afe263034a819c/images/guide-texture.jpg"
 const FONT = '"Google Sans", "Google Sans Flex", system-ui, sans-serif'
 
 type Msg = { who: "me" | "ag"; html: string }
@@ -89,7 +90,7 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
     const [open, setOpen] = React.useState(false)
     const [busy, setBusy] = React.useState(false)
     const [q, setQ] = React.useState("")
-    const [msgs, setMsgs] = React.useState<Msg[]>([{ who: "ag", html: "Hi, I'm Kishore's portfolio guide. Ask me about his projects, experience, AI work, leadership, or how to reach him." }])
+    const [msgs, setMsgs] = React.useState<Msg[]>([{ who: "ag", html: "Hi, I’m Kishore’s portfolio guide. Ask me about his projects, experience, AI work, leadership, or how to reach him." }])
     const [left, setLeft] = React.useState(0)
     const wrap = React.useRef<HTMLDivElement>(null)
     const btn = React.useRef<HTMLButtonElement>(null)
@@ -97,7 +98,7 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
     const log = React.useRef<HTMLDivElement>(null)
     const timer = React.useRef<any>(null)
 
-    const W = 600
+    const W = 560
     const place = React.useCallback(() => {
         if (!wrap.current || !btn.current || typeof window === "undefined") return
         const w = Math.min(W, window.innerWidth - 32)
@@ -146,6 +147,7 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
     }
 
     const panelW = typeof window === "undefined" ? W : Math.min(W, window.innerWidth - 32)
+    const narrow = panelW < 520
 
     return (
         <div ref={wrap} style={{ ...style, position: "relative", display: "inline-block", fontFamily: FONT }}>
@@ -167,29 +169,41 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
                 {label}
             </button>
             {open && (
-                <div role="dialog" aria-label="Ask about Kishore" style={{ position: "absolute", top: "calc(100% + 12px)", left, width: panelW, maxHeight: "min(640px, calc(100vh - 120px))", display: "flex", flexDirection: "column", zIndex: 60, background: "#fff", borderRadius: 22, overflow: "hidden", boxShadow: "0 28px 70px -18px rgba(10,15,40,.4), 0 2px 10px rgba(10,15,40,.06), 0 0 0 1px rgba(10,15,40,.06)", animation: "akgIn .18s ease-out", color: "#141518", textAlign: "left" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 18px", borderBottom: "1px solid #ecebe6" }}>
-                        <span style={{ display: "flex", flexDirection: "column", font: `600 14px/1.2 ${FONT}` }}>
-                            Ask about Kishore
-                            <small style={{ font: `400 12px ${FONT}`, color: "#6b6d73", marginTop: 2 }}>Scripted; answers only from his portfolio, CV and LinkedIn</small>
-                        </span>
-                        <button type="button" aria-label="Close the guide" onClick={() => { setOpen(false); btn.current?.focus() }} style={{ marginLeft: "auto", width: 36, height: 36, borderRadius: "50%", border: 0, background: "none", cursor: "pointer", font: `400 24px/1 ${FONT}`, color: "#55575c" }}>×</button>
+                <div role="dialog" aria-label="Ask about Kishore" style={{ position: "absolute", top: "calc(100% + 12px)", left, width: panelW, zIndex: 60, padding: narrow ? 12 : 24, borderRadius: narrow ? 24 : 32, background: `#5a7cf7 url("${TEXTURE}") 0 0/164px 420px repeat`, boxShadow: "0 24px 60px -24px rgba(10,15,40,.45)", animation: "akgIn .18s ease-out", color: "#141518", textAlign: "left" }}>
+                    <button type="button" aria-label="Close the guide" onClick={() => { setOpen(false); btn.current?.focus() }} style={{ position: "absolute", top: -6, right: -6, width: 32, height: 32, borderRadius: "50%", border: "2px solid #f5f7f9", background: "#323846", color: "#fff", display: "grid", placeItems: "center", cursor: "pointer", zIndex: 2, boxShadow: "0 4px 12px rgba(0,0,0,.25)", padding: 0 }}>
+                        <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12.89.3a1 1 0 0 0-1.41 0L6.59 5.18 1.7.29A1 1 0 0 0 .29 1.7l4.89 4.89L.29 11.48a1 1 0 1 0 1.41 1.41L6.59 8l4.89 4.89a1 1 0 0 0 1.41-1.41L8 6.59l4.89-4.89a1 1 0 0 0 0-1.4Z" /></svg>
+                    </button>
+                    <div style={{ display: "flex", flexDirection: "column", maxHeight: "min(600px, calc(100vh - 168px))", background: "#fff", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 60px -20px rgba(5,13,41,.45)" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "20px 16px 8px" }}>
+                            <span style={{ flex: "none", width: 32, height: 32, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", background: "linear-gradient(135deg,#436ef9,#2246d8)" }}>
+                                <svg viewBox="0 0 23 25" width="15" fill="currentColor" aria-hidden="true"><path d="M11.99 15.67c.79-.85 2.15-.85 2.94 0l6.82 7.38c.59.64.14 1.68-.74 1.68l-5.63-.01c-.56 0-1.1-.24-1.48-.66l-3.55-3.93c-.69-.77-.69-1.94.02-2.7l1.62-1.76Z" /><path d="M19.46 0c1.74 0 2.65 2.07 1.47 3.35L3.47 22.4C2.24 23.75 0 22.87 0 21.05V17.4c0-.5.19-.99.53-1.36L14.75.64c.38-.41.91-.64 1.47-.64h3.24Z" /><path d="M5.46 0c.55 0 1 .45 1 1v5.87c0 .26-.1.5-.28.69L3.45 10.44C2.21 11.75 0 10.87 0 9.06V1c0-.55.45-1 1-1h4.46Z" /></svg>
+                            </span>
+                            <span style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0, font: `600 14px/1.25 ${FONT}` }}>
+                                Ask about Kishore
+                                <small style={{ font: `400 12px ${FONT}`, color: "#6b6d73", marginTop: 2 }}>Answers from his portfolio, CV and LinkedIn</small>
+                            </span>
+                            {!narrow && <span style={{ flex: "none", display: "inline-flex", alignItems: "center", gap: 6, font: `500 14px ${FONT}`, color: "#1f9d62" }}><i style={{ width: 8, height: 8, borderRadius: "50%", background: "#1f9d62" }} />Online</span>}
+                        </div>
+                        <div ref={log} className="akg-log" role="log" aria-live="polite" onClick={onLogClick} style={{ flex: "1 1 auto", minHeight: 80, overflowY: "auto", padding: narrow ? "12px 16px 8px" : "12px 32px 8px", display: "flex", flexDirection: "column", gap: 10, font: `14px/1.45 ${FONT}` }}>
+                            {msgs.map((m, i) => (
+                                <div key={i} style={m.who === "me" ? { alignSelf: "flex-end", background: "#141518", color: "#fff", padding: "10px 14px", borderRadius: "16px 16px 4px 16px", maxWidth: "80%" } : { alignSelf: "flex-start", background: "#f2f1ec", padding: "10px 14px", borderRadius: "16px 16px 16px 4px", maxWidth: "92%" }} dangerouslySetInnerHTML={{ __html: m.html }} />
+                            ))}
+                            {busy && <div style={{ alignSelf: "flex-start", background: "#f2f1ec", padding: "14px 16px", borderRadius: "16px 16px 16px 4px", display: "flex", gap: 4 }}>{[0, 1, 2].map((d) => <i key={d} style={{ width: 6, height: 6, borderRadius: "50%", background: "#9a9ba0", animation: `akgDot 1.2s ${d * 0.15}s infinite` }} />)}</div>}
+                        </div>
+                        <div className="akg-sugg" style={{ display: "flex", flexWrap: narrow ? "nowrap" : "wrap", overflowX: narrow ? "auto" : undefined, gap: 6, padding: narrow ? "4px 16px 12px" : "4px 32px 12px" }}>
+                            {STARTERS.map((s) => (
+                                <button key={s} type="button" onClick={() => ask(s)} style={{ flex: "none", cursor: "pointer", font: `500 12px ${FONT}`, padding: "8px 12px", borderRadius: 999, border: "1px solid #d9d8d2", background: "#fff", color: "#141518" }}>{s}</button>
+                            ))}
+                        </div>
+                        <form onSubmit={(e) => { e.preventDefault(); ask(q) }} style={{ padding: "12px 16px 16px" }}>
+                            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 8px 8px 16px", background: "#fff", border: "1px solid #f7f7f7", borderRadius: 16, boxShadow: "0 1px 3px 1px rgba(0,0,0,.15), 0 1px 2px rgba(0,0,0,.3)" }}>
+                                <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} maxLength={200} aria-label="Ask a question about Kishore" placeholder="Ask about my projects, experience or AI work…" style={{ flex: 1, minWidth: 0, border: 0, padding: 0, minHeight: 36, font: `16px ${FONT}`, color: "#141518", outline: "none", background: "none" }} />
+                                <button type="submit" aria-label="Ask" style={{ flex: "none", width: 36, height: 36, padding: 0, border: 0, borderRadius: 8, background: BLUE, color: "#fff", display: "grid", placeItems: "center", cursor: "pointer" }}>
+                                    <svg viewBox="0 0 19 20" width="19" height="20" aria-hidden="true"><path fill="currentColor" d="M.45.14a.95.95 0 0 1 .92-.03l17.13 9.06a.94.94 0 0 1 0 1.67L1.37 19.89A.94.94 0 0 1 0 19.06v-7.18c0-.43.29-.81.71-.91l3.29-.83c.2-.05.2-.33 0-.39L.68 8.83A.95.95 0 0 1 0 7.92V.94C0 .61.17.31.45.14Z" /></svg>
+                                </button>
+                            </div>
+                        </form>
                     </div>
-                    <div ref={log} className="akg-log" role="log" aria-live="polite" onClick={onLogClick} style={{ flex: "1 1 auto", minHeight: 120, overflowY: "auto", padding: 18, display: "flex", flexDirection: "column", gap: 12, font: `14px/1.45 ${FONT}` }}>
-                        {msgs.map((m, i) => (
-                            <div key={i} style={m.who === "me" ? { alignSelf: "flex-end", background: "#141518", color: "#fff", padding: "10px 14px", borderRadius: "16px 16px 4px 16px", maxWidth: "80%" } : { alignSelf: "flex-start", background: "#f2f1ec", padding: "12px 14px", borderRadius: "16px 16px 16px 4px", maxWidth: "92%" }} dangerouslySetInnerHTML={{ __html: m.html }} />
-                        ))}
-                        {busy && <div style={{ alignSelf: "flex-start", background: "#f2f1ec", padding: "14px 16px", borderRadius: "16px 16px 16px 4px", display: "flex", gap: 4 }}>{[0, 1, 2].map((d) => <i key={d} style={{ width: 6, height: 6, borderRadius: "50%", background: "#9a9ba0", animation: `akgDot 1.2s ${d * 0.15}s infinite` }} />)}</div>}
-                    </div>
-                    <div className="akg-sugg" style={{ display: "flex", flexWrap: "wrap", gap: 6, padding: "0 18px 16px" }}>
-                        {STARTERS.map((s) => (
-                            <button key={s} type="button" onClick={() => ask(s)} style={{ cursor: "pointer", font: `500 13px ${FONT}`, padding: "8px 12px", borderRadius: 999, border: "1px solid #d9d8d2", background: "#fff", color: "#141518" }}>{s}</button>
-                        ))}
-                    </div>
-                    <form onSubmit={(e) => { e.preventDefault(); ask(q) }} style={{ display: "flex", gap: 8, padding: "12px 14px", borderTop: "1px solid #ecebe6" }}>
-                        <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} maxLength={200} aria-label="Ask a question about Kishore" placeholder="Ask about my projects, experience or AI work…" style={{ flex: 1, minWidth: 0, border: "1px solid #d9d8d2", borderRadius: 999, padding: "0 16px", minHeight: 42, font: `15px ${FONT}`, color: "#141518", outline: "none" }} />
-                        <button type="submit" style={{ border: 0, cursor: "pointer", color: "#fff", font: `600 14px ${FONT}`, padding: "0 18px", minHeight: 42, borderRadius: 999, background: "linear-gradient(135deg,#436ef9,#2246d8)" }}>Ask</button>
-                    </form>
                 </div>
             )}
         </div>
