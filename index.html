@@ -13,7 +13,7 @@
 /* One light palette in every theme: the pastel case cards are the design */
 :root{color-scheme:light;--bg:#ffffff;--ink:#141518;--ink2:#333333;--mute:#666666;--mute2:#55575c;--line:#dddcd6;--blue:#1f45d6;--card:#ffffff;--f:"Google Sans","Google Sans Flex",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
 h1,h2,h3{font-family:var(--f);line-height:1.05;margin:0}
 a{color:inherit}
@@ -31,7 +31,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 <body>
 
 <style>
-.top{padding:32px max(5vw,16px) 0}
+.top{position:sticky;top:0;z-index:25;background:#fff;padding:32px max(5vw,16px) 12px;transition:padding .2s ease,box-shadow .2s ease}
+.top.stuck{padding-top:14px;box-shadow:0 8px 24px -16px rgba(10,15,40,.35)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,4vw,64px);max-width:1240px}
 .logo{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:var(--ink)}
 .logo svg{width:26px;height:auto;display:block}
@@ -66,7 +67,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 .sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 16px}
 .sugg button{cursor:pointer;font:500 13px var(--f);padding:8px 12px;border-radius:999px;border:1px solid #d9d8d2;background:#fff;color:#141518}.sugg button:hover{border-color:var(--blue);color:var(--blue)}
 /* right-hand links */
-.rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;position:fixed;top:32px;right:max(24px,2.4vw);z-index:30;text-align:right}
+.rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;position:fixed;top:96px;right:max(24px,2.4vw);z-index:30;text-align:right}
 @media(min-width:1180px){.top,.band,footer{padding-right:200px}}
 @media(min-width:1180px){.rail{padding:10px 0 10px 16px;border-radius:18px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
 .top .wrap{justify-content:flex-start}
@@ -535,6 +536,11 @@ log.addEventListener('click', e => {
  c.classList.add('hl'); setTimeout(() => c.classList.remove('hl'), 1800);
 });
 const fab = document.getElementById('fab');
+/* Sticky header: shadow once scrolled; the name scrolls back to the top */
+const topBar = document.querySelector('.top');
+const onScroll = () => topBar.classList.toggle('stuck', scrollY > 8);
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+document.querySelector('.kname').addEventListener('click', e => { e.preventDefault(); scrollTo({top: 0, behavior: still ? 'auto' : 'smooth'}); });
 const fabObs = new IntersectionObserver(es => es.forEach(en => fab.classList.toggle('show', !en.isIntersecting)), {threshold: 0.1});
 fabObs.observe(askWrap);
 fab.addEventListener('click', e => { e.preventDefault(); scrollTo({top: 0, behavior: still ? 'auto' : 'smooth'}); setTimeout(openPop, still ? 0 : 450); });
