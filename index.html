@@ -22,7 +22,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 .wrap{max-width:1240px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 var(--f);text-decoration:none;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px;margin-bottom:clamp(28px,3.4vw,48px)}
-.head h2{font-size:clamp(44px,5vw,72px);font-weight:600;letter-spacing:-.02em;color:var(--ink2)}
+.head h2{font-size:clamp(44px,5vw,72px);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
 .head p{margin:0;color:var(--mute);font-weight:500;font-size:clamp(17px,1.4vw,20px);max-width:52ch;line-height:1.55}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -72,7 +72,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 .hello-row{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .greet{margin:0;display:flex;align-items:center;gap:.3em;font-size:clamp(24px,2.4vw,32px);line-height:40px;color:var(--ink2)}
 .kname{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:inherit;text-decoration:none;min-height:44px}
-.kname svg{width:.82em;height:auto;display:block;color:var(--ink)}
+.kname svg{width:.82em;height:auto;display:block;color:#333333}
 .askme{display:inline-flex;align-items:center;min-height:40px;padding:6px 20px;border:0;border-radius:40px;cursor:pointer;color:#fff;font:600 clamp(17px,1.5vw,20px) var(--f);background:linear-gradient(135deg,#436ef9,#2246d8);box-shadow:0 8px 20px -10px rgba(34,70,216,.7)}
 .askme:hover{filter:brightness(1.08)}
 @media(max-width:1179px){.top .wrap{justify-content:space-between}}
@@ -187,7 +187,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 .soon{padding:36px 40px;font:600 clamp(44px,5.6vw,80px)/1.2 var(--f);letter-spacing:-.02em;color:#666;text-align:center}
 </style>
 <section id="side" class="band" style="padding-top:clamp(40px,4.5vw,60px)"><div class="wrap">
-<div class="head"><h2>Side projects</h2></div>
+<div class="head"><h2>Side projects.</h2></div>
 <div class="soon">Coming Soon...</div>
 </div></section>
 
@@ -304,7 +304,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 .frame{padding:0}
 .hello{position:relative;overflow:hidden;background:#fff;color:var(--ink2);padding:0;display:flex;flex-direction:column;gap:24px}
 .hello::after{content:"";position:absolute;right:-60px;top:-200px;width:420px;height:420px;border-radius:50%;border:1px solid #bccaff;pointer-events:none}
-.hello h2{font:600 clamp(44px,5vw,72px)/1 var(--f);letter-spacing:-.02em;position:relative}
+.hello h2{color:var(--ink);font:600 clamp(44px,5vw,72px)/1 var(--f);letter-spacing:-.02em;position:relative}
 .hello p{margin:0;font-size:20px;max-width:560px;position:relative}
 .hello .row{display:flex;flex-wrap:wrap;gap:12px;position:relative}
 .hello .row .btn{color:var(--blue);border-color:var(--blue)}
