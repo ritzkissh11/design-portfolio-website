@@ -42,11 +42,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 .ask input::placeholder{color:#999}
 .ask button{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;color:#fff;font:600 14px var(--f);padding:0 16px;min-height:38px;border-radius:40px;background:linear-gradient(135deg,#436ef9,#2246d8)}
 .ask button svg{width:15px;height:auto}
-.pop{position:fixed;bottom:24px;left:var(--pl,16px);width:var(--pw,calc(100vw - 32px));max-height:calc(100vh - 48px);display:flex;flex-direction:column;z-index:60;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 28px 70px -18px rgba(10,15,40,.4),0 2px 10px rgba(10,15,40,.06),0 0 0 1px rgba(10,15,40,.06);animation:popin .18s ease-out}
-@keyframes popin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pop{position:absolute;top:calc(100% + 12px);left:var(--pl,0px);width:min(600px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 120px));display:flex;flex-direction:column;z-index:60;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 28px 70px -18px rgba(10,15,40,.4),0 2px 10px rgba(10,15,40,.06),0 0 0 1px rgba(10,15,40,.06);animation:popin .18s ease-out}
+@keyframes popin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .pop[hidden]{display:none}
 .pop .bar{flex:none}.pop .sugg{flex:none}
-@media(max-width:600px){.pop{bottom:12px}.pop .sugg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pop .sugg button{flex:none}}
+@media(max-width:600px){.pop .sugg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pop .sugg button{flex:none}}
 .follow{flex:none;display:flex;gap:8px;padding:12px 14px;border-top:1px solid #ecebe6}
 .follow input{flex:1;border:1px solid #d9d8d2;border-radius:999px;padding:0 16px;min-height:42px;font:15px var(--f);color:var(--ink);outline:0}.follow input:focus{border-color:var(--blue)}
 .follow button{border:0;cursor:pointer;color:#fff;font:600 14px var(--f);padding:0 18px;min-height:42px;border-radius:999px;background:linear-gradient(135deg,#436ef9,#2246d8)}
@@ -68,9 +68,8 @@ body.asking .fab{opacity:0;pointer-events:none}
 .rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;position:fixed;top:32px;right:max(24px,2.4vw);z-index:30;text-align:right}
 @media(min-width:1180px){.top,.band,footer{padding-right:200px}}
 @media(min-width:1180px){.rail{padding:10px 0 10px 16px;border-radius:18px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
-@media(min-width:1180px){.pop{left:auto;right:200px;width:600px}}
 .top .wrap{justify-content:flex-start}
-.hello-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.hello-row{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .greet{margin:0;display:flex;align-items:center;gap:.3em;font-size:clamp(24px,2.4vw,32px);line-height:40px;color:var(--ink2)}
 .kname{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:inherit;text-decoration:none;min-height:44px}
 .kname svg{width:.82em;height:auto;display:block;color:var(--ink)}
@@ -162,6 +161,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 .stat{display:flex;align-items:center;gap:16px;margin-top:auto}
 .stat b{flex:none;font:600 clamp(56px,5.6vw,80px)/1 var(--f);letter-spacing:-.03em;color:#0d1512}
 .stat span{font:600 clamp(18px,1.7vw,24px)/1.3 var(--f);color:#0d1512}
+.stat span.thin{font-weight:500;max-width:300px}
 .acts{display:flex;gap:16px;padding:16px;border-radius:32px;background:var(--a)}
 .acts .btn{flex:1;min-height:46px;color:#0d1512;border-color:#0d1512}
 .acts .btn.fill{background:#0d1512;color:#fff}
@@ -217,7 +217,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 .e h4{margin:0;font:600 18px var(--f)}
 .e p{margin:0;font-size:16px}
 .e ul{list-style:none;margin:auto 0 0;padding:8px 0;display:grid;gap:12px}
-.e li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;font-size:14px;align-items:baseline}
+.e li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;font-size:14px;align-items:baseline}
 .e li b{font:600 20px var(--f)}
 .ai{margin-top:32px;border-radius:24px;background:#fff;color:var(--ink2);padding:20px 32px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 24px;align-items:center}
 .ai small{grid-column:1/-1;font:500 20px var(--f);background:linear-gradient(90deg,#8c56ff,#5200ff);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -238,7 +238,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 <style>
 .bento{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:900px){.bento{grid-template-columns:minmax(0,1fr)}}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media(max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
 .tile{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;min-height:200px;background:var(--g)}
 .tile .src{font:500 16px var(--f);color:var(--ink2)}
@@ -246,7 +246,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 .tile .w{font-size:14px;color:var(--vc,#141518)}
 .big{border-radius:24px;padding:32px;color:#333;border:2px solid #ebd8d8;background:linear-gradient(125deg,#fff9f9,#fff6f6);display:flex;flex-direction:column;gap:8px;min-height:419px}
 .big .brand{display:flex;align-items:center;gap:12px;font:700 32px var(--f);color:#e20010}.big .brand img{height:40px;width:auto}
-.big .v{font:600 clamp(80px,9vw,128px)/1 var(--f);letter-spacing:-.03em;margin-top:auto;color:#e20010}
+.big .v{font:600 clamp(80px,9vw,128px)/1 var(--f);letter-spacing:-.03em;margin-top:auto;margin-bottom:12px;color:#e20010}
 .big p{margin:0;font-size:20px;max-width:540px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.05fr);gap:16px;margin-top:16px}
 @media(max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}}
@@ -256,7 +256,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 <section id="impact" class="band"><div class="wrap">
 <div class="head"><h2 style="color:var(--ink)">At scale.</h2><p>Measured results from shipped work, as reported by the teams at the time.</p></div>
 <div class="bento">
-<div class="big"><div class="brand"><img src="images/airtel.png" alt="airtel">My Airtel app</div><span class="v">100M+</span><p>Downloads at a 4.3★ rating, plus Airtel Payments Bank and UPI for 100M+ active users. Where I learned that small decisions repeat a hundred million times.</p></div>
+<div class="big"><div class="brand"><img src="images/airtel.png" alt="airtel">Thanks App</div><span class="v">100M+</span><p>Downloads at a 4.3★ rating, plus Airtel Payments Bank and UPI for 100M+ active users. Where I learned that small decisions repeat a hundred million times.</p></div>
 <div class="tiles">
 <div class="tile" style="--g:#f4fdff;--vc:#004554;border:1px solid #c9e0e5"><span class="src">Mesh.ai · app redesign</span><span class="v">−42%</span><span class="w">Customer support tickets, retention held at 100%</span></div>
 <div class="tile" style="--g:#f4fdff;border:1px solid #c9e0e5"><span class="src">Mesh.ai · data-led design</span><span class="v">+120%</span><span class="w">NPS, with customer satisfaction up 35%</span></div>
@@ -328,7 +328,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 </div></div></div></section>
 
 <style>
-footer{padding:0 max(5vw,16px) 48px}
+footer{padding:0 max(5vw,16px) 16px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:24px;font-size:14px;color:var(--mute2)}
 .fab{position:fixed;right:max(16px,3vw);bottom:max(16px,3vh);z-index:20;display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;min-height:52px;border-radius:999px;background:#141518;color:#fff;font:600 15px var(--f);text-decoration:none;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transform:translateY(120%);opacity:0;transition:transform .35s,opacity .35s}
 .fab.show{transform:none;opacity:1}.fab i{width:36px;height:36px;border-radius:50%;background:var(--blue);display:grid;place-items:center}.fab i::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
@@ -359,23 +359,23 @@ const gh = p => 'https://ritzkissh11.github.io/' + p;
 
 /* Case files, in the order and styling of the Figma template */
 const cases = [
- {id:'mesh', co:'Mesh.ai', pr:'Goal portfolio management', tags:['HR-tech','B2B SAAS','Employee enablement/ Goal management'], img:'mesh', alt:'Mesh Goals', demo:'Watch Quick Demo', big:'−42%', th:'Support tickets after the redesign, with customer retention held at 100%.', g:'linear-gradient(160deg,#c9eaef,#b8e4ff)', a:'rgba(0,0,0,.1)', t:'#004554',
+ {id:'mesh', thin:true, co:'Mesh.ai', pr:'Goal portfolio management', tags:['HR-tech','B2B SAAS','Employee enablement/ Goal management'], img:'mesh', alt:'Mesh Goals', demo:'Watch Quick Demo', big:'−42%', th:'Support tickets after the redesign, with customer retention held at 100%.', g:'linear-gradient(160deg,#c9eaef,#b8e4ff)', a:'rgba(0,0,0,.1)', t:'#004554',
   deck:deck('LjraLEz9eTE3qxeiZqNkYs/Mesh-Goal-Portfolio-mgmt-presentation'), proto:gh('mesh-goal-checkin-experience/goal-checkin-prototype.html')},
- {id:'snow', co:'ServiceNow', pr:'Security incident response', tags:['Security operations','Enterprise SaaS'], img:'snow', alt:'ServiceNow Agent Workspace', demo:'View Quick Demo', big:'56%', th:'less time to finish tasks within SLA', g:'linear-gradient(160deg,#bfebd7,#ddf9ff)', a:'rgba(0,0,0,.1)', t:'#004554',
+ {id:'snow', co:'ServiceNow', pr:'Security incident response', tags:['Security operations','Enterprise SaaS'], img:'snow', alt:'ServiceNow Agent Workspace', demo:'View Quick Demo', big:'56%', th:'Less time to finish tasks within SLA', g:'linear-gradient(160deg,#bfebd7,#ddf9ff)', a:'rgba(0,0,0,.1)', t:'#004554',
   deck:deck('gYMtZniMFTYaAJNwK0h9ot/Servicenow---Agent-Workspace--Security-Incident-Response_presentation'), proto:gh('Servicenow-Agent-Workspace/index.html')},
  {id:'sw', co:'SolarWinds', pr:'Service Desk requester bot', tags:['Conversational AI','ITSM Self-service','Enterprise SaaS'], img:'sw', alt:'SolarWinds Service Desk requester bot', demo:'Watch Quick Demo', big:'64%', th:'Less time to raise a request', g:'linear-gradient(160deg,#ffdcca,#ffcc93)', a:'rgba(0,0,0,.1)', t:'#672a05',
   deck:deck('slU2mDTSlfb33t9f28Jpub/SolarWinds-ITSM-Requester-Bot-presentation'), proto:gh('solarwinds-requester-bot/index.html')},
  {id:'fresh', co:'Freshworks', pr:'Freshbots bot builder', tags:['Conversational AI','No-code Bot Configuration','B2B SAAS'], img:'fresh', alt:'Freshbots', demo:'View Quick Demo', big:'+25%', th:'support agent efficiency, with bots non-technical teams build themselves.', g:'linear-gradient(160deg,#e4f0ff,#c5c4fe)', a:'rgba(0,0,0,.1)', t:'#011750',
   deck:deck('mQ39jKXZOzZNQvPKk5jYxe/Freshbots--Bot-Builder-AI-workflow-Presentation')},
- {id:'times', co:'Times Card', pr:'Payments app, web and mobile', tags:['Fintech','E-Commerce','Web & mobile','B2C Payments'], img:'times', alt:'Times Card', demo:'View Quick Demo', big:'1.5X', th:'app engagement, shaped by data rather than opinion.', g:'linear-gradient(160deg,#ffdfbd,#fffbc4)', a:'#fce189', t:'#443501',
+ {id:'times', co:'Times Card', pr:'Payments app, web and mobile', tags:['Fintech','E-Commerce','Web & mobile','B2C Payments'], img:'times', alt:'Times Card', demo:'View Quick Demo', big:'1.5X', th:'App engagement, shaped by data rather than opinion.', g:'linear-gradient(160deg,#ffdfbd,#fffbc4)', a:'#fce189', t:'#443501',
   deck:deck('6QzHQEkqk9xUy2NuOjT3tf/Times-Card-Portfolio---Presentation')},
- {id:'klaar', co:'KlaarHQ', pr:'Agentic goal creation', tags:['Conversational AI','ITSM Self-service','Enterprise SaaS'], img:'klaar', alt:'Ask Klaar', demo:'Watch Quick Demo', big:'1', th:'chat replaces the blank goal form.', g:'linear-gradient(160deg,#d8d1ff,#ffebf3)', a:'#e3d5f0', t:'#000cea',
+ {id:'klaar', co:'KlaarHQ', pr:'Agentic goal creation', tags:['Conversational AI','ITSM Self-service','Enterprise SaaS'], img:'klaar', alt:'Ask Klaar', demo:'Watch Quick Demo', big:'1', th:'Chat replaces the blank goal form.', g:'linear-gradient(160deg,#d8d1ff,#ffebf3)', a:'#e3d5f0', t:'#000cea',
   deck:deck('uB0WAlubZQDHtsx4s4Ag8x/Klaar-Goal-Agentic-Experience-presentation'), proto:gh('-portfolio-klaar/klaar-agentic-goals.html')}
 ];
 const card = x => '<article class="case" id="case-'+x.id+'" style="--g:'+x.g+';--a:'+x.a+';--t:'+x.t+'">'
  + '<div><h3>'+esc(x.co)+'</h3><p class="pr">'+esc(x.pr)+'</p><ul class="tags">'+x.tags.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'
  + '<div class="show"><img src="images/cards/'+x.img+'-shot.jpg" alt="'+esc(x.alt)+'"><a class="btn demo" href="videos/'+x.id+'.mp4" data-video="'+x.id+'" aria-haspopup="dialog">'+esc(x.demo)+'</a></div>'
- + '<p class="stat"><b>'+esc(x.big)+'</b><span>'+esc(x.th)+'</span></p>'
+ + '<p class="stat"><b>'+esc(x.big)+'</b><span'+(x.thin?' class="thin"':'')+'>'+esc(x.th)+'</span></p>'
  + '<div class="acts"><a class="btn fill" href="'+x.deck+'" target="_blank" rel="noopener">Case study ↗</a>'+(x.proto?'<a class="btn" href="'+x.proto+'" target="_blank" rel="noopener">Prototype ↗</a>':'')+'</div></article>';
 document.getElementById('cases').innerHTML = cases.map(card).join('');
 
@@ -478,7 +478,16 @@ const log = document.getElementById('log'), askBtn = document.getElementById('as
 const pop = document.getElementById('askpop'), askWrap = document.getElementById('ask');
 /* "Ask about me" opens the guide in a panel docked at the bottom of the screen */
 const q2 = document.getElementById('q2');
-const openPop = () => { if (pop.hidden) { pop.hidden = false; document.body.classList.add('asking'); askBtn.setAttribute('aria-expanded','true'); } q2.focus({preventScroll:true}); };
+/* Centre the panel under the button, kept inside the window */
+const placePop = () => {
+ const row = askWrap.getBoundingClientRect(), b = askBtn.getBoundingClientRect();
+ const w = Math.min(600, innerWidth - 32);
+ let left = b.left + b.width / 2 - w / 2;
+ left = Math.max(16, Math.min(left, innerWidth - 16 - w));
+ pop.style.setProperty('--pl', (left - row.left) + 'px');
+};
+addEventListener('resize', () => { if (!pop.hidden) placePop(); });
+const openPop = () => { if (pop.hidden) { placePop(); pop.hidden = false; document.body.classList.add('asking'); askBtn.setAttribute('aria-expanded','true'); } q2.focus({preventScroll:true}); };
 const hidePop = () => { pop.hidden = true; document.body.classList.remove('asking'); askBtn.setAttribute('aria-expanded','false'); };
 const closePop = () => { hidePop(); if (askBtn.getBoundingClientRect().bottom > 0) askBtn.focus({preventScroll:true}); };
 askBtn.addEventListener('click', e => { e.stopPropagation(); if (pop.hidden) openPop(); else closePop(); });
@@ -506,7 +515,7 @@ log.addEventListener('click', e => {
 const fab = document.getElementById('fab');
 const fabObs = new IntersectionObserver(es => es.forEach(en => fab.classList.toggle('show', !en.isIntersecting)), {threshold: 0.1});
 fabObs.observe(askWrap);
-fab.addEventListener('click', e => { e.preventDefault(); openPop(); });
+fab.addEventListener('click', e => { e.preventDefault(); scrollTo({top: 0, behavior: still ? 'auto' : 'smooth'}); setTimeout(openPop, still ? 0 : 450); });
 
 /* Highlight the section in view in the right-hand links */
 const spyLinks = [...document.querySelectorAll('#rail a[href^="#"]')];
