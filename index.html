@@ -22,7 +22,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 .wrap{max-width:1240px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 var(--f);text-decoration:none;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px;margin-bottom:clamp(28px,3.4vw,48px)}
-.head h2{font-size:clamp(40px,4.4vw,60px);font-weight:600;letter-spacing:-.02em;color:var(--ink2)}
+.head h2{font-size:clamp(44px,5vw,72px);font-weight:600;letter-spacing:-.02em;color:var(--ink2)}
 .head p{margin:0;color:var(--mute);font-weight:500;font-size:clamp(17px,1.4vw,20px);max-width:52ch;line-height:1.55}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -207,7 +207,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 <style>
 #lead{color:#fff;background:#7597f3 url("images/lead-bg.jpg") center/cover no-repeat}
 #lead .head{margin-bottom:24px}
-#lead h2{color:#fff;font-size:clamp(40px,4.4vw,60px);font-weight:600;letter-spacing:-.02em}
+#lead h2{color:#fff;font-size:clamp(44px,5vw,72px);font-weight:600;letter-spacing:-.02em}
 .fw{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 36px;padding:0;list-style:none;font-size:clamp(16px,1.5vw,20px)}.fw li:first-child{font-size:16px}
 .fw b{font-weight:600}.fw strong{font-weight:600;margin-right:2px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -216,8 +216,8 @@ body.asking .fab{opacity:0;pointer-events:none}
 .e h3{font:500 clamp(38px,3.4vw,48px)/1.25 var(--f);letter-spacing:-.02em;background:linear-gradient(90deg,#8c56ff,#5200ff);-webkit-background-clip:text;background-clip:text;color:transparent;justify-self:start;width:max-content;max-width:100%}
 .e h4{margin:0;font:600 18px var(--f)}
 .e p{margin:0;font-size:16px}
-.e ul{list-style:none;margin:auto 0 0;padding:16px 0 0;border-top:1px solid rgba(214,212,207,.4);display:grid;gap:8px}
-.e li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;font-size:14px;align-items:baseline}
+.e ul{list-style:none;margin:auto 0 0;padding:8px 0;display:grid;gap:12px}
+.e li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;font-size:14px;align-items:baseline}
 .e li b{font:600 20px var(--f)}
 .ai{margin-top:32px;border-radius:24px;background:#fff;color:var(--ink2);padding:20px 32px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 24px;align-items:center}
 .ai small{grid-column:1/-1;font:500 20px var(--f);background:linear-gradient(90deg,#8c56ff,#5200ff);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -301,16 +301,16 @@ body.asking .fab{opacity:0;pointer-events:none}
 </div></section>
 
 <style>
-.frame{border-radius:24px;padding:clamp(16px,3vw,40px);background:linear-gradient(160deg,rgba(0,50,242,.2),rgba(82,0,255,.2)),#5a7cf7 url("images/contact-tile.jpg") 0 0/164px 420px repeat}
-.hello{position:relative;overflow:hidden;border-radius:32px;background:#fff;color:var(--ink2);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:24px}
-.hello::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid #bccaff;pointer-events:none}
-.hello h2{font:400 clamp(64px,8vw,120px)/1 var(--f);letter-spacing:-.02em;position:relative}
+.frame{padding:0}
+.hello{position:relative;overflow:hidden;background:#fff;color:var(--ink2);padding:0;display:flex;flex-direction:column;gap:24px}
+.hello::after{content:"";position:absolute;right:-60px;top:-200px;width:420px;height:420px;border-radius:50%;border:1px solid #bccaff;pointer-events:none}
+.hello h2{font:600 clamp(44px,5vw,72px)/1 var(--f);letter-spacing:-.02em;position:relative}
 .hello p{margin:0;font-size:20px;max-width:560px;position:relative}
 .hello .row{display:flex;flex-wrap:wrap;gap:12px;position:relative}
 .hello .row .btn{color:var(--blue);border-color:var(--blue)}
-.mails{max-width:560px;padding:18px 20px;border-radius:20px;background:rgba(31,69,214,.08);position:relative}
+.mails{padding:18px 0;position:relative}
 .mails .lab{display:block;font:600 16px var(--f);margin-bottom:6px}
-.mline{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.mline a{font:600 16px var(--f);color:var(--blue);text-decoration:none;overflow-wrap:anywhere}.mline a:hover{text-decoration:underline}.mline i{width:5px;height:5px;border-radius:50%;background:#333}
+.hello .mline{max-width:none}.mline{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.mline a{font:600 clamp(18px,1.8vw,24px)/1.25 var(--f);color:var(--blue);text-decoration:none;overflow-wrap:anywhere}.mline a:hover{text-decoration:underline}.mline i{width:8px;height:8px;border-radius:50%;background:#333}
 .hello .foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:24px;border-top:1px solid #7d9bff;font-size:16px;position:relative}
 .hello .foot span{display:block;font:500 14px var(--f);color:var(--mute);margin-bottom:4px}
 @media(max-width:720px){.hello .foot{grid-template-columns:minmax(0,1fr)}}
