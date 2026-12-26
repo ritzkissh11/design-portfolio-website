@@ -122,6 +122,17 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
         return () => { window.removeEventListener("resize", onResize); window.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onDown); clearTimeout(f) }
     }, [open, place])
 
+    // Pinned header: show its shadow only once the page has scrolled
+    React.useEffect(() => {
+        let bar: HTMLElement | null = wrap.current
+        while (bar && getComputedStyle(bar).position !== "sticky") bar = bar.parentElement
+        if (!bar) return
+        const el = bar
+        el.style.transition = "box-shadow .2s ease"
+        const on = () => { el.style.boxShadow = window.scrollY > 8 ? "0 8px 24px -16px rgba(10,15,40,.35)" : "none" }
+        on(); window.addEventListener("scroll", on, { passive: true })
+        return () => window.removeEventListener("scroll", on)
+    }, [])
     React.useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight }, [msgs, open])
     React.useEffect(() => () => clearTimeout(timer.current), [])
 
