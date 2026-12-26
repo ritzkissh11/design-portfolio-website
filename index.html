@@ -42,8 +42,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7d9b
 .ask input::placeholder{color:#999}
 .ask button{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;color:#fff;font:600 14px var(--f);padding:0 16px;min-height:38px;border-radius:40px;background:linear-gradient(135deg,#436ef9,#2246d8)}
 .ask button svg{width:15px;height:auto}
-.pop{position:absolute;top:calc(100% + 12px);left:var(--pl,0px);width:min(600px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 120px));display:flex;flex-direction:column;z-index:60;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 28px 70px -18px rgba(10,15,40,.4),0 2px 10px rgba(10,15,40,.06),0 0 0 1px rgba(10,15,40,.06);animation:popin .18s ease-out}
+.pop{position:absolute;top:calc(100% + 12px);left:var(--pl,0px);width:min(560px,calc(100vw - 32px));max-height:none;display:flex;flex-direction:column;z-index:60;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 28px 70px -18px rgba(10,15,40,.4),0 2px 10px rgba(10,15,40,.06),0 0 0 1px rgba(10,15,40,.06);animation:popin .18s ease-out}
 @keyframes popin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
 .pop[hidden]{display:none}
 .pop .bar{flex:none}.pop .sugg{flex:none}
 @media(max-width:600px){.pop .sugg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pop .sugg button{flex:none}}
@@ -93,6 +94,23 @@ body.asking .fab{opacity:0;pointer-events:none}
  .rail a,.rail .cmbtn{padding-right:0}.rail .hide-s{display:none}
  .cmenu{right:0;top:calc(100% + 8px)}
 }
+/* Guide panel, per Figma frame 71:63 */
+.pop{padding:24px;border-radius:32px;overflow:visible;background:#5a7cf7 url("images/guide-texture.jpg") 0 0/164px 420px repeat;box-shadow:0 24px 60px -24px rgba(10,15,40,.45)}
+.pop .chat{display:flex;flex-direction:column;min-height:0;max-height:min(600px,calc(100vh - 168px));background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(5,13,41,.45)}
+.pop .bar{display:flex;align-items:center;gap:10px;padding:20px 16px 8px;border-bottom:0;font:600 14px/1.25 var(--f);color:#141518}
+.pop .bar .av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#436ef9,#2246d8)}.pop .av svg{width:15px;height:auto}
+.pop .bar .ttl{display:flex;flex-direction:column;flex:1;min-width:0}.pop .ttl small{font:400 12px var(--f);color:#6b6d73;margin-top:2px}
+.pop .bar .online{flex:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;font:500 14px var(--f);color:#1f9d62}.pop .bar .online i{width:8px;height:8px;border-radius:50%;background:#1f9d62}
+.pop .x{position:absolute;top:-6px;right:-6px;margin:0;width:32px;height:32px;border-radius:50%;border:2px solid #f5f7f9;background:#323846;color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.25)}.pop .x:hover{background:#141518}
+.pop #log{padding:12px 32px 8px;gap:10px;min-height:80px;max-height:none}
+.pop .ag{padding:10px 14px}
+.pop .sugg{padding:4px 32px 12px;gap:6px}.pop .sugg button{font:500 12px var(--f);padding:8px 12px}
+.pop .follow{display:block;padding:12px 16px 16px;border-top:0}
+.pop .field{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:#fff;border:1px solid #f7f7f7;border-radius:16px;box-shadow:0 1px 3px 1px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.3)}
+.pop .field:focus-within{box-shadow:0 0 0 2px #7d9bff,0 1px 2px rgba(0,0,0,.3)}
+.pop .field input{flex:1;min-width:0;border:0;padding:0;min-height:36px;font:16px var(--f);color:var(--ink);outline:0;background:none}.pop .field input::placeholder{color:#999}
+.pop .field button{flex:none;width:36px;height:36px;min-height:0;padding:0;border:0;border-radius:8px;background:#1f45d6;color:#fff;display:grid;place-items:center;cursor:pointer}.pop .field button:hover{background:#1838b3}
+@media(max-width:600px){.pop{padding:12px;border-radius:24px}.pop #log{padding:12px 16px 8px}.pop .sugg{padding:4px 16px 12px}.pop .bar .online{display:none}}
 </style>
 <header class="top">
 <div class="wrap">
@@ -100,12 +118,15 @@ body.asking .fab{opacity:0;pointer-events:none}
 <p class="greet">Hi, I’m <a class="kname" href="#top" aria-label="Kishore, back to top"><svg viewBox="0 0 23 25" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.9922 15.6709C12.7843 14.8156 14.1375 14.8158 14.9287 15.6719L21.7451 23.0479C22.3375 23.6888 21.8816 24.7279 21.0088 24.7266L15.3809 24.7178C14.8162 24.7169 14.2779 24.4777 13.8994 24.0586L10.3486 20.126C9.65492 19.3575 9.66186 18.1864 10.3652 17.4268L11.9922 15.6709Z"/><path d="M19.4551 0C21.1949 0.000254516 22.1051 2.06874 20.9297 3.35156L3.47461 22.4004C2.2422 23.7453 1.56297e-06 22.873 0 21.0488V17.3975C5.60275e-05 16.8946 0.190033 16.4105 0.53125 16.041L14.752 0.642578C15.1305 0.232737 15.6637 1.64407e-05 16.2217 0H19.4551Z"/><path d="M5.46191 0C6.01403 0.00020322 6.46191 0.447841 6.46191 1V6.87012C6.46191 7.12631 6.36289 7.37278 6.18652 7.55859L3.4502 10.4414C2.20612 11.7518 7.76239e-07 10.8714 0 9.06445V1C0 0.447717 0.447715 1.99719e-06 1 0H5.46191Z"/></svg><span aria-hidden="true">ishore</span></a></p>
 <button type="button" class="askme" id="askme" aria-haspopup="dialog" aria-expanded="false" aria-controls="askpop">Ask about me</button>
 <div class="pop" id="askpop" role="dialog" aria-label="Ask about Kishore" hidden>
-<div class="bar"><span>Ask about Kishore<small>Scripted; answers only from his portfolio, CV and LinkedIn</small></span><button type="button" class="x" id="askclose" aria-label="Close the guide">×</button></div>
+<button type="button" class="x" id="askclose" aria-label="Close the guide"><svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.89.3a1 1 0 0 0-1.41 0L6.59 5.18 1.7.29A1 1 0 0 0 .29 1.7l4.89 4.89L.29 11.48a1 1 0 1 0 1.41 1.41L6.59 8l4.89 4.89a1 1 0 0 0 1.41-1.41L8 6.59l4.89-4.89a1 1 0 0 0 0-1.4Z"/></svg></button>
+<div class="chat">
+<div class="bar"><span class="av"><svg viewBox="0 0 23 25" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.99 15.67c.79-.85 2.15-.85 2.94 0l6.82 7.38c.59.64.14 1.68-.74 1.68l-5.63-.01c-.56 0-1.1-.24-1.48-.66l-3.55-3.93c-.69-.77-.69-1.94.02-2.7l1.62-1.76Z"/><path d="M19.46 0c1.74 0 2.65 2.07 1.47 3.35L3.47 22.4C2.24 23.75 0 22.87 0 21.05V17.4c0-.5.19-.99.53-1.36L14.75.64c.38-.41.91-.64 1.47-.64h3.24Z"/><path d="M5.46 0c.55 0 1 .45 1 1v5.87c0 .26-.1.5-.28.69L3.45 10.44C2.21 11.75 0 10.87 0 9.06V1c0-.55.45-1 1-1h4.46Z"/></svg></span><span class="ttl">Ask about Kishore<small>Answers from his portfolio, CV and LinkedIn</small></span><span class="online"><i aria-hidden="true"></i>Online</span></div>
 <div id="log" role="log" aria-live="polite" aria-label="Conversation">
-<div class="ag">Hi, I'm Kishore's portfolio guide. Ask me about his projects, experience, AI work, leadership, or how to reach him.</div>
+<div class="ag">Hi, I’m Kishore’s portfolio guide. Ask me about his projects, experience, AI work, leadership, or how to reach him.</div>
 </div>
 <div class="sugg" id="sugg" aria-label="Suggested questions"></div>
-<form class="follow" id="followform" autocomplete="off"><label for="q2" class="vh">Ask a question about Kishore</label><input id="q2" type="text" placeholder="Ask about my projects, experience or AI work…" maxlength="200"><button type="submit">Ask</button></form>
+<form class="follow" id="followform" autocomplete="off"><div class="field"><label for="q2" class="vh">Ask a question about Kishore</label><input id="q2" type="text" placeholder="Ask about my projects, experience or AI work…" maxlength="200"><button type="submit" aria-label="Ask"><svg viewBox="0 0 19 20" width="19" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M.45.14a.95.95 0 0 1 .92-.03l17.13 9.06a.94.94 0 0 1 0 1.67L1.37 19.89A.94.94 0 0 1 0 19.06v-7.18c0-.43.29-.81.71-.91l3.29-.83c.2-.05.2-.33 0-.39L.68 8.83A.95.95 0 0 1 0 7.92V.94C0 .61.17.31.45.14Z"/></svg></button></div></form>
+</div>
 </div>
 </div>
 <ul class="rail" id="rail" aria-label="Primary">
@@ -482,7 +503,7 @@ const q2 = document.getElementById('q2');
 /* Centre the panel under the button, kept inside the window */
 const placePop = () => {
  const row = askWrap.getBoundingClientRect(), b = askBtn.getBoundingClientRect();
- const w = Math.min(600, innerWidth - 32);
+ const w = Math.min(560, innerWidth - 32);
  let left = b.left + b.width / 2 - w / 2;
  left = Math.max(16, Math.min(left, innerWidth - 16 - w));
  pop.style.setProperty('--pl', (left - row.left) + 'px');
