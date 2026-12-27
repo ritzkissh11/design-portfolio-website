@@ -75,7 +75,7 @@ body.asking .fab{opacity:0;pointer-events:none}
 .greet{margin:0;display:flex;align-items:center;gap:.3em;font-size:clamp(24px,2.4vw,32px);line-height:40px;color:var(--ink2)}
 .kname{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:inherit;text-decoration:none;min-height:44px}
 .kname svg{width:.82em;height:auto;display:block;color:#333333}
-.askme{display:inline-flex;align-items:center;min-height:40px;padding:6px 20px;border:0;border-radius:40px;cursor:pointer;color:#fff;font:600 clamp(17px,1.5vw,20px) var(--f);background:linear-gradient(135deg,#3f67ea,#2246d8);box-shadow:0 8px 20px -10px rgba(34,70,216,.7)}
+.askme{display:inline-flex;align-items:center;min-height:40px;padding:6px 20px;border:0;border-radius:40px;cursor:pointer;color:#fff;font:600 clamp(17px,1.5vw,20px) var(--f);background:linear-gradient(135deg,#3f67ea,#2246d8)}
 .askme:hover{filter:brightness(.94)}
 @media(max-width:1179px){.top .wrap{justify-content:space-between}}
 .rail a,.rail .cmbtn{display:inline-flex;align-items:center;min-height:34px;padding-right:16px;position:relative;text-decoration:none;color:var(--mute2);font:15px var(--f);background:none;border:0;cursor:pointer}
@@ -135,6 +135,8 @@ body.asking .fab{opacity:0;pointer-events:none}
 /* Header: name left, "Ask about me" at the right edge (Figma 85:5) */
 .top .hello-row{justify-content:space-between;flex:1 1 auto}
 @media(min-width:1180px){.top{padding-right:40px}.top .wrap{max-width:none}}
+/* The guide panel sits above the right-hand menu */
+.top{z-index:40}
 /* Accessibility (WCAG 2.2 AA) */
 .skip{position:absolute;left:16px;top:-80px;z-index:100;padding:12px 18px;border-radius:12px;background:#141518;color:#fff;font:600 16px var(--f);text-decoration:none;transition:top .15s}
 .skip:focus{top:12px}
