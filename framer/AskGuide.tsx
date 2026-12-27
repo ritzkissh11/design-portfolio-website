@@ -161,11 +161,13 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
     const narrow = panelW < 520
 
     return (
-        <div ref={wrap} style={{ ...style, position: "relative", display: "inline-block", fontFamily: FONT }}>
+        <div ref={wrap} className="akg-root" style={{ ...style, position: "relative", display: "inline-block", fontFamily: FONT }}>
             <style>{`
 .akg-log p{margin:0 0 6px}.akg-log p:last-child{margin:0}.akg-log ul{margin:6px 0;padding-left:18px}.akg-log a{color:${BLUE};font-weight:600}
 .akg-log .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .akg-log .go a,.akg-log .go button{all:unset;cursor:pointer;font:600 13px ${FONT};padding:7px 12px;border-radius:999px;background:${BLUE};color:#fff}
+.akg-root :focus-visible{outline:3px solid #1f45d6;outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.akg-field:focus-within{box-shadow:0 0 0 3px #1f45d6!important}.akg-field input:focus-visible{outline:none;box-shadow:none}
 .akg-sugg button:hover{border-color:${BLUE}!important;color:${BLUE}!important}
 @keyframes akgIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes akgDot{0%,60%,100%{opacity:.4;transform:none}30%{opacity:1;transform:translateY(-3px)}}`}</style>
@@ -193,7 +195,7 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
                                 Ask about Kishore
                                 <small style={{ font: `400 12px ${FONT}`, color: "#6b6d73", marginTop: 2 }}>Answers from his portfolio, CV and LinkedIn</small>
                             </span>
-                            {!narrow && <span style={{ flex: "none", display: "inline-flex", alignItems: "center", gap: 6, font: `500 14px ${FONT}`, color: "#1f9d62" }}><i style={{ width: 8, height: 8, borderRadius: "50%", background: "#1f9d62" }} />Online</span>}
+                            {!narrow && <span style={{ flex: "none", display: "inline-flex", alignItems: "center", gap: 6, font: `500 14px ${FONT}`, color: "#11733f" }}><i style={{ width: 8, height: 8, borderRadius: "50%", background: "#1f9d62" }} />Online</span>}
                         </div>
                         <div ref={log} className="akg-log" role="log" aria-live="polite" onClick={onLogClick} style={{ flex: "1 1 auto", minHeight: 80, overflowY: "auto", padding: narrow ? "12px 16px 8px" : "12px 32px 8px", display: "flex", flexDirection: "column", gap: 10, font: `14px/1.45 ${FONT}` }}>
                             {msgs.map((m, i) => (
@@ -207,7 +209,7 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
                             ))}
                         </div>
                         <form onSubmit={(e) => { e.preventDefault(); ask(q) }} style={{ padding: "12px 16px 16px" }}>
-                            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 8px 8px 16px", background: "#fff", border: "1px solid #f7f7f7", borderRadius: 16, boxShadow: "0 1px 3px 1px rgba(0,0,0,.15), 0 1px 2px rgba(0,0,0,.3)" }}>
+                            <div className="akg-field" style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 8px 8px 16px", background: "#fff", border: "1px solid #f7f7f7", borderRadius: 16, boxShadow: "0 1px 3px 1px rgba(0,0,0,.15), 0 1px 2px rgba(0,0,0,.3)" }}>
                                 <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} maxLength={200} aria-label="Ask a question about Kishore" placeholder="Ask about my projects, experience or AI work…" style={{ flex: 1, minWidth: 0, border: 0, padding: 0, minHeight: 36, font: `16px ${FONT}`, color: "#141518", outline: "none", background: "none" }} />
                                 <button type="submit" aria-label="Ask" style={{ flex: "none", width: 36, height: 36, padding: 0, border: 0, borderRadius: 8, background: BLUE, color: "#fff", display: "grid", placeItems: "center", cursor: "pointer" }}>
                                     <svg viewBox="0 0 19 20" width="19" height="20" aria-hidden="true"><path fill="currentColor" d="M.45.14a.95.95 0 0 1 .92-.03l17.13 9.06a.94.94 0 0 1 0 1.67L1.37 19.89A.94.94 0 0 1 0 19.06v-7.18c0-.43.29-.81.71-.91l3.29-.83c.2-.05.2-.33 0-.39L.68 8.83A.95.95 0 0 1 0 7.92V.94C0 .61.17.31.45.14Z" /></svg>
