@@ -137,8 +137,13 @@ body.asking .fab{opacity:0;pointer-events:none}
 @media(min-width:1180px){.top{padding-right:40px}.top .wrap{max-width:none}}
 /* The guide panel sits above the right-hand menu */
 .top{z-index:40}
-.case .show{margin-top:16px}
-@media(max-width:600px){.case .show{margin-top:0}}
+/* 36px between the preview and the actions; spare height goes above the preview */
+#cases .case{justify-content:flex-start;gap:24px}
+#cases .case .chead{margin-bottom:8px}
+#cases .case .tags{margin:0 0 24px}
+#cases .case .show{margin-top:auto}
+#cases .case .acts{margin-top:12px}
+@media(max-width:600px){#cases .case .chead{margin-bottom:0}#cases .case .tags{margin:0}}
 .case .show .demo{box-shadow:none}
 /* Accessibility (WCAG 2.2 AA) */
 .skip{position:absolute;left:16px;top:-80px;z-index:100;padding:12px 18px;border-radius:12px;background:#141518;color:#fff;font:600 16px var(--f);text-decoration:none;transition:top .15s}
