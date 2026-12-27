@@ -177,7 +177,7 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
                 aria-haspopup="dialog"
                 aria-expanded={open}
                 onClick={() => setOpen((o) => !o)}
-                style={{ display: "inline-flex", alignItems: "center", minHeight: 40, padding: "6px 20px", border: 0, borderRadius: 40, cursor: "pointer", color: "#fff", font: `600 20px/1.2 ${FONT}`, background: "linear-gradient(135deg,#436ef9,#2246d8)", boxShadow: "0 8px 20px -10px rgba(34,70,216,.7)" }}
+                style={{ display: "inline-flex", alignItems: "center", minHeight: 40, padding: "6px 20px", border: 0, borderRadius: 40, cursor: "pointer", color: "#fff", font: `600 20px/1.2 ${FONT}`, background: "linear-gradient(135deg,#3f67ea,#2246d8)", boxShadow: "0 8px 20px -10px rgba(34,70,216,.7)" }}
             >
                 {label}
             </button>
@@ -188,7 +188,7 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
                     </button>
                     <div style={{ display: "flex", flexDirection: "column", maxHeight: "min(600px, calc(100vh - 168px))", background: "#fff", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 60px -20px rgba(5,13,41,.45)" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "20px 16px 8px" }}>
-                            <span style={{ flex: "none", width: 32, height: 32, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", background: "linear-gradient(135deg,#436ef9,#2246d8)" }}>
+                            <span style={{ flex: "none", width: 32, height: 32, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", background: "linear-gradient(135deg,#3f67ea,#2246d8)" }}>
                                 <svg viewBox="0 0 23 25" width="15" fill="currentColor" aria-hidden="true"><path d="M11.99 15.67c.79-.85 2.15-.85 2.94 0l6.82 7.38c.59.64.14 1.68-.74 1.68l-5.63-.01c-.56 0-1.1-.24-1.48-.66l-3.55-3.93c-.69-.77-.69-1.94.02-2.7l1.62-1.76Z" /><path d="M19.46 0c1.74 0 2.65 2.07 1.47 3.35L3.47 22.4C2.24 23.75 0 22.87 0 21.05V17.4c0-.5.19-.99.53-1.36L14.75.64c.38-.41.91-.64 1.47-.64h3.24Z" /><path d="M5.46 0c.55 0 1 .45 1 1v5.87c0 .26-.1.5-.28.69L3.45 10.44C2.21 11.75 0 10.87 0 9.06V1c0-.55.45-1 1-1h4.46Z" /></svg>
                             </span>
                             <span style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0, font: `600 14px/1.25 ${FONT}` }}>
