@@ -151,6 +151,10 @@ body.asking .fab{opacity:0;pointer-events:none}
 .rail .small a.sl .ic{width:16px;height:16px;flex:none}
 .tile.rec li{font-size:14px}
 .ctas .dlb{display:inline-flex;align-items:center;gap:8px}.ctas .dlb .dl{width:12px;height:14px}
+/* Guide panel: full height to the bottom of the screen, close button on the left */
+.pop{height:var(--ph,auto);box-sizing:border-box}
+.pop .chat{flex:1 1 auto;max-height:none;height:100%}
+.pop .x{right:auto;left:-6px}
 /* Accessibility (WCAG 2.2 AA) */
 .skip{position:absolute;left:16px;top:-80px;z-index:100;padding:12px 18px;border-radius:12px;background:#141518;color:#fff;font:600 16px var(--f);text-decoration:none;transition:top .15s}
 .skip:focus{top:12px}
@@ -559,8 +563,12 @@ const placePop = () => {
  let left = b.left + b.width / 2 - w / 2;
  left = Math.max(16, Math.min(left, innerWidth - 16 - w));
  pop.style.setProperty('--pl', (left - row.left) + 'px');
+ /* open panel runs to 16px above the bottom of the screen */
+ const top = row.bottom + 12;
+ pop.style.setProperty('--ph', Math.max(320, innerHeight - top - 16) + 'px');
 };
 addEventListener('resize', () => { if (!pop.hidden) placePop(); });
+addEventListener('scroll', () => { if (!pop.hidden) placePop(); }, {passive:true});
 const openPop = () => { if (pop.hidden) { placePop(); pop.hidden = false; document.body.classList.add('asking'); askBtn.setAttribute('aria-expanded','true'); } q2.focus({preventScroll:true}); };
 const hidePop = () => { pop.hidden = true; document.body.classList.remove('asking'); askBtn.setAttribute('aria-expanded','false'); };
 const closePop = () => { hidePop(); if (askBtn.getBoundingClientRect().bottom > 0) askBtn.focus({preventScroll:true}); };
