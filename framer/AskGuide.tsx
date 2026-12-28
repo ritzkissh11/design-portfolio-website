@@ -92,6 +92,7 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
     const [q, setQ] = React.useState("")
     const [msgs, setMsgs] = React.useState<Msg[]>([{ who: "ag", html: "Hi, I’m Kishore’s portfolio guide. Ask me about his projects, experience, AI work, leadership, or how to reach him." }])
     const [left, setLeft] = React.useState(0)
+    const [panelH, setPanelH] = React.useState(480)
     const wrap = React.useRef<HTMLDivElement>(null)
     const btn = React.useRef<HTMLButtonElement>(null)
     const input = React.useRef<HTMLInputElement>(null)
@@ -107,6 +108,8 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
         let x = b.left + b.width / 2 - w / 2
         x = Math.max(16, Math.min(x, window.innerWidth - 16 - w))
         setLeft(x - r.left)
+        // open panel runs to 16px above the bottom of the screen
+        setPanelH(Math.max(320, window.innerHeight - (r.bottom + 12) - 16))
     }, [])
 
     React.useEffect(() => {
@@ -182,11 +185,11 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
                 {label}
             </button>
             {open && (
-                <div role="dialog" aria-label="Ask about Kishore" style={{ position: "absolute", top: "calc(100% + 12px)", left, width: panelW, zIndex: 60, padding: narrow ? 12 : 24, borderRadius: narrow ? 24 : 32, background: `#5a7cf7 url("${TEXTURE}") 0 0/164px 420px repeat`, boxShadow: "0 24px 60px -24px rgba(10,15,40,.45)", animation: "akgIn .18s ease-out", color: "#141518", textAlign: "left" }}>
-                    <button type="button" aria-label="Close the guide" onClick={() => { setOpen(false); btn.current?.focus() }} style={{ position: "absolute", top: -6, right: -6, width: 32, height: 32, borderRadius: "50%", border: "2px solid #f5f7f9", background: "#323846", color: "#fff", display: "grid", placeItems: "center", cursor: "pointer", zIndex: 2, boxShadow: "0 4px 12px rgba(0,0,0,.25)", padding: 0 }}>
+                <div role="dialog" aria-label="Ask about Kishore" style={{ position: "absolute", top: "calc(100% + 12px)", left, width: panelW, height: panelH, boxSizing: "border-box", display: "flex", flexDirection: "column", zIndex: 60, padding: narrow ? 12 : 24, borderRadius: narrow ? 24 : 32, background: `#5a7cf7 url("${TEXTURE}") 0 0/164px 420px repeat`, boxShadow: "0 24px 60px -24px rgba(10,15,40,.45)", animation: "akgIn .18s ease-out", color: "#141518", textAlign: "left" }}>
+                    <button type="button" aria-label="Close the guide" onClick={() => { setOpen(false); btn.current?.focus() }} style={{ position: "absolute", top: -6, left: -6, width: 32, height: 32, borderRadius: "50%", border: "2px solid #f5f7f9", background: "#323846", color: "#fff", display: "grid", placeItems: "center", cursor: "pointer", zIndex: 2, boxShadow: "0 4px 12px rgba(0,0,0,.25)", padding: 0 }}>
                         <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12.89.3a1 1 0 0 0-1.41 0L6.59 5.18 1.7.29A1 1 0 0 0 .29 1.7l4.89 4.89L.29 11.48a1 1 0 1 0 1.41 1.41L6.59 8l4.89 4.89a1 1 0 0 0 1.41-1.41L8 6.59l4.89-4.89a1 1 0 0 0 0-1.4Z" /></svg>
                     </button>
-                    <div style={{ display: "flex", flexDirection: "column", maxHeight: "min(600px, calc(100vh - 168px))", background: "#fff", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 60px -20px rgba(5,13,41,.45)" }}>
+                    <div style={{ display: "flex", flexDirection: "column", flex: "1 1 auto", minHeight: 0, background: "#fff", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 60px -20px rgba(5,13,41,.45)" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "20px 16px 8px" }}>
                             <span style={{ flex: "none", width: 32, height: 32, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", background: "linear-gradient(135deg,#3f67ea,#2246d8)" }}>
                                 <svg viewBox="0 0 23 25" width="15" fill="currentColor" aria-hidden="true"><path d="M11.99 15.67c.79-.85 2.15-.85 2.94 0l6.82 7.38c.59.64.14 1.68-.74 1.68l-5.63-.01c-.56 0-1.1-.24-1.48-.66l-3.55-3.93c-.69-.77-.69-1.94.02-2.7l1.62-1.76Z" /><path d="M19.46 0c1.74 0 2.65 2.07 1.47 3.35L3.47 22.4C2.24 23.75 0 22.87 0 21.05V17.4c0-.5.19-.99.53-1.36L14.75.64c.38-.41.91-.64 1.47-.64h3.24Z" /><path d="M5.46 0c.55 0 1 .45 1 1v5.87c0 .26-.1.5-.28.69L3.45 10.44C2.21 11.75 0 10.87 0 9.06V1c0-.55.45-1 1-1h4.46Z" /></svg>
