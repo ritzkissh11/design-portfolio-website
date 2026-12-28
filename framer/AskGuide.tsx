@@ -177,7 +177,7 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
                 aria-haspopup="dialog"
                 aria-expanded={open}
                 onClick={() => setOpen((o) => !o)}
-                style={{ display: "inline-flex", alignItems: "center", minHeight: 40, padding: "6px 20px", border: 0, borderRadius: 40, cursor: "pointer", color: "#fff", font: `600 20px/1.2 ${FONT}`, background: "linear-gradient(135deg,#3f67ea,#2246d8)" }}
+                style={{ display: "inline-flex", alignItems: "center", minHeight: 40, padding: "6px 20px", border: 0, borderRadius: 40, cursor: "pointer", color: "#fff", font: `600 16px/1.2 ${FONT}`, background: "linear-gradient(135deg,#3f67ea,#2246d8)" }}
             >
                 {label}
             </button>

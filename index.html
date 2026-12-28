@@ -145,6 +145,12 @@ body.asking .fab{opacity:0;pointer-events:none}
 #cases .case .acts{margin-top:12px}
 @media(max-width:600px){#cases .case .chead{margin-bottom:0}#cases .case .tags{margin:0 0 12px}}
 .case .show .demo{box-shadow:none}
+/* Figma 85:5 (28 Dec): smaller Ask button, menu icons, 14px recognition list, Download CV in hero */
+.askme{font-size:16px}
+.rail .small a.sl{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:14px}
+.rail .small a.sl .ic{width:16px;height:16px;flex:none}
+.tile.rec li{font-size:14px}
+.ctas .dlb{display:inline-flex;align-items:center;gap:8px}.ctas .dlb .dl{width:12px;height:14px}
 /* Accessibility (WCAG 2.2 AA) */
 .skip{position:absolute;left:16px;top:-80px;z-index:100;padding:12px 18px;border-radius:12px;background:#141518;color:#fff;font:600 16px var(--f);text-decoration:none;transition:top .15s}
 .skip:focus{top:12px}
@@ -180,16 +186,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1f45
 </div>
 <ul class="rail" id="rail" aria-label="Primary">
 <li class="hide-s"><a href="#work">Work</a></li>
-<li class="hide-s"><a href="#side">Side projects</a></li>
 <li class="hide-s"><a href="#path">Path</a></li>
 <li class="hide-s"><a href="#lead">How I lead</a></li>
 <li class="hide-s"><a href="#impact">Impact</a></li>
 <li class="hide-s"><a href="#voices">In their words</a></li>
 <li class="cm"><button class="cmbtn" type="button" id="cmbtn" aria-expanded="false" aria-controls="cmenu">Contact me ▾</button><div class="cmenu" id="cmenu" hidden><p>Email me at</p><div data-mails></div></div></li>
-<li><a class="cv" href="#" data-cvlink download>Download CV ↓</a></li>
 <li class="hide-s" aria-hidden="true"><div class="sep"></div></li>
-<li class="hide-s small"><a href="https://www.linkedin.com/in/kishore-khaware-433aa17/">LinkedIn ↗</a></li>
-<li class="hide-s small"><a href="https://adplist.org/">ADPList ↗</a></li>
+<li class="hide-s small"><a class="sl" href="https://www.linkedin.com/in/kishore-khaware-433aa17/"><svg class="ic" viewBox="0 0 19 19" aria-hidden="true" focusable="false"><path d="M6.4 15H4V7.65h2.4V15ZM5.26 6.54a1.27 1.27 0 1 1 .02-2.54 1.27 1.27 0 0 1-.02 2.54ZM15 15h-2.41v-4.02c0-.96-.34-1.62-1.2-1.62-.27 0-.52.09-.74.24-.22.16-.38.38-.47.63-.07.19-.09.39-.08.59V15H7.73V7.65h2.37v1.03a2.6 2.6 0 0 1 2.17-1.25c1.55 0 2.73 1.03 2.73 3.23V15Z" fill="currentColor"/></svg>LinkedIn</a></li>
+<li class="hide-s small"><a class="sl" href="https://adplist.org/"><svg class="ic" viewBox="0 0 13 13" aria-hidden="true" focusable="false"><circle cx="6.5" cy="6.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M3.9 7.6c.3 0 .4.3.45.6.5 2 3.75 2 4.25 0 .05-.3.05-.55.3-.65.3-.1.5.15.5.4-.05.9-.45 1.7-1.15 2.2-1.2.9-3 .85-4.1-.15-.45-.45-.75-1-.8-1.6 0-.45.2-.75.55-.8Z" fill="currentColor"/><path d="M3.4 3.5c.2 0 .4.05.5.1.4-.15.75-.1 1.05.2.3.35.35.8.15 1.2-.2.35-.6.65-.85.95-.15.15-.3.25-.5.1L2.6 4.95c-.35-.5-.1-1.3.8-1.45ZM8.65 3.5c.2 0 .4.05.5.1.4-.15.75-.1 1.05.2.3.35.35.8.15 1.2-.2.35-.6.65-.85.95-.15.15-.3.25-.5.1l-1.15-1.1c-.35-.5-.1-1.3.8-1.45Z" fill="currentColor"/></svg>ADPList</a></li>
 </ul>
 </div>
 </header>
@@ -213,7 +217,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1f45
 <h1>I turn high-stakes workflows into <b>intelligent</b> products that <b>users</b> can trust.</h1>
 <p class="lede">A maker at heart, hands-on design lead with 16+ years in Security, HR-tech, ITSM, Fintech and Telecom.<br>I design what sits behind the screens; what the agent suggests, what the person approves, and how both recover when it gets things wrong.</p>
 <ul class="stats"><li><b>16+ years</b> hands-on</li><li><b>Top-rated</b> ADPList mentor</li><li><b>100M+</b> users reached</li></ul>
-<div class="ctas"><a class="btn fill" href="#work"><span aria-hidden="true">↓</span>&nbsp;See Case Studies</a><a class="btn" href="#side"><span aria-hidden="true">↓</span>&nbsp;View Side Projects</a></div>
+<div class="ctas"><a class="btn fill" href="#work"><span aria-hidden="true">↓</span>&nbsp;See Case Studies</a><a class="btn dlb" href="#" data-cvlink download><svg class="dl" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M6 0c.52 0 .95.41.95.91v6.32l2.17-2.1a.97.97 0 0 1 1.34 1.3L6.67 10.08a.97.97 0 0 1-1.34 0L1.54 6.43a.89.89 0 0 1 0-1.3.97.97 0 0 1 1.34 0l2.17 2.1V.91C5.05.41 5.48 0 6 0ZM.95 12.17a.91.91 0 1 0 0 1.83h10.1a.91.91 0 1 0 0-1.83H.95Z" fill="currentColor" fill-rule="evenodd"/></svg>Download CV</a></div>
 </div></div></section>
 
 <style>
@@ -254,14 +258,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1f45
 </article></div></div>
 
 <style>
-#side{padding-bottom:clamp(80px,10vw,200px)}
+
 .soon{padding:36px 40px;font:600 clamp(44px,5.6vw,80px)/1.2 var(--f);letter-spacing:-.02em;color:#666;text-align:center}
 </style>
-<section id="side" class="band" style="padding-top:clamp(40px,4.5vw,60px)"><div class="wrap">
-<div class="head"><h2>Side projects.</h2></div>
-<div class="soon">Coming Soon...</div>
-</div></section>
-
 <style>
 .path{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .path li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,240px) minmax(0,1fr) 120px;gap:8px 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
@@ -325,7 +324,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1f45
 .tile.rec li{display:flex;gap:12px;font-size:16px}.tile.rec li b{flex:0 0 52px}
 </style>
 <section id="impact" class="band"><div class="wrap">
-<div class="head"><h2 style="color:var(--ink)">At scale.</h2><p>Measured results from shipped work, as reported by the teams at the time.</p></div>
+<div class="head"><h2 style="color:var(--ink)">Impact.</h2><p>Measured results from shipped work, as reported by the teams at the time.</p></div>
 <div class="bento">
 <div class="big"><div class="brand"><img src="images/airtel.png" alt="airtel">Thanks App</div><span class="v">100M+</span><p>Downloads at a 4.3★ rating, plus Airtel Payments Bank and UPI for 100M+ active users. Where I learned that small decisions repeat a hundred million times.</p></div>
 <div class="tiles">
@@ -533,7 +532,7 @@ const kb = [
  {k:['hi','hello','hey','hola','namaste','good morning','good evening'], a:'<p>Hello! What would you like to know: his projects, experience, AI work or availability?</p>'},
  {k:['thanks','thank you','thx','great','cool','awesome','nice'], a:'<p>Glad to help. If you\'d like to talk to Kishore himself, LinkedIn is quickest.</p>', go:()=>goLink(LI,'LinkedIn')}
 ,
- {k:['side project','side projects','personal project','hobby','experiments'], a:'<p>Side projects are coming soon to this site. Meanwhile, his working prototypes are linked from each case study card.</p>', go:()=>'<a href="#side">Go to side projects</a>'}
+ {k:['side project','side projects','personal project','hobby','experiments'], a:'<p>Side projects are coming soon to this site. Meanwhile, his working prototypes are linked from each case study card.</p>', go:()=>'<a href="#work">See the case studies</a>'}
 ];
 
 const norm = t => ' ' + t.toLowerCase().replace(/[^a-z0-9+\- ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
