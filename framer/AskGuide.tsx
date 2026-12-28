@@ -15,7 +15,7 @@ const cases = [
     { id: "snow", deck: deck("gYMtZniMFTYaAJNwK0h9ot/Servicenow---Agent-Workspace--Security-Incident-Response_presentation"), proto: gh("Servicenow-Agent-Workspace/index.html") },
     { id: "sw", deck: deck("slU2mDTSlfb33t9f28Jpub/SolarWinds-ITSM-Requester-Bot-presentation"), proto: gh("solarwinds-requester-bot/index.html") },
     { id: "fresh", deck: deck("mQ39jKXZOzZNQvPKk5jYxe/Freshbots--Bot-Builder-AI-workflow-Presentation"), proto: "" },
-    { id: "times", deck: deck("6QzHQEkqk9xUy2NuOjT3tf/Times-Card-Portfolio---Presentation"), proto: "" },
+    { id: "times", deck: deck("6QzHQEkqk9xUy2NuOjT3tf/Times-Card-Portfolio---Presentation"), proto: gh("times-card/index.html") },
     { id: "klaar", deck: deck("uB0WAlubZQDHtsx4s4Ag8x/Klaar-Goal-Agentic-Experience-presentation"), proto: gh("-portfolio-klaar/klaar-agentic-goals.html") },
 ]
 const deckOf = (id: string) => (cases.find((c) => c.id === id) || ({} as any)).deck
