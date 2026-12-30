@@ -155,6 +155,9 @@ body.asking .fab{opacity:0;pointer-events:none}
 .pop{height:var(--ph,auto);box-sizing:border-box}
 .pop .chat{flex:1 1 auto;max-height:none;height:100%}
 .pop .x{right:auto;left:-6px}
+/* Figma 85:5 (31 Dec): logo-only header, smaller Preview text with a larger play icon */
+.case .show .demo{font-size:13px;gap:8px;padding:0 24px;min-height:48px}
+.case .show .demo svg{width:15px;height:20px}
 /* Accessibility (WCAG 2.2 AA) */
 .skip{position:absolute;left:16px;top:-80px;z-index:100;padding:12px 18px;border-radius:12px;background:#141518;color:#fff;font:600 16px var(--f);text-decoration:none;transition:top .15s}
 .skip:focus{top:12px}
@@ -174,7 +177,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1f45
 <header class="top">
 <div class="wrap">
 <div class="hello-row" id="ask">
-<p class="greet">Hi, I’m <a class="kname" href="#top"><svg viewBox="0 0 23 25" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.9922 15.6709C12.7843 14.8156 14.1375 14.8158 14.9287 15.6719L21.7451 23.0479C22.3375 23.6888 21.8816 24.7279 21.0088 24.7266L15.3809 24.7178C14.8162 24.7169 14.2779 24.4777 13.8994 24.0586L10.3486 20.126C9.65492 19.3575 9.66186 18.1864 10.3652 17.4268L11.9922 15.6709Z"/><path d="M19.4551 0C21.1949 0.000254516 22.1051 2.06874 20.9297 3.35156L3.47461 22.4004C2.2422 23.7453 1.56297e-06 22.873 0 21.0488V17.3975C5.60275e-05 16.8946 0.190033 16.4105 0.53125 16.041L14.752 0.642578C15.1305 0.232737 15.6637 1.64407e-05 16.2217 0H19.4551Z"/><path d="M5.46191 0C6.01403 0.00020322 6.46191 0.447841 6.46191 1V6.87012C6.46191 7.12631 6.36289 7.37278 6.18652 7.55859L3.4502 10.4414C2.20612 11.7518 7.76239e-07 10.8714 0 9.06445V1C0 0.447717 0.447715 1.99719e-06 1 0H5.46191Z"/></svg><span><span class="vh">K</span>ishore Khaware<span class="vh">, back to top</span></span></a></p>
+<p class="greet"><a class="kname" href="#top"><svg viewBox="0 0 23 25" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.9922 15.6709C12.7843 14.8156 14.1375 14.8158 14.9287 15.6719L21.7451 23.0479C22.3375 23.6888 21.8816 24.7279 21.0088 24.7266L15.3809 24.7178C14.8162 24.7169 14.2779 24.4777 13.8994 24.0586L10.3486 20.126C9.65492 19.3575 9.66186 18.1864 10.3652 17.4268L11.9922 15.6709Z"/><path d="M19.4551 0C21.1949 0.000254516 22.1051 2.06874 20.9297 3.35156L3.47461 22.4004C2.2422 23.7453 1.56297e-06 22.873 0 21.0488V17.3975C5.60275e-05 16.8946 0.190033 16.4105 0.53125 16.041L14.752 0.642578C15.1305 0.232737 15.6637 1.64407e-05 16.2217 0H19.4551Z"/><path d="M5.46191 0C6.01403 0.00020322 6.46191 0.447841 6.46191 1V6.87012C6.46191 7.12631 6.36289 7.37278 6.18652 7.55859L3.4502 10.4414C2.20612 11.7518 7.76239e-07 10.8714 0 9.06445V1C0 0.447717 0.447715 1.99719e-06 1 0H5.46191Z"/></svg><span><span class="vh">K</span>ishore Khaware<span class="vh">, back to top</span></span></a></p>
 <button type="button" class="askme" id="askme" aria-haspopup="dialog" aria-expanded="false" aria-controls="askpop">Ask about me</button>
 <div class="pop" id="askpop" role="dialog" aria-label="Ask about Kishore" hidden>
 <button type="button" class="x" id="askclose" aria-label="Close the guide"><svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.89.3a1 1 0 0 0-1.41 0L6.59 5.18 1.7.29A1 1 0 0 0 .29 1.7l4.89 4.89L.29 11.48a1 1 0 1 0 1.41 1.41L6.59 8l4.89 4.89a1 1 0 0 0 1.41-1.41L8 6.59l4.89-4.89a1 1 0 0 0 0-1.4Z"/></svg></button>
