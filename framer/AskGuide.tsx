@@ -211,7 +211,8 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
                                 <button key={s} type="button" onClick={() => ask(s)} style={{ flex: "none", cursor: "pointer", font: `500 12px ${FONT}`, padding: "8px 12px", borderRadius: 999, border: "1px solid #d9d8d2", background: "#fff", color: "#141518" }}>{s}</button>
                             ))}
                         </div>
-                        <form onSubmit={(e) => { e.preventDefault(); ask(q) }} style={{ padding: "12px 16px 16px" }}>
+                        <div style={{ padding: "12px 12px 12px", boxSizing: "border-box", width: "100%" }}>
+                        <form onSubmit={(e) => { e.preventDefault(); ask(q) }} style={{ margin: 0, padding: 0 }}>
                             <div className="akg-field" style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 8px 8px 16px", background: "#fff", border: "1px solid #f7f7f7", borderRadius: 16, boxShadow: "0 1px 3px 1px rgba(0,0,0,.15), 0 1px 2px rgba(0,0,0,.3)" }}>
                                 <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} maxLength={200} aria-label="Ask a question about Kishore" placeholder="Ask about my projects, experience or AI work…" style={{ flex: 1, minWidth: 0, border: 0, padding: 0, minHeight: 36, font: `16px ${FONT}`, color: "#141518", outline: "none", background: "none" }} />
                                 <button type="submit" aria-label="Ask" style={{ flex: "none", width: 36, height: 36, padding: 0, border: 0, borderRadius: 8, background: BLUE, color: "#fff", display: "grid", placeItems: "center", cursor: "pointer" }}>
@@ -219,6 +220,7 @@ export default function AskGuide({ label = "Ask about me", style }: Props) {
                                 </button>
                             </div>
                         </form>
+                        </div>
                     </div>
                 </div>
             )}
