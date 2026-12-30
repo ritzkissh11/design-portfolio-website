@@ -12,7 +12,7 @@ const deck = (k: string) => "https://www.figma.com/deck/" + k
 const gh = (p: string) => "https://ritzkissh11.github.io/" + p
 const cases = [
     { id: "mesh", deck: deck("LjraLEz9eTE3qxeiZqNkYs/Mesh-Goal-Portfolio-mgmt-presentation"), proto: gh("mesh-goal-checkin-experience/goal-checkin-prototype.html") },
-    { id: "snow", deck: deck("gYMtZniMFTYaAJNwK0h9ot/Servicenow---Agent-Workspace--Security-Incident-Response_presentation"), proto: gh("Servicenow-Agent-Workspace/index.html") },
+    { id: "snow", deck: deck("gYMtZniMFTYaAJNwK0h9ot/Servicenow---Agent-Workspace--Security-Incident-Response_presentation"), proto: gh("servicenow-secops-agent-workspace/index.html#home") },
     { id: "sw", deck: deck("slU2mDTSlfb33t9f28Jpub/SolarWinds-ITSM-Requester-Bot-presentation"), proto: gh("solarwinds-requester-bot/index.html") },
     { id: "fresh", deck: deck("mQ39jKXZOzZNQvPKk5jYxe/Freshbots--Bot-Builder-AI-workflow-Presentation"), proto: gh("freshbots-bot-builder/index.html#/bots") },
     { id: "times", deck: deck("6QzHQEkqk9xUy2NuOjT3tf/Times-Card-Portfolio---Presentation"), proto: gh("times-card/index.html") },
