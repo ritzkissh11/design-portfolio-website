@@ -15,3 +15,10 @@ Everything lives in `index.html` (plain HTML, CSS and JavaScript, no build step)
 
 ## Publishing with GitHub Pages
 Settings → Pages → Build and deployment → Deploy from a branch → `main` / root. The site will appear at `https://ritzkissh11.github.io/design-portfolio-website/`.
+
+## New home page (v2)
+The redesigned home page is in `v2/` and opens at `https://ritzkissh11.github.io/design-portfolio-website/v2/`. The page at the root is unchanged.
+- `v2/index.html`: page content and styles
+- `v2/app.js`: case study cards and their links, career dial, portfolio guide answers, interactions
+- `v2/fonts.css`, `v2/img/`: embedded fonts and logo images
+- The 1-minute previews play from `videos/`, and Download CV opens `Kishore_Khaware_Resume.pdf`, both in the root of this repo
