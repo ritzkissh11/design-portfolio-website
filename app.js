@@ -71,7 +71,7 @@ document.addEventListener('click', e => {
 });
 const open = i => {
   const p = P[i], n = (i + 1) % P.length, d = $('#pd');
-  d.innerHTML = `<div class="vh"><div><h2 id="pt">${p.n}</h2><p class="m">${p.d}, quick demo</p></div><button class="xb" aria-label="Close">×</button></div><video src="../videos/${p.vid}.mp4" poster="img/${p.k}.jpg" controls playsinline preload="metadata"></video><div class="vf">${acts(p)}<button class="btn" data-p="${n}">Next: ${P[n].n} ${ic('r')}</button></div>`;
+  d.innerHTML = `<div class="vh"><div><h2 id="pt">${p.n}</h2><p class="m">${p.d}, quick demo</p></div><button class="xb" aria-label="Close">×</button></div><video src="videos/${p.vid}.mp4" poster="img/${p.k}.jpg" controls playsinline preload="metadata"></video><div class="vf">${acts(p)}<button class="btn" data-p="${n}">Next: ${P[n].n} ${ic('r')}</button></div>`;
   if (!d.open) d.showModal();
   const v = d.querySelector('video');
   v.onerror = () => toast('This preview could not load. Try the prototype instead.');
