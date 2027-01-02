@@ -80,11 +80,12 @@ const open = i => {
 $('#pd').addEventListener('close', () => $('#pd').innerHTML = '');
 const say = (q, f) => {
   const add = (tag, t, c) => { const p = document.createElement(tag); if (c) p.className = c; p.textContent = t; $('#lg').append(p); return p; };
-  add('p', q, 'u'); add('p', f ? f[1] : 'I can answer on his AI products, how he leads, his results, recognition, open roles and how to reach him.');
+  add('p', q, 'u'); const ans = add('p', f ? f[1] : 'I can answer on his AI products, how he leads, his results, recognition, open roles and how to reach him.');
   if (f) add('button', f[4]).dataset.go = f[3];
   $('#lg').scrollTop = 1e5;
+  guide.line(ans, f ? 'q' + FA.indexOf(f) : 'none');
 };
-const ask = () => { const d = $('#gdg'); if (!d.open) d.showModal(); if (!$('#lg').children.length) $('#lg').innerHTML = '<p>Hi, I’m Kishore’s portfolio guide. Pick a question or type your own.</p>'; $('#gi').focus(); };
+const ask = () => { const d = $('#gdg'); guide.open(); if (!d.open) d.showModal(); if (!$('#lg').children.length) { $('#lg').innerHTML = '<p>Hi, I’m Kishore’s portfolio guide. Pick a question or type your own.</p>'; guide.line($('#lg p'), 'hello'); } $('#gi').focus(); };
 $('#gf').onsubmit = e => { e.preventDefault(); const q = $('#gi').value.trim(); $('#gi').value = ''; if (q) say(q, FA.find(f => f[2].test(q))); };
 
 /* ---------- career dial ---------- */
