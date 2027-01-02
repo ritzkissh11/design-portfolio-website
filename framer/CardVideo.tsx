@@ -15,7 +15,7 @@ const CSS = `.cvx{position:absolute;inset:0;display:block;width:100%;height:100%
 .cvx:focus-visible{outline:3px solid #2143db;outline-offset:-3px;border-radius:24px}
 .cvx-w{position:absolute;inset:0;margin:auto;width:82%;height:fit-content;aspect-ratio:480/264;border-radius:16px;overflow:hidden;background:#fcfdfb;display:block}
 .cvx-w img,.cvx-w video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.cvx-w video{opacity:0;transition:opacity .35s}.cvx-w video.on{opacity:1}
+.cvx-w video{pointer-events:none;opacity:0;transition:opacity .35s}.cvx-w video.on{opacity:1}
 .cvx-e{position:absolute;right:10px;top:10px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#2143db;background:#e5e5e5eb;transition:background .2s,color .2s}
 .cvx-e svg{width:24px;height:24px;fill:currentColor;transition:scale .3s cubic-bezier(.2,.9,.2,1)}
 @media(hover:hover){.cvx:hover .cvx-e{background:#2143db;color:#fff}.cvx:hover .cvx-e svg{scale:1.12}}
