@@ -17,7 +17,7 @@ const CSS = `.imp{container-type:inline-size;width:100%;color:#141518}.imp *{box
 .imp-b{display:contents}.imp-b .up{grid-row:1;align-self:end;padding-bottom:1px;min-width:0}.imp-b .n{font-size:clamp(38px,4.69cqw,56px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .imp-b .bx{display:flex;align-items:flex-end;gap:12px}.imp-b svg{display:block;width:calc((100% - 12px)/2);max-width:99px;height:auto;flex:none}.imp-b svg.h{display:none}.imp-b .dn{grid-row:2;padding:16px 12px 0 0}.imp-b h3{font-size:18px}.imp-b .dn p{font-size:14px;line-height:1.5;color:#5f5f59;margin-top:4px}
 .imp-k{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;font-size:14px;line-height:1.5;color:#5f5f59;margin-top:24px}.imp-k span{display:flex;align-items:center;gap:8px;font-weight:500}.imp-k i{width:9px;height:9px;background:#dddcd6}.imp-k span+span i{background:#333}
-.imp-r{display:grid;grid-template-columns:466fr 710fr;gap:20px;margin-top:40px}.imp-r h3{font-size:18px}.imp-l{padding:20px 28px 28px}
+.imp-r{display:grid;grid-template-columns:466fr 710fr;gap:20px;margin-top:40px}.imp-r h3{font-size:18px}.imp-l{padding:20px 0 28px}
 .imp-q{display:flex;gap:10px;margin:24px 0 40px}.imp-q i{width:64px;aspect-ratio:1;border-radius:6px;background:#d7d0ff;transition:opacity .4s,scale .5s cubic-bezier(.2,.9,.2,1)}.imp-q i:first-child{background:#290fbc}.imp-q.w i+i{opacity:0;scale:.6}
 .imp-l b{display:block;font-size:26px;font-weight:500;letter-spacing:-.015em;line-height:1.2;margin-bottom:4px}.imp-l p{font-size:16px;line-height:1.5;color:#5f5f59}.imp-l b{color:#141518}
 .imp-g{background:#f6f5f3;border-radius:24px;padding:20px 0 8px 32px}.imp-g ul{list-style:none;margin-top:16px}.imp-g li{display:grid;grid-template-columns:44px 1fr 210px;gap:24px;border-top:1px solid #e2e2db;padding:13px 12px 13px 0;font-size:16px;line-height:1.5}.imp-g b{font-weight:500}.imp-g span{color:#5f5f59}.imp-g span:first-child{font-weight:500}
@@ -86,14 +86,14 @@ const Tower = ({ bar, i, still }: { bar: Bar; i: number; still: boolean }) => {
     )
 }
 
-interface Props { logo?: any; app: string; big: string; bigText: string; bars: Bar[]; team: number; teamTitle: string; teamText: string; awards: Award[]; style?: React.CSSProperties }
+interface Props { logo?: any; app: string; big: string; bigText: string; bars: Bar[]; team: number; teamLabel: string; teamTitle: string; teamText: string; awards: Award[]; style?: React.CSSProperties }
 
 /**
  * @framerSupportedLayoutWidth any-prefer-fixed
  * @framerSupportedLayoutHeight auto
  * @framerIntrinsicWidth 1176
  */
-export default function ImpactChart({ logo, app, big, bigText, bars = [], team = 5, teamTitle, teamText, awards = [], style }: Props) {
+export default function ImpactChart({ logo, app, big, bigText, bars = [], team = 5, teamLabel = "As a Lead Designer", teamTitle, teamText, awards = [], style }: Props) {
     const still = useIsStaticRenderer()
     const [a, pa] = useReveal(still)
     const [q, pq] = useReveal(still)
@@ -110,7 +110,7 @@ export default function ImpactChart({ logo, app, big, bigText, bars = [], team =
             <div className="imp-k"><span><i />Before</span><span><i />After</span><p>One square is 1% of the starting point</p></div>
             <div className="imp-r">
                 <div className="imp-l">
-                    <h3>Leadership</h3>
+                    <h3>{teamLabel}</h3>
                     <div className={"imp-q" + (pq > 0 ? "" : " w")} ref={q} aria-hidden="true">{Array.from({ length: team }, (_, i) => <i key={i} style={{ transitionDelay: i * 0.15 + "s" }} />)}</div>
                     <p><b>{teamTitle}</b>{teamText}</p>
                 </div>
@@ -140,6 +140,7 @@ addPropertyControls(ImpactChart, {
         ],
     } as any,
     team: { type: ControlType.Number, title: "Team", min: 1, max: 5, step: 1, defaultValue: 5 },
+    teamLabel: text("Team label", "As a Lead Designer"),
     teamTitle: text("Team title", "From one designer to five"),
     teamText: text("Team text", "Mesh.ai, with 100% OKR completion"),
     awards: {
